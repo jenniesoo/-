@@ -1,0 +1,2718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字茶学 · 在线微专业课程 — 非遗茶韵</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        /* ========== Courses Page Specific Styles ========== */
+        .courses-hero {
+            background: linear-gradient(135deg, #1b3a2a 0%, #2d5a3f 30%, #234b35 60%, #0f2e1f 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .courses-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="40" opacity="0.03" fill="white">学</text></svg>') repeat;
+            background-size: 80px 80px;
+            pointer-events: none;
+        }
+        .courses-hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 120px;
+            background: linear-gradient(to top, #f5f9f4, transparent);
+            pointer-events: none;
+        }
+
+        /* Filter Tags */
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 48px;
+        }
+        .filter-tag {
+            padding: 10px 28px;
+            border: 1px solid #a8c9a0;
+            border-radius: 50px;
+            background: transparent;
+            color: #3d6b4a;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .filter-tag:hover,
+        .filter-tag.active {
+            background: #2d5a3f;
+            color: #f0f7ed;
+            border-color: #2d5a3f;
+        }
+
+        /* Course Cards */
+        .course-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(45, 90, 63, 0.08);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(45, 90, 63, 0.15);
+        }
+        .course-card.selected {
+            border-color: #2d5a3f;
+            box-shadow: 0 8px 32px rgba(45, 90, 63, 0.2);
+            transform: translateY(-4px);
+        }
+        .course-card-header {
+            background: linear-gradient(135deg, #2d5a3f, #1b3a2a);
+            padding: 28px 24px;
+            color: #f0f7ed;
+            position: relative;
+            overflow: hidden;
+        }
+        .course-card-header::before {
+            content: '';
+            position: absolute;
+            top: -20px; right: -20px;
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            background: rgba(168, 201, 160, 0.15);
+        }
+        .course-card-header h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        .course-card-header p {
+            font-size: 13px;
+            color: rgba(240, 247, 237, 0.7);
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+        .course-card-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .course-instructor {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .course-instructor-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #5a9a6e, #3d7a52);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        .course-instructor-info h5 {
+            font-size: 14px;
+            color: #2d5a3f;
+            font-weight: 600;
+        }
+        .course-instructor-info p {
+            font-size: 12px;
+            color: #7aaa7a;
+        }
+        .course-hours {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #5a8a5a;
+            margin-bottom: 16px;
+            padding: 10px 16px;
+            background: #f0f7ed;
+            border-radius: 8px;
+        }
+        .course-hours::before {
+            content: '📖';
+        }
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid #e8f2e5;
+        }
+        .course-meta-item {
+            text-align: center;
+        }
+        .course-meta-item .meta-value {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d5a3f;
+        }
+        .course-meta-item .meta-label {
+            font-size: 12px;
+            color: #7aaa7a;
+            margin-top: 2px;
+        }
+        .course-price {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d5a3f;
+        }
+        .course-price.free {
+            color: #5a9a6e;
+        }
+        .course-price span {
+            font-size: 13px;
+            font-weight: 400;
+            color: #7aaa7a;
+        }
+        .btn-learn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: #2d5a3f;
+            color: #f0f7ed;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .btn-learn:hover {
+            background: #3d7a52;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(45, 90, 63, 0.3);
+        }
+
+        /* Course Detail Section */
+        .course-detail {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 48px;
+            padding: 80px 0;
+        }
+        .course-curriculum {
+            background: #fff;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 24px rgba(45, 90, 63, 0.06);
+        }
+        .course-curriculum h2 {
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 28px;
+            color: #2d5a3f;
+            margin-bottom: 32px;
+        }
+        .course-chapter {
+            margin-bottom: 28px;
+            border: 1px solid #e8f2e5;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .course-chapter:hover {
+            border-color: #a8c9a0;
+        }
+        .course-chapter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            background: #f5f9f4;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .course-chapter-header:hover {
+            background: #edf5ea;
+        }
+        .course-chapter-header h4 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 16px;
+            color: #2d5a3f;
+            font-weight: 600;
+        }
+        .course-chapter-header .chapter-meta {
+            font-size: 13px;
+            color: #7aaa7a;
+        }
+        .course-chapter-body {
+            padding: 0 24px 20px 24px;
+        }
+        .course-lesson {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid #edf5ea;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        .course-lesson:last-child {
+            border-bottom: none;
+        }
+        .course-lesson:hover {
+            padding-left: 8px;
+        }
+        .course-lesson.locked {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .course-lesson.completed .lesson-icon {
+            background: #2d5a3f;
+            color: #fff;
+        }
+        .course-lesson.completed .lesson-icon::before {
+            content: '✓';
+        }
+        .course-lesson.completed.replayable {
+            opacity: 0.75;
+            pointer-events: auto;
+            cursor: pointer;
+        }
+        .course-lesson.completed.replayable:hover {
+            opacity: 1;
+            padding-left: 8px;
+        }
+        .lesson-icon.replay::before { content: '↻'; }
+        .lesson-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #edf5ea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+            color: #5a9a6e;
+        }
+        .lesson-icon.video::before { content: '▶'; }
+        .lesson-icon.doc::before { content: '📄'; }
+        .lesson-icon.quiz::before { content: '✎'; }
+        .lesson-info h5 {
+            font-size: 14px;
+            color: #2d5a3f;
+            font-weight: 500;
+        }
+        .lesson-info p {
+            font-size: 12px;
+            color: #7aaa7a;
+            margin-top: 2px;
+        }
+        .lesson-duration {
+            margin-left: auto;
+            font-size: 12px;
+            color: #7aaa7a;
+            white-space: nowrap;
+        }
+        .lesson-status {
+            margin-left: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+        .lesson-status.done {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        .lesson-status.current {
+            background: #fff3e0;
+            color: #e65100;
+        }
+        .lesson-status.locked {
+            background: #f5f5f5;
+            color: #9e9e9e;
+        }
+
+        /* Course Sidebar */
+        .course-sidebar {
+            position: sticky;
+            top: 100px;
+        }
+        .sidebar-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 24px rgba(45, 90, 63, 0.06);
+            margin-bottom: 24px;
+        }
+        .sidebar-card h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 18px;
+            color: #2d5a3f;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e8f2e5;
+        }
+        .instructor-detail {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .instructor-detail-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #5a9a6e, #3d7a52);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 26px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        .instructor-detail-info h4 {
+            font-size: 16px;
+            color: #2d5a3f;
+            font-weight: 600;
+        }
+        .instructor-detail-info p {
+            font-size: 13px;
+            color: #7aaa7a;
+            margin-top: 4px;
+        }
+        .instructor-detail-info .instructor-title {
+            font-size: 12px;
+            color: #5a9a6e;
+            margin-top: 2px;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            font-size: 14px;
+            color: #4a7a4a;
+        }
+        .feature-list li::before {
+            content: '✦';
+            color: #5a9a6e;
+            font-size: 12px;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+        .btn-start-learning {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #2d5a3f, #3d7a52);
+            color: #f0f7ed;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .btn-start-learning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(45, 90, 63, 0.3);
+        }
+
+        /* Certificate Section */
+        .certificate-section {
+            background: linear-gradient(135deg, #f5f9f4 0%, #edf5ea 100%);
+            border-radius: 24px;
+            padding: 64px 48px;
+            position: relative;
+            overflow: hidden;
+        }
+        .certificate-section::before {
+            content: '';
+            position: absolute;
+            bottom: -60px; left: -60px;
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(90, 154, 110, 0.08), transparent);
+        }
+        .certificate-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .certificate-visual {
+            display: flex;
+            justify-content: center;
+        }
+        .certificate-mockup {
+            width: 380px;
+            height: 260px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 20px 60px rgba(45, 90, 63, 0.15);
+            position: relative;
+            border: 2px solid #c8d9c0;
+        }
+        .certificate-mockup::before {
+            content: '';
+            position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1px solid #dcead6;
+            border-radius: 12px;
+            pointer-events: none;
+        }
+        .cert-header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .cert-header h4 {
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 22px;
+            color: #1b3a2a;
+            margin-bottom: 4px;
+        }
+        .cert-header p {
+            font-size: 11px;
+            color: #7a9a7a;
+            letter-spacing: 4px;
+        }
+        .cert-body {
+            text-align: center;
+            padding: 16px 0;
+        }
+        .cert-body .cert-name {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 20px;
+            color: #1b3a2a;
+            border-bottom: 1px solid #c8d9c0;
+            display: inline-block;
+            padding-bottom: 4px;
+            margin-bottom: 8px;
+        }
+        .cert-body .cert-desc {
+            font-size: 12px;
+            color: #7a9a7a;
+            line-height: 1.6;
+        }
+        .cert-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px dashed #dcead6;
+        }
+        .cert-footer .cert-date {
+            font-size: 11px;
+            color: #7a9a7a;
+        }
+        .cert-footer .cert-seal {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #5a9a6e, #3d7a52);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            font-family: 'ZCOOL XiaoWei', serif;
+            opacity: 0.9;
+        }
+        .certificate-info h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 28px;
+            color: #1b3a2a;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+        .certificate-info p {
+            color: #5a8a5a;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+        .certificate-features {
+            list-style: none;
+            padding: 0;
+        }
+        .certificate-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            color: #4a7a4a;
+            font-size: 14px;
+        }
+        .certificate-features li::before {
+            content: '✦';
+            color: #5a9a6e;
+            font-size: 12px;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        /* Certificate locked state */
+        .certificate-mockup.locked {
+            opacity: 0.5;
+            filter: grayscale(0.6);
+        }
+        .certificate-mockup.locked::after {
+            content: '🔒 完成全部课程后解锁';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255,255,255,0.92);
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #5a8a5a;
+            font-weight: 500;
+            text-align: center;
+            z-index: 10;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+        .cert-date-placeholder {
+            font-size: 11px;
+            color: #bbb;
+            font-style: italic;
+        }
+
+        /* Learning Path Section */
+        .learning-path-section {
+            padding: 80px 0;
+        }
+        .path-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            position: relative;
+        }
+        .path-grid::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 12.5%;
+            right: 12.5%;
+            height: 2px;
+            background: linear-gradient(90deg, #dcead6, #c8d9c0, #5a9a6e, #c8d9c0, #dcead6);
+            z-index: 0;
+        }
+        .path-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 4px 24px rgba(27, 58, 42, 0.06);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        .path-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(27, 58, 42, 0.12);
+        }
+        .path-step {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1b3a2a, #2d5a3f);
+            color: #f0f7ed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 20px;
+            margin: 0 auto 16px;
+        }
+        .path-card h4 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 17px;
+            color: #1b3a2a;
+            margin-bottom: 8px;
+        }
+        .path-card p {
+            font-size: 13px;
+            color: #7a9a7a;
+            line-height: 1.6;
+        }
+        .path-card .path-courses {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #5a9a6e;
+            font-weight: 500;
+        }
+
+        /* ========== Video Modal ========== */
+        .video-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+        }
+        .video-modal-overlay.active {
+            display: flex;
+        }
+        .video-modal {
+            background: #fff;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            overflow: hidden;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+            animation: modalIn 0.3s ease;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .video-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 28px;
+            border-bottom: 1px solid #e8f2e5;
+        }
+        .video-modal-header h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 18px;
+            color: #2d5a3f;
+        }
+        .video-modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: #f0f7ed;
+            color: #5a8a5a;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .video-modal-close:hover {
+            background: #2d5a3f;
+            color: #fff;
+        }
+        .video-modal-body {
+            padding: 0;
+            position: relative;
+            background: #000;
+        }
+        .video-modal-body video {
+            width: 100%;
+            display: block;
+            max-height: 450px;
+            object-fit: contain;
+            background: #000;
+        }
+        .video-modal-footer {
+            padding: 20px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f5f9f4;
+        }
+        .video-progress-info {
+            font-size: 14px;
+            color: #5a8a5a;
+        }
+        .video-progress-info .progress-text {
+            font-weight: 600;
+            color: #2d5a3f;
+        }
+        .btn-complete-lesson {
+            padding: 12px 32px;
+            background: linear-gradient(135deg, #2d5a3f, #3d7a52);
+            color: #f0f7ed;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: none;
+        }
+        .btn-complete-lesson.visible {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-complete-lesson:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(45, 90, 63, 0.3);
+        }
+        .btn-complete-lesson:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .video-watching-hint {
+            font-size: 13px;
+            color: #e65100;
+            background: #fff3e0;
+            padding: 8px 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ========== Footer Navigation ========== */
+        .footer-nav {
+            background: linear-gradient(135deg, #1b3a2a 0%, #2d5a3f 50%, #0f2e1f 100%);
+            padding: 60px 0 0 0;
+            color: #f0f7ed;
+            position: relative;
+            overflow: hidden;
+        }
+        .footer-nav::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="40" opacity="0.03" fill="white">茶</text></svg>') repeat;
+            background-size: 80px 80px;
+            pointer-events: none;
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 1;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 48px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid rgba(240, 247, 237, 0.15);
+        }
+        .footer-brand h3 {
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 24px;
+            color: #f0f7ed;
+            margin-bottom: 12px;
+        }
+        .footer-brand p {
+            font-size: 13px;
+            color: rgba(240, 247, 237, 0.6);
+            line-height: 1.8;
+            max-width: 280px;
+        }
+        .footer-col h4 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 16px;
+            color: #f0f7ed;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(168, 201, 160, 0.3);
+        }
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        .footer-col ul li a {
+            font-size: 14px;
+            color: rgba(240, 247, 237, 0.65);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .footer-col ul li a:hover {
+            color: #a8c9a0;
+            padding-left: 4px;
+        }
+        .footer-col ul li a .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ff4444;
+            display: inline-block;
+            animation: livePulse 1.5s ease infinite;
+        }
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            font-size: 12px;
+            color: rgba(240, 247, 237, 0.4);
+        }
+        .footer-bottom a {
+            color: rgba(240, 247, 237, 0.5);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-bottom a:hover {
+            color: #a8c9a0;
+        }
+
+        /* Progress bar for course */
+        .course-progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e8f2e5;
+            border-radius: 3px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+        .course-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #5a9a6e, #2d5a3f);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+        .course-progress-text {
+            font-size: 12px;
+            color: #7aaa7a;
+            margin-top: 6px;
+            text-align: right;
+        }
+
+        /* ========== Quiz Modal ========== */
+        .quiz-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 10001;
+            justify-content: center;
+            align-items: flex-start;
+            backdrop-filter: blur(4px);
+            overflow-y: auto;
+            padding: 40px 20px;
+        }
+        .quiz-modal-overlay.active {
+            display: flex;
+        }
+        .quiz-modal {
+            background: #fff;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 720px;
+            overflow: hidden;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+            animation: modalIn 0.3s ease;
+        }
+        .quiz-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 28px;
+            border-bottom: 1px solid #e8f2e5;
+            background: linear-gradient(135deg, #2d5a3f, #1b3a2a);
+            color: #f0f7ed;
+        }
+        .quiz-modal-header h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 18px;
+            color: #f0f7ed;
+        }
+        .quiz-progress-bar-top {
+            flex: 1;
+            margin: 0 20px;
+            height: 6px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .quiz-progress-bar-top .quiz-progress-fill {
+            height: 100%;
+            background: #a8c9a0;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        .quiz-modal-body {
+            padding: 28px;
+            max-height: 65vh;
+            overflow-y: auto;
+        }
+        .quiz-question {
+            margin-bottom: 24px;
+        }
+        .quiz-question-text {
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            color: #1b3a2a;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .quiz-question-num {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #2d5a3f;
+            color: #f0f7ed;
+            text-align: center;
+            line-height: 28px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        .quiz-options {
+            list-style: none;
+            padding: 0;
+        }
+        .quiz-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            border: 2px solid #e8f2e5;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            color: #2d5a3f;
+            line-height: 1.5;
+        }
+        .quiz-option:hover {
+            border-color: #a8c9a0;
+            background: #f5f9f4;
+        }
+        .quiz-option.selected {
+            border-color: #2d5a3f;
+            background: #edf5ea;
+        }
+        .quiz-option.correct {
+            border-color: #2e7d32;
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        .quiz-option.wrong {
+            border-color: #c62828;
+            background: #ffebee;
+            color: #c62828;
+        }
+        .quiz-option-label {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #a8c9a0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+        .quiz-option.selected .quiz-option-label {
+            background: #2d5a3f;
+            border-color: #2d5a3f;
+            color: #f0f7ed;
+        }
+        .quiz-modal-footer {
+            padding: 20px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f5f9f4;
+            border-top: 1px solid #e8f2e5;
+        }
+        .quiz-score-info {
+            font-size: 14px;
+            color: #5a8a5a;
+        }
+        .quiz-score-info .score-value {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: #2d5a3f;
+        }
+        .btn-submit-quiz {
+            padding: 12px 32px;
+            background: linear-gradient(135deg, #2d5a3f, #3d7a52);
+            color: #f0f7ed;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-submit-quiz:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(45, 90, 63, 0.3);
+        }
+        .btn-submit-quiz:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .quiz-result {
+            text-align: center;
+            padding: 32px 20px;
+        }
+        .quiz-result-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+        .quiz-result h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 24px;
+            color: #2d5a3f;
+            margin-bottom: 12px;
+        }
+        .quiz-result p {
+            font-size: 15px;
+            color: #5a8a5a;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .quiz-result .result-score {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: #2d5a3f;
+            margin-bottom: 4px;
+        }
+        .quiz-result .result-label {
+            font-size: 14px;
+            color: #7aaa7a;
+        }
+        .btn-quiz-close {
+            padding: 12px 32px;
+            background: linear-gradient(135deg, #2d5a3f, #3d7a52);
+            color: #f0f7ed;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 16px;
+        }
+        .btn-quiz-close:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(45, 90, 63, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .course-detail {
+                grid-template-columns: 1fr;
+            }
+            .course-sidebar {
+                position: static;
+            }
+            .path-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .path-grid::before {
+                display: none;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+        }
+        @media (max-width: 768px) {
+            .certificate-grid {
+                grid-template-columns: 1fr;
+            }
+            .path-grid {
+                grid-template-columns: 1fr;
+            }
+            .filter-tags {
+                gap: 8px;
+            }
+            .filter-tag {
+                padding: 8px 20px;
+                font-size: 13px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== Page Header ========== -->
+    <section class="page-header courses-hero">
+        <div class="container">
+            <div class="page-header-content">
+                <h1 class="page-title" style="font-family: 'ZCOOL XiaoWei', serif; font-size: 42px; color: #f0f7ed; margin-bottom: 16px;">数字茶学 · 在线微专业课程</h1>
+                <p class="page-subtitle" style="font-family: 'Noto Sans SC', sans-serif; font-size: 16px; color: rgba(240, 247, 237, 0.8); font-weight: 300;">联合高校与非遗传承人，体系化茶学教育</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Course List ========== -->
+    <section class="section" style="padding: 80px 0;">
+        <div class="container">
+            <!-- Filter Tags -->
+            <div class="filter-tags">
+                <button class="filter-tag active" data-filter="all">全部</button>
+                <button class="filter-tag" data-filter="heritage">非遗技艺</button>
+                <button class="filter-tag" data-filter="history">茶史鉴赏</button>
+                <button class="filter-tag" data-filter="design">茶席设计</button>
+                <button class="filter-tag" data-filter="aesthetics">茶道美学</button>
+            </div>
+
+            <!-- Course Cards Grid -->
+            <div class="grid-3" id="courseCardsGrid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;">
+
+                <!-- Course 1: 非遗制茶技艺入门 -->
+                <div class="course-card selected" data-course-id="0" data-category="heritage">
+                    <div class="course-card-header">
+                        <h3>非遗制茶技艺入门</h3>
+                        <p>涵盖六大茶类基础制作工艺，从鲜叶到成茶的全流程解析</p>
+                    </div>
+                    <div class="course-card-body">
+                        <div class="course-instructor">
+                            <div class="course-instructor-avatar">张</div>
+                            <div class="course-instructor-info">
+                                <h5>张明远</h5>
+                                <p>国家级非遗传承人</p>
+                            </div>
+                        </div>
+                        <div class="course-hours">共 12 课时 · 基础入门</div>
+                        <div class="course-meta">
+                            <div class="course-meta-item">
+                                <div class="meta-value">3,280</div>
+                                <div class="meta-label">已学学员</div>
+                            </div>
+                            <div class="course-meta-item">
+                                <div class="meta-value">4.9</div>
+                                <div class="meta-label">学员评分</div>
+                            </div>
+                            <div class="course-price free">免费</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2: 中国茶史精讲 -->
+                <div class="course-card" data-course-id="1" data-category="history">
+                    <div class="course-card-header">
+                        <h3>中国茶史精讲</h3>
+                        <p>从先秦到当代的茶文化演变，纵览五千年茶文明脉络</p>
+                    </div>
+                    <div class="course-card-body">
+                        <div class="course-instructor">
+                            <div class="course-instructor-avatar">李</div>
+                            <div class="course-instructor-info">
+                                <h5>李文渊</h5>
+                                <p>茶文化史学教授</p>
+                            </div>
+                        </div>
+                        <div class="course-hours">共 18 课时 · 进阶课程</div>
+                        <div class="course-meta">
+                            <div class="course-meta-item">
+                                <div class="meta-value">1,860</div>
+                                <div class="meta-label">已学学员</div>
+                            </div>
+                            <div class="course-meta-item">
+                                <div class="meta-value">4.8</div>
+                                <div class="meta-label">学员评分</div>
+                            </div>
+                            <div class="course-price">¥199</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 3: 茶席设计与美学 -->
+                <div class="course-card" data-course-id="2" data-category="design">
+                    <div class="course-card-header">
+                        <h3>茶席设计与美学</h3>
+                        <p>学习茶席布置与空间美学，打造属于自己的茶室意境</p>
+                    </div>
+                    <div class="course-card-body">
+                        <div class="course-instructor">
+                            <div class="course-instructor-avatar">陈</div>
+                            <div class="course-instructor-info">
+                                <h5>陈雅琴</h5>
+                                <p>茶空间设计师</p>
+                            </div>
+                        </div>
+                        <div class="course-hours">共 15 课时 · 实践课程</div>
+                        <div class="course-meta">
+                            <div class="course-meta-item">
+                                <div class="meta-value">2,140</div>
+                                <div class="meta-label">已学学员</div>
+                            </div>
+                            <div class="course-meta-item">
+                                <div class="meta-value">4.9</div>
+                                <div class="meta-label">学员评分</div>
+                            </div>
+                            <div class="course-price">¥299</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 4: 武夷岩茶专题 -->
+                <div class="course-card" data-course-id="3" data-category="heritage">
+                    <div class="course-card-header">
+                        <h3>武夷岩茶专题</h3>
+                        <p>深入大红袍制作技艺，领略岩骨花香的独特魅力</p>
+                    </div>
+                    <div class="course-card-body">
+                        <div class="course-instructor">
+                            <div class="course-instructor-avatar">王</div>
+                            <div class="course-instructor-info">
+                                <h5>王岩生</h5>
+                                <p>武夷岩茶非遗传承人</p>
+                            </div>
+                        </div>
+                        <div class="course-hours">共 10 课时 · 专题课程</div>
+                        <div class="course-meta">
+                            <div class="course-meta-item">
+                                <div class="meta-value">1,520</div>
+                                <div class="meta-label">已学学员</div>
+                            </div>
+                            <div class="course-meta-item">
+                                <div class="meta-value">4.9</div>
+                                <div class="meta-label">学员评分</div>
+                            </div>
+                            <div class="course-price">¥168</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 5: 茶道礼仪与修行 -->
+                <div class="course-card" data-course-id="4" data-category="aesthetics">
+                    <div class="course-card-header">
+                        <h3>茶道礼仪与修行</h3>
+                        <p>中日茶道对比与实践，在茶中修心养性</p>
+                    </div>
+                    <div class="course-card-body">
+                        <div class="course-instructor">
+                            <div class="course-instructor-avatar">林</div>
+                            <div class="course-instructor-info">
+                                <h5>林清远</h5>
+                                <p>茶道文化学者</p>
+                            </div>
+                        </div>
+                        <div class="course-hours">共 8 课时 · 精品课程</div>
+                        <div class="course-meta">
+                            <div class="course-meta-item">
+                                <div class="meta-value">980</div>
+                                <div class="meta-label">已学学员</div>
+                            </div>
+                            <div class="course-meta-item">
+                                <div class="meta-value">4.8</div>
+                                <div class="meta-label">学员评分</div>
+                            </div>
+                            <div class="course-price">¥128</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 6: 茶叶审评与品鉴 -->
+                <div class="course-card" data-course-id="5" data-category="aesthetics">
+                    <div class="course-card-header">
+                        <h3>茶叶审评与品鉴</h3>
+                        <p>专业品鉴方法论，培养敏锐的茶叶感官辨识能力</p>
+                    </div>
+                    <div class="course-card-body">
+                        <div class="course-instructor">
+                            <div class="course-instructor-avatar">赵</div>
+                            <div class="course-instructor-info">
+                                <h5>赵品然</h5>
+                                <p>国家一级评茶师</p>
+                            </div>
+                        </div>
+                        <div class="course-hours">共 12 课时 · 专业课程</div>
+                        <div class="course-meta">
+                            <div class="course-meta-item">
+                                <div class="meta-value">1,360</div>
+                                <div class="meta-label">已学学员</div>
+                            </div>
+                            <div class="course-meta-item">
+                                <div class="meta-value">4.7</div>
+                                <div class="meta-label">学员评分</div>
+                            </div>
+                            <div class="course-price">¥248</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Course Detail ========== -->
+    <section class="section" style="background: #f5f9f4; padding: 0;">
+        <div class="container">
+            <div class="course-detail">
+                <!-- Left: Curriculum (dynamic) -->
+                <div class="course-curriculum" id="courseCurriculum">
+                    <!-- Content will be dynamically generated by JS -->
+                </div>
+
+                <!-- Right: Sidebar (dynamic) -->
+                <div class="course-sidebar" id="courseSidebar">
+                    <!-- Content will be dynamically generated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Certificate Section ========== -->
+    <section class="section" style="padding: 80px 0;">
+        <div class="container">
+            <div class="certificate-section">
+                <div class="certificate-grid">
+                    <div class="certificate-visual">
+                        <div class="certificate-mockup locked" id="certMockup">
+                            <div class="cert-header">
+                                <h4>结业证书</h4>
+                                <p>CERTIFICATE OF COMPLETION</p>
+                            </div>
+                            <div class="cert-body">
+                                <div class="cert-name" id="certName">茶韵学员</div>
+                                <p class="cert-desc" id="certDesc">已完成《非遗制茶技艺入门》全部课程学习<br>经考核合格，特发此证</p>
+                            </div>
+                            <div class="cert-footer">
+                                <div class="cert-date" id="certDate">
+                                    <span class="cert-date-placeholder">完成学习后自动生成结业日期</span>
+                                </div>
+                                <div class="cert-seal">茶韵</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="certificate-info">
+                        <h3>官方认证结业证书</h3>
+                        <p>完成课程学习并通过结业考核后，您将获得由非遗茶韵平台联合非遗传承人共同签发的电子结业证书，证书具有唯一编号，可在线验证真伪。</p>
+                        <ul class="certificate-features">
+                            <li>联合非遗传承人与高校权威认证</li>
+                            <li>区块链存证，证书不可篡改</li>
+                            <li>支持下载高清 PDF 版本打印留存</li>
+                            <li>一键分享至 LinkedIn 等职业社交平台</li>
+                            <li>证书编号永久可查，在线验证真伪</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Learning Path Section ========== -->
+    <section class="learning-path-section" style="background: #f5f9f4;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 48px;">
+                <h2 style="font-family: 'ZCOOL XiaoWei', serif; font-size: 32px; color: #1b3a2a; margin-bottom: 12px;">学习路径推荐</h2>
+                <p style="font-family: 'Noto Sans SC', sans-serif; color: #7a9a7a; font-size: 15px;">从入门到精通，为你规划最佳学习路线</p>
+            </div>
+            <div class="path-grid">
+                <div class="path-card">
+                    <div class="path-step">壹</div>
+                    <h4>茶学启蒙</h4>
+                    <p>建立对茶文化的整体认知，了解六大茶类基础知识</p>
+                    <div class="path-courses">推荐 2 门课程</div>
+                </div>
+                <div class="path-card">
+                    <div class="path-step">贰</div>
+                    <h4>技艺精进</h4>
+                    <p>深入学习制茶技艺与品鉴方法，掌握专业核心技能</p>
+                    <div class="path-courses">推荐 3 门课程</div>
+                </div>
+                <div class="path-card">
+                    <div class="path-step">叁</div>
+                    <h4>美学修养</h4>
+                    <p>提升茶席设计与茶道美学素养，培养审美能力</p>
+                    <div class="path-courses">推荐 2 门课程</div>
+                </div>
+                <div class="path-card">
+                    <div class="path-step">肆</div>
+                    <h4>融会贯通</h4>
+                    <p>结合理论与实践，参与线下研学，成为茶文化达人</p>
+                    <div class="path-courses">推荐 2 门课程 + 线下研学</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Footer Navigation ========== -->
+    <footer class="footer-nav">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>非遗茶韵</h3>
+                    <p>传承千年茶文化，让世界品味中国茶。联合非遗传承人与高校，打造体系化茶学教育平台。</p>
+                </div>
+                <div class="footer-col">
+                    <h4>课程中心</h4>
+                    <ul>
+                        <li><a href="courses_mccy.html">全部课程</a></li>
+                        <li><a href="courses_mccy.html">非遗制茶技艺</a></li>
+                        <li><a href="courses_mccy.html">茶史精讲</a></li>
+                        <li><a href="courses_mccy.html">茶席设计</a></li>
+                        <li><a href="courses_mccy.html">茶叶品鉴</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>探索发现</h4>
+                    <ul>
+                        <li><a href="index_mccy.html">首页</a></li>
+                        <li><a href="tea-culture_mccy.html">茶文化</a></li>
+                        <li><a href="tea-master_mccy.html">茶大师</a></li>
+                        <li><a href="tea-map-platform_mccy.html">茶地图</a></li>
+                        <li><a href="sixtea_mccy.html">六大茶类</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>互动参与</h4>
+                    <ul>
+                        <li><a href="livestream_mccy.html"><span class="live-dot"></span> 直播课堂</a></li>
+                        <li><a href="talking_mccy.html">茶友社区</a></li>
+                        <li><a href="booking_mccy.html">预约体验</a></li>
+                        <li><a href="adopt_mccy.html">茶园认养</a></li>
+                        <li><a href="exhibition_mccy.html">线上展览</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 非遗茶韵 · 数字茶学平台 · 保留所有权利</span>
+                <span>
+                    <a href="index_mccy.html">首页</a> &nbsp;|&nbsp;
+                    <a href="about_mccy.html">关于我们</a> &nbsp;|&nbsp;
+                    <a href="livestream_mccy.html">直播</a> &nbsp;|&nbsp;
+                    <a href="courses_mccy.html">课程</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" aria-label="回到顶部">↑</button>
+    <script src="_shared/js/mains.js"></script>
+
+    <!-- ========== Video Modal ========== -->
+    <div class="video-modal-overlay" id="videoModal">
+        <div class="video-modal">
+            <div class="video-modal-header">
+                <h3 id="videoModalTitle">课程视频</h3>
+                <button class="video-modal-close" id="videoModalClose">&times;</button>
+            </div>
+            <div class="video-modal-body">
+                <video id="videoPlayer" controls playsinline>
+                    <source id="videoSource" src="" type="video/mp4">
+                    您的浏览器不支持视频播放
+                </video>
+            </div>
+            <div class="video-modal-footer">
+                <div class="video-progress-info" id="videoProgressInfo">
+                    <div class="video-watching-hint" id="videoWatchingHint">
+                        ⏳ 请观看完整视频后标记完成
+                    </div>
+                </div>
+                <button class="btn-complete-lesson" id="btnCompleteLesson" disabled>
+                    ✓ 标记本节完成
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== Quiz Modal ========== -->
+    <div class="quiz-modal-overlay" id="quizModal">
+        <div class="quiz-modal">
+            <div class="quiz-modal-header">
+                <h3 id="quizModalTitle">章节测验</h3>
+                <div class="quiz-progress-bar-top">
+                    <div class="quiz-progress-fill" id="quizProgressFill" style="width: 0%"></div>
+                </div>
+                <span id="quizCounter" style="font-size:13px;color:rgba(240,247,237,0.7);white-space:nowrap;">0/10</span>
+            </div>
+            <div class="quiz-modal-body" id="quizBody">
+                <!-- Questions will be dynamically generated -->
+            </div>
+            <div class="quiz-modal-footer">
+                <div class="quiz-score-info" id="quizScoreInfo">
+                    <span>已答 <span class="score-value" id="quizAnswered">0</span> / 10 题</span>
+                </div>
+                <button class="btn-submit-quiz" id="btnSubmitQuiz" disabled>提交测验</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // ============================================================
+    //  QUIZ DATA — 10 questions per chapter quiz
+    // ============================================================
+    const quizData = {
+        // 课程0 非遗制茶技艺入门
+        '0_0': [
+            { q: '中国六大茶类中，发酵程度最高的是哪种茶？', options: ['绿茶', '红茶', '乌龙茶', '黑茶'], answer: 3 },
+            { q: '以下哪种茶属于不发酵茶？', options: ['白茶', '绿茶', '红茶', '黑茶'], answer: 1 },
+            { q: '乌龙茶（青茶）的发酵程度大致在什么范围？', options: ['0%-5%', '10%-20%', '30%-70%', '80%-100%'], answer: 2 },
+            { q: '白茶的制作工艺中最具特色的是什么？', options: ['杀青', '揉捻', '自然萎凋干燥', '渥堆发酵'], answer: 2 },
+            { q: '黄茶与绿茶的主要区别在于多了一道什么工艺？', options: ['揉捻', '闷黄', '烘焙', '筛分'], answer: 1 },
+            { q: '以下哪个不是中国六大茶类之一？', options: ['花茶', '绿茶', '红茶', '黑茶'], answer: 0 },
+            { q: '普洱茶属于六大茶类中的哪一类？', options: ['红茶', '绿茶', '黑茶', '乌龙茶'], answer: 2 },
+            { q: '茶叶的"发酵"实际上主要是什么过程？', options: ['酒精发酵', '乳酸发酵', '酶促氧化', '醋酸发酵'], answer: 2 },
+            { q: '西湖龙井属于哪种茶类？', options: ['红茶', '绿茶', '乌龙茶', '白茶'], answer: 1 },
+            { q: '以下哪种茶以"兰花香"著称？', options: ['龙井', '铁观音', '碧螺春', '普洱'], answer: 1 }
+        ],
+        '0_1': [
+            { q: '制茶的第一道初制工艺通常是什么？', options: ['杀青', '萎凋', '揉捻', '干燥'], answer: 1 },
+            { q: '绿茶为什么需要"杀青"？', options: ['增加香气', '阻止酶促氧化', '改变茶叶颜色', '去除杂质'], answer: 1 },
+            { q: '炒青和蒸青的主要区别是什么？', options: ['萎凋方式不同', '杀青加热介质不同', '揉捻力度不同', '干燥温度不同'], answer: 1 },
+            { q: '揉捻的主要目的是什么？', options: ['去除苦味', '破坏细胞组织使茶汁附着表面', '增加重量', '改变茶类'], answer: 1 },
+            { q: '红茶的"渥红"工艺实际上是指什么？', options: ['渥堆', '发酵', '杀青', '揉捻'], answer: 1 },
+            { q: '以下哪种杀青方式最常用于龙井茶？', options: ['蒸青', '炒青', '烘青', '晒青'], answer: 1 },
+            { q: '干燥工艺对茶叶的主要作用是什么？', options: ['增加发酵度', '蒸发水分便于保存', '改变茶叶品种', '增加重量'], answer: 1 },
+            { q: '白茶不经过杀青和揉捻，其品质形成主要靠什么？', options: ['人工发酵', '自然萎凋和干燥', '高温烘焙', '蒸汽处理'], answer: 1 },
+            { q: '乌龙茶制作中特有的"做青"工艺包括哪些操作？', options: ['杀青和揉捻', '摇青和晾青交替', '蒸青和烘焙', '渥堆和干燥'], answer: 1 },
+            { q: '黑茶的"渥堆"工艺类似于以下哪种食品的制作？', options: ['酿酒', '酱油发酵', '醋酸发酵', '奶酪发酵'], answer: 1 }
+        ],
+        '0_2': [
+            { q: '茶叶精制过程中的"毛茶"是指什么？', options: ['有毛的茶叶', '初制后未精制的茶叶', '低等级茶叶', '野生茶叶'], answer: 1 },
+            { q: '茶叶感官审评的"五步法"包括哪些步骤？', options: ['看、摸、闻、舔、嚼', '观形、察色、闻香、品味、看叶底', '量重、测水、品汤、闻杯、观叶', '选器、投茶、冲泡、出汤、品饮'], answer: 1 },
+            { q: '"中国传统制茶技艺及其相关习俗"被列入联合国非遗名录是在哪一年？', options: ['2020年', '2021年', '2022年', '2023年'], answer: 2 },
+            { q: '以下哪个不是茶叶精制工序？', options: ['筛分', '拣剔', '拼配', '杀青'], answer: 3 },
+            { q: '审评茶叶时，闻香的正确方法是什么？', options: ['深吸一口气', '轻轻嗅闻杯盖或茶汤散发出的香气', '将鼻子浸入茶汤', '扇动茶汤闻香'], answer: 1 },
+            { q: '"叶底"指的是什么？', options: ['茶叶底部的嫩芽', '冲泡后的茶渣', '茶叶的根部', '茶树落叶'], answer: 1 },
+            { q: '以下哪种茶的精制过程最复杂？', options: ['绿茶', '白茶', '乌龙茶', '黄茶'], answer: 2 },
+            { q: '茶叶拼配的主要目的是什么？', options: ['增加重量', '稳定品质和风格', '改变茶类', '降低成本'], answer: 1 },
+            { q: '中国有哪些传统制茶技艺被列入联合国教科文组织非遗名录？', options: ['仅绿茶制作', '仅红茶制作', '涵盖多类传统制茶技艺及相关习俗', '仅乌龙茶制作'], answer: 2 },
+            { q: '审评用水的标准要求是什么？', options: ['自来水即可', '纯净水或蒸馏水', '矿泉水', '河水'], answer: 1 }
+        ],
+        // 课程1 中国茶史精讲
+        '1_0': [
+            { q: '"神农尝百草，日遇七十二毒，得荼而解之"记载于哪部典籍？', options: ['《茶经》', '《神农本草经》', '《诗经》', '《尔雅》'], answer: 1 },
+            { q: '中国古代"茶"字最早出现于何时？', options: ['先秦时期', '西汉时期', '唐代', '宋代'], answer: 0 },
+            { q: '唐代茶圣陆羽所著的茶学专著叫什么？', options: ['《茶录》', '《茶经》', '《茶谱》', '《茶论》'], answer: 1 },
+            { q: '唐代的饮茶方式主要是？', options: ['泡茶法', '煎茶法', '点茶法', '煮茶法'], answer: 1 },
+            { q: '宋代流行的饮茶方式是？', options: ['煎茶法', '泡茶法', '点茶法', '煮茶法'], answer: 2 },
+            { q: '宋代"斗茶"主要比什么？', options: ['茶树高度', '茶汤的汤花与颜色', '茶叶产量', '茶园面积'], answer: 1 },
+            { q: '中国茶最初的主要用途是什么？', options: ['日常饮品', '药用和祭祀', '礼品交换', '调料佐料'], answer: 1 },
+            { q: '魏晋南北朝时期，饮茶风气开始在哪个群体中流行？', options: ['普通百姓', '文人雅士和佛教徒', '宫廷贵族', '商人阶层'], answer: 1 },
+            { q: '"茶"字的简化前古字是"荼"，在什么时期正式改为"茶"？', options: ['先秦', '汉代', '唐代', '宋代'], answer: 2 },
+            { q: '唐代煎茶法中，将茶饼碾碎后用什么方式煮？', options: ['直接沸水冲泡', '在釜中烧水煎煮并加入调料', '用蒸汽加热', '冷水浸泡'], answer: 1 }
+        ],
+        '1_1': [
+            { q: '明代饮茶方式发生了什么重大变革？', options: ['从泡茶改为煎茶', '从团茶改为散茶冲泡', '从煮茶改为点茶', '从散茶改为团茶'], answer: 1 },
+            { q: '废除团茶、提倡散茶的皇帝是谁？', options: ['唐太宗', '宋徽宗', '明太祖朱元璋', '清乾隆'], answer: 2 },
+            { q: '清代中国茶叶出口的主要贸易方式是？', options: ['丝绸之路', '茶马古道和海上茶叶贸易', '郑和下西洋', '边境互市'], answer: 1 },
+            { q: '茶马古道主要连接了哪两个地区？', options: ['中原与西域', '西南产茶区与青藏高原', '江南与东北', '东南沿海与东南亚'], answer: 1 },
+            { q: '英国下午茶文化的形成与中国哪种茶密切相关？', options: ['绿茶', '红茶', '乌龙茶', '白茶'], answer: 1 },
+            { q: '近代中国茶业衰落的主要原因是什么？', options: ['品质下降', '印度、斯里兰卡等国的竞争', '国内消费减少', '气候变差'], answer: 1 },
+            { q: '中国茶何时被正式列入世界非物质文化遗产？', options: ['2020年11月', '2021年11月', '2022年11月', '2023年11月'], answer: 2 },
+            { q: '"工夫红茶"中的"工夫"是指什么？', options: ['制作时间很长', '精工细作的方法', '功夫茶道', '产地名称'], answer: 1 },
+            { q: '鸦片战争前后，茶叶在中国出口贸易中占什么地位？', options: ['微不足道', '与丝绸、瓷器并列的重要出口商品', '主要出口商品之一', '已基本停止出口'], answer: 1 },
+            { q: '当代中国茶文化全球传播的重要平台是什么？', options: ['仅靠传统茶馆', '茶博会、茶文化节和国际贸易', '仅靠旅游业', '仅靠网络'], answer: 1 }
+        ],
+        '1_2': [
+            { q: '"禅茶一味"这一理念源自哪个宗教与茶的结合？', options: ['道教', '佛教', '儒家', '基督教'], answer: 1 },
+            { q: '以下哪位文人以茶诗闻名，留下了大量茶文化作品？', options: ['李白', '苏轼', '杜甫', '白居易'], answer: 1 },
+            { q: '日本茶道源于中国哪个朝代的饮茶方式？', options: ['唐代煎茶', '宋代点茶', '明代泡茶', '汉代煮茶'], answer: 1 },
+            { q: '英国下午茶约起源于哪个世纪？', options: ['16世纪', '17世纪', '18世纪', '19世纪'], answer: 3 },
+            { q: '中国茶文化通过什么路径传播到日本？', options: ['海上丝绸之路', '遣唐使和留学僧', '茶马古道', '郑和下西洋'], answer: 1 },
+            { q: '日本茶道的集大成者是谁？', options: ['荣西', '千利休', '村田珠光', '武野绍鸥'], answer: 1 },
+            { q: '以下哪个是中国传统茶文化中重要的审美理念？', options: ['奢华浮夸', '自然含蓄', '极简主义', '工业化'], answer: 1 },
+            { q: '宋代宋徽宗亲自撰写了哪部茶学著作？', options: ['《茶经》', '《大观茶论》', '《茶录》', '《品茶要录》'], answer: 1 },
+            { q: '茶文化研究方法论中，田野调查主要用于什么？', options: ['文献考证', '实地考察茶区茶俗', '实验室化学分析', '历史档案研究'], answer: 1 },
+            { q: '陆羽《茶经》共有几篇？', options: ['三篇', '五篇', '八篇', '十篇'], answer: 2 }
+        ],
+        // 课程2 茶席设计与美学
+        '2_0': [
+            { q: '茶席设计的核心理念是什么？', options: ['奢华华丽', '和谐统一与自然之美', '极简到极致', '色彩鲜艳夺目'], answer: 1 },
+            { q: '茶席中"主角"通常是什么？', options: ['花器', '茶壶', '茶杯', '整套茶具的搭配'], answer: 3 },
+            { q: '以下哪种颜色不适合作为茶席主色调？', options: ['素白', '淡绿', '大红亮蓝', '米黄'], answer: 2 },
+            { q: '茶席中的"席布"一般选用什么材质？', options: ['丝绸', '棉麻', '化纤', '塑料'], answer: 1 },
+            { q: '春日茶席适合选择什么花材？', options: ['梅花', '桃花或樱花', '菊花', '荷花'], answer: 1 },
+            { q: '以下哪种茶器不属于基本的茶席配置？', options: ['茶壶', '公道杯', '茶杯', '花盆'], answer: 3 },
+            { q: '茶席设计中"留白"的美学原则源自什么？', options: ['西方绘画', '中国传统书画美学', '日本建筑', '印度艺术'], answer: 1 },
+            { q: '盖碗又称"三才杯"，"三才"指什么？', options: ['天地人', '金木水', '日月星', '福禄寿'], answer: 0 },
+            { q: '茶席中的花器摆放位置通常在哪？', options: ['正中央', '茶席前方一侧', '背后', '地上'], answer: 1 },
+            { q: '茶席高低错落的布置原则是为了什么？', options: ['节省空间', '营造层次感和视觉美感', '方便搬运', '防止倾倒'], answer: 1 }
+        ],
+        '2_1': [
+            { q: '茶室设计中最理想的采光来源是什么？', options: ['强烈的荧光灯', '柔和的自然光', '霓虹灯', '全黑环境'], answer: 1 },
+            { q: '中国传统茶室中常引入的"自然四元素"是指？', options: ['金银铜铁', '花木水石', '琴棋书画', '风花雪月'], answer: 1 },
+            { q: '茶室中"动线设计"主要考虑什么？', options: ['灯光走向', '人在空间中的活动路径', '茶水流向', '空气流通方向'], answer: 1 },
+            { q: '以下哪种风格属于现代茶室设计趋势？', options: ['完全仿古', '中式简约与自然融合', '欧式宫廷', '工业粗犷'], answer: 1 },
+            { q: '茶室中的"禅意"主要通过什么营造？', options: ['大量装饰', '简洁的空间和自然材质', '鲜艳色彩', '复杂图案'], answer: 1 },
+            { q: '茶室的层高一般建议不低于多少？', options: ['1.5米', '2米', '2.5米', '3.5米'], answer: 2 },
+            { q: '以下哪种材料最适合茶室的地面？', options: ['大理石', '原木或竹材', '瓷砖', '水泥'], answer: 1 },
+            { q: '茶室中放置"挂画"的最佳位置是？', options: ['正对门口', '主座位正前方视线所及之处', '窗户上', '天花板上'], answer: 1 },
+            { q: '现代茶室设计中，茶水吧台的高度一般设计为？', options: ['0.5米', '0.7-0.8米', '1.2米', '1.5米'], answer: 1 },
+            { q: '日式茶室的"床之间"（壁龛）通常用来放置什么？', options: ['茶具', '花器和挂轴', '坐垫', '灯具'], answer: 1 }
+        ],
+        '2_2': [
+            { q: '二十四节气中，最适合饮明前茶的节气是？', options: ['立春', '清明', '芒种', '白露'], answer: 1 },
+            { q: '茶席摄影中最重要的光线运用原则是？', options: ['使用闪光灯', '利用自然侧光或逆光', '强烈顶光', '全黑暗光'], answer: 1 },
+            { q: '拍摄茶席照片时，以下哪个角度最能体现层次感？', options: ['正上方俯拍', '45度侧俯拍', '正侧面平拍', '仰拍'], answer: 1 },
+            { q: '秋日茶席适合选用什么色调？', options: ['粉嫩色', '暖橙金黄', '清新蓝绿', '明亮紫色'], answer: 1 },
+            { q: '主题茶席设计的首要步骤是什么？', options: ['购买茶具', '确定主题和意境', '选择茶叶', '邀请宾客'], answer: 1 },
+            { q: '"茶席与节气文化"体现了中国茶文化的什么特点？', options: ['商业化', '天人合一、顺时而饮', '标准化', '西方化'], answer: 1 },
+            { q: '冬季茶席中常使用的花材是？', options: ['桃花', '梅花或腊梅', '荷花', '樱花'], answer: 1 },
+            { q: '茶席摄影中"景深"的运用是为了？', options: ['提高亮度', '突出主体虚化背景', '增加色彩', '放大尺寸'], answer: 1 },
+            { q: '茶席设计的"意境"是指什么？', options: ['昂贵的器物', '通过布置传达出的精神氛围和情感', '茶席的面积', '茶叶的种类'], answer: 1 },
+            { q: '以下哪项不属于茶席摄影的基本构图原则？', options: ['三分法构图', '对称构图', '杂乱无章', '留白构图'], answer: 2 }
+        ],
+        // 课程3 武夷岩茶专题
+        '3_0': [
+            { q: '武夷山岩茶生长的最典型地质特征是什么？', options: ['平原沙土', '丹霞地貌的岩石风化土壤', '高山黄土', '河谷冲积土'], answer: 1 },
+            { q: '"正岩"茶的核心产区是指哪个区域？', options: ['武夷山外围', '武夷山风景区内的三坑两涧', '周边县城', '平原地区'], answer: 1 },
+            { q: '武夷岩茶"岩骨花香"中的"岩骨"是指什么？', options: ['茶叶中有骨头', '岩韵——独特的矿物质滋味', '茶树的树龄', '岩茶的形状'], answer: 1 },
+            { q: '以下哪个不是武夷岩茶的代表品种？', options: ['大红袍', '铁观音', '肉桂', '水仙'], answer: 1 },
+            { q: '"三坑两涧"中"涧"指的是什么地形？', options: ['山顶', '山谷溪流两旁', '悬崖', '洞穴'], answer: 1 },
+            { q: '武夷岩茶属于六大茶类中的哪一类？', options: ['红茶', '绿茶', '乌龙茶（青茶）', '黑茶'], answer: 2 },
+            { q: '"半岩"茶与"正岩"茶的主要区别是什么？', options: ['茶树品种不同', '山场土壤和微气候条件不同', '制作工艺不同', '采摘时间不同'], answer: 1 },
+            { q: '武夷山被列入世界自然与文化双遗产是在哪一年？', options: ['1997年', '1998年', '1999年', '2000年'], answer: 2 },
+            { q: '大红袍母树位于武夷山的什么地方？', options: ['天游峰', '九龙窠', '虎啸岩', '水帘洞'], answer: 1 },
+            { q: '"洲茶"一般生长在什么位置？', options: ['山顶', '岩壁上', '溪流沿岸和低洼平地', '山谷深处'], answer: 2 }
+        ],
+        '3_1': [
+            { q: '岩茶采摘的标准"开面采"是指什么？', options: ['芽头未展时采摘', '顶芽开展形成驻芽后采摘', '完全展开后采摘', '只采芽尖'], answer: 1 },
+            { q: '岩茶制作中"做青"工艺最核心的环节是？', options: ['杀青', '摇青与晾青交替进行', '揉捻', '干燥'], answer: 1 },
+            { q: '岩茶"焙火"的主要目的是什么？', options: ['增加重量', '去除青味、稳定品质、发展香气', '改变茶类', '增加水分'], answer: 1 },
+            { q: '武夷岩茶的"炭焙"与"电焙"各有什么特点？', options: ['完全相同', '炭焙香气更醇厚，电焙效率更高', '电焙品质更好', '炭焙更便宜'], answer: 1 },
+            { q: '岩茶制作中"杀青"的温度一般在多少度？', options: ['100°C以下', '200-260°C', '500°C以上', '50°C左右'], answer: 1 },
+            { q: '"走水"是岩茶做青过程中的重要环节，指的是什么？', options: ['浇水', '叶内水分的均匀分布和散发', '洗茶', '煮水'], answer: 1 },
+            { q: '以下哪种焙火程度的岩茶香气最浓烈？', options: ['轻火', '中火', '高火（足火）', '微火'], answer: 2 },
+            { q: '岩茶揉捻后形成的外形特征是？', options: ['针状', '条索状（紧结卷曲）', '圆珠状', '片状'], answer: 1 },
+            { q: '"岩茶韵"主要与什么因素有关？', options: ['茶树品种', '岩区特有的矿物质土壤和微气候', '制作师傅的名气', '泡茶水温'], answer: 1 },
+            { q: '传统岩茶从采摘到成品一般需要多长时间？', options: ['一天', '两到三天', '一星期', '一个月'], answer: 1 }
+        ],
+        '3_2': [
+            { q: '品鉴岩茶时常说的"岩韵"最突出的表现是什么？', options: ['花香浓郁', '喉韵悠长、回甘明显', '甜腻可口', '苦涩强烈'], answer: 1 },
+            { q: '武夷岩茶审评时，冲泡用水的温度一般建议？', options: ['70-80°C', '100°C沸水', '50-60°C', '90°C温水'], answer: 1 },
+            { q: '肉桂品种的典型香气特征是？', options: ['兰花香', '桂皮香或辛辣感', '蜜桃香', '茉莉花香'], answer: 1 },
+            { q: '水仙品种的典型特征是什么？', options: ['花香高扬', '"醇厚"——汤感稠厚滑润', '苦涩强烈', '清香淡雅'], answer: 1 },
+            { q: '以下哪种方法不用于鉴别岩茶品质？', options: ['观汤色', '闻杯盖香', '测量茶树高度', '品滋味'], answer: 2 },
+            { q: '优质岩茶的汤色应该是什么颜色？', options: ['碧绿色', '橙黄或金黄色，清澈明亮', '深黑色', '乳白色'], answer: 1 },
+            { q: '大红袍之所以名贵，主要是因为什么？', options: ['产量极大', '母树传奇和拼配技艺的传承', '制作简单', '保存期短'], answer: 1 },
+            { q: '岩茶的冲泡器具首选什么？', options: ['玻璃杯', '紫砂壶或盖碗', '保温杯', '纸杯'], answer: 1 },
+            { q: '"三坑两涧"中包括哪两个涧？', options: ['龙井涧、梅灵涧', '悟源涧、流香涧', '玉女涧、大王涧', '天心涧、虎啸涧'], answer: 1 },
+            { q: '岩茶一般能冲泡几次仍有明显韵味？', options: ['1-2次', '3-5次', '7-9次以上', '只能泡1次'], answer: 2 }
+        ],
+        // 课程4 茶道礼仪与修行
+        '4_0': [
+            { q: '日本茶道"四规"是指？', options: ['酸甜苦辣', '和敬清寂', '温良恭俭', '仁义礼智'], answer: 1 },
+            { q: '中国茶道礼仪中，奉茶时一般用什么手势？', options: ['单手递茶', '双手捧杯，以示尊重', '抛递茶杯', '用茶托推过去'], answer: 1 },
+            { q: '品茶时正确的持杯方式是？', options: ['握住杯口', '拇指和食指捏住杯沿或杯身中上部', '五指握杯', '随意拿取'], answer: 1 },
+            { q: '在茶席中，主客的座次安排原则是什么？', options: ['谁先来谁坐主位', '面对茶席主视觉的为尊位', '随机就座', '年纪最小者坐主位'], answer: 1 },
+            { q: '泡茶时"高冲低斟"是指什么？', options: ['站在高处冲泡', '注水时壶位高以激荡茶香，出汤时壶位低以免香气散失', '用高低不同的壶', '不同茶叶用不同水温'], answer: 1 },
+            { q: '以下哪个行为在品茶时是不礼貌的？', options: ['先观色后闻香', '一口吞下大口茶', '小口品啜', '闻杯底余香'], answer: 1 },
+            { q: '茶道中"洗杯"的主要目的是什么？', options: ['清洗消毒', '温润茶杯以利茶汤温度', '展示茶艺', '去除水味'], answer: 1 },
+            { q: '"凤凰三点头"是泡茶中的什么手法？', options: ['搅拌三次', '注水时手腕上下提压三次以示致敬', '倒三次茶', '品三口茶'], answer: 1 },
+            { q: '叩手礼（叩指礼）通常表示什么？', options: ['要添茶', '表示感谢', '茶不好喝', '请开始泡茶'], answer: 1 },
+            { q: '茶道精神中"清"指的是什么？', options: ['清淡无味', '心境清静、环境清雅', '清汤清水', '清除一切欲望'], answer: 1 }
+        ],
+        '4_1': [
+            { q: '中国茶道的核心精神可概括为？', options: ['和敬清寂', '廉美和敬', '天人合一、顺自然', '精确计量'], answer: 2 },
+            { q: '日本千利休对茶道的最大贡献是什么？', options: ['发明抹茶', '确立了"侘茶"精神，追求简朴自然', '写了《茶经》', '发明紫砂壶'], answer: 1 },
+            { q: '中国"工夫茶"主要流行于哪个地区？', options: ['北京', '潮汕及闽南地区', '西藏', '内蒙古'], answer: 1 },
+            { q: '中日茶道在美学上的根本差异是什么？', options: ['完全相同', '日本追求仪式化程式化，中国更注重自然随性', '中国更正式', '日本更随意'], answer: 1 },
+            { q: '唐代陆羽提倡的煎茶法用什么器皿煮茶？', options: ['紫砂壶', '铁锅（釜）', '盖碗', '玻璃杯'], answer: 1 },
+            { q: '宋代点茶中使用的茶具"茶筅"是用来做什么的？', options: ['捞茶渣', '击拂茶汤使之起沫', '量茶叶', '夹茶叶'], answer: 1 },
+            { q: '以下哪位是日本茶道的重要先驱？', options: ['陆羽', '荣西禅师', '朱元璋', '陆游'], answer: 1 },
+            { q: '潮汕工夫茶冲泡中"关公巡城"是指什么？', options: ['围绕茶桌走一圈', '来回均匀地低斟茶汤入各杯', '讲三国故事', '茶具排列方式'], answer: 1 },
+            { q: '茶道修行中"一期一会"的思想源自什么？', options: ['佛教无常观', '商业营销', '节气文化', '道教养生'], answer: 0 },
+            { q: '中国茶道中"理"的核心含义是什么？', options: ['道理说教', '顺应自然之理、品茶之理', '物理化学原理', '管理理论'], answer: 1 }
+        ],
+        // 课程5 茶叶审评与品鉴
+        '5_0': [
+            { q: '茶叶感官审评的"外形审评"主要看什么？', options: ['包装', '条索、色泽、整碎、净度', '汤色', '叶底'], answer: 1 },
+            { q: '标准审评杯的容量一般是多少？', options: ['50ml', '100ml', '150ml', '250ml'], answer: 2 },
+            { q: '审评室的最佳光照条件是？', options: ['强烈日光灯', '充足的自然漫射光', '暖色灯光', '无光环境'], answer: 1 },
+            { q: '茶叶审评中"嗅香气"的正确方法是？', options: ['把鼻子浸入茶汤', '深吸一口气快速闻', '轻轻嗅闻杯盖或茶汤散发出的香气', '用扇子扇闻'], answer: 2 },
+            { q: '审评用水的硬度要求是？', options: ['越硬越好', '软水（纯净水或蒸馏水）', '无所谓', '矿泉水最好'], answer: 1 },
+            { q: '标准审评碗中茶叶与水的比例约为？', options: ['1:50', '1:100', '1:20-1:25', '1:5'], answer: 2 },
+            { q: '评茶时"滋味"主要从哪些方面评价？', options: ['颜色和透明度', '浓淡、强弱、鲜爽度、回甘', '包装和品牌', '价格和产地'], answer: 1 },
+            { q: '感官训练中，训练嗅觉的常用方法是什么？', options: ['闻香水', '对比闻辨标准香气样品', '闻汽油', '不训练嗅觉'], answer: 1 },
+            { q: '以下哪种不是茶叶审评的正式术语分类？', options: ['外形术语', '汤色术语', '价格术语', '香气术语'], answer: 2 },
+            { q: '审评室温度一般控制在多少度为宜？', options: ['10°C', '15-20°C', '30°C以上', '5°C以下'], answer: 1 }
+        ],
+        '5_1': [
+            { q: '以下哪种绿茶的外形特征是"扁平光滑、挺直尖削"？', options: ['碧螺春', '西湖龙井', '黄山毛峰', '信阳毛尖'], answer: 1 },
+            { q: '铁观音属于什么香型？', options: ['花香型', '兰花香型（或清香型/浓香型）', '果香型', '蜜香型'], answer: 1 },
+            { q: '正山小种的典型香气特征是什么？', options: ['兰花香', '松烟香和桂圆汤味', '茉莉花香', '蜜桃香'], answer: 1 },
+            { q: '普洱生茶和熟茶的主要区别是什么？', options: ['采摘时间不同', '是否经过渥堆发酵', '茶树品种不同', '产地不同'], answer: 1 },
+            { q: '碧螺春茶叶外形的主要特征是？', options: ['扁平挺直', '卷曲成螺、满披白毫', '针状', '圆珠状'], answer: 1 },
+            { q: '大红袍属于乌龙茶中的什么工艺类型？', options: ['台湾乌龙', '闽南乌龙', '闽北乌龙（武夷岩茶）', '广东乌龙'], answer: 2 },
+            { q: '凤凰单丛最显著的特点是什么？', options: ['外形圆整', '单株制作、香气多样化（如蜜兰香、芝兰香等）', '汤色碧绿', '产量极高'], answer: 1 },
+            { q: '以下哪种黑茶的产地不在云南省？', options: ['普洱茶', '六堡茶', '沱茶', '七子饼茶'], answer: 1 },
+            { q: '白毫银针的品质特征是什么？', options: ['卷曲成螺', '芽头肥壮、满披白毫', '条索紧结', '圆珠形'], answer: 1 },
+            { q: '祁门红茶最著名的香气被形容为？', options: ['兰花香', '"祁门香"——似花似果似蜜的独特香气', '松烟香', '陈香'], answer: 1 }
+        ],
+        '5_2': [
+            { q: '茶叶审评报告中的"外形"评分一般占总分的百分之多少？', options: ['10%', '20%-30%', '50%', '60%'], answer: 1 },
+            { q: '以下哪种属于茶叶品质缺陷？', options: ['香气清高', '烟味、焦味、霉味', '汤色明亮', '滋味醇厚'], answer: 1 },
+            { q: '"回甘"是指什么？', options: ['入口即甜', '饮后喉部产生的甘甜回味', '加糖调味', '蜜糖香气'], answer: 1 },
+            { q: '茶叶审评的五项因子评分权重最高的是哪项？', options: ['外形', '香气和滋味', '汤色', '叶底'], answer: 1 },
+            { q: '"涩感"是什么原因造成的？', options: ['茶叶过甜', '茶多酚和儿茶素的作用', '水温太低', '泡茶时间太短'], answer: 1 },
+            { q: '评审术语"鲜爽"通常用来形容什么茶的品质？', options: ['黑茶', '绿茶', '普洱熟茶', '老白茶'], answer: 1 },
+            { q: '"陈香"是哪种茶的正常品质特征？', options: ['绿茶', '红茶', '普洱茶和黑茶', '黄茶'], answer: 2 },
+            { q: '以下哪种情况说明茶叶品质有问题？', options: ['汤色清澈', '叶底均匀柔软', '有霉味或酸馊味', '香气持久'], answer: 2 },
+            { q: '综合审评实操中，审评顺序一般是？', options: ['先尝后看', '外形→汤色→香气→滋味→叶底', '随机顺序', '只看叶底'], answer: 1 },
+            { q: '"叶底"评审主要看什么？', options: ['叶底的颜色', '嫩度、色泽、匀度和软硬', '叶底的重量', '叶底的气味'], answer: 1 }
+        ]
+    };
+
+    // ============================================================
+    //  COURSE DATA — 6 courses with full curriculum & instructor info
+    // ============================================================
+    const coursesData = [
+        {
+            id: 0,
+            title: '非遗制茶技艺入门',
+            category: 'heritage',
+            instructor: {
+                avatar: '张',
+                name: '张明远',
+                title: '国家级非遗传承人 · 武夷岩茶制作技艺',
+                desc: '从事制茶技艺传承 30 余年',
+                bio: '张明远老师出身制茶世家，师从多位非遗大师，在绿茶、乌龙茶、红茶等领域均有深厚造诣。曾代表中国茶文化出访十余国，致力于传统制茶技艺的保护与传播。'
+            },
+            features: [
+                '非遗传承人亲自授课，原汁原味传统技艺',
+                '高清实拍制茶全过程，沉浸式学习体验',
+                '配套实物茶样品鉴包，边学边品',
+                '专属学习社群，与讲师及茶友互动交流',
+                '完成全部课程可获得电子结业证书',
+                '课程永久有效，随时回看复习'
+            ],
+            chapters: [
+                {
+                    title: '第一章 · 茶叶基础认知',
+                    meta: '4 课时 · 约 2 小时',
+                    lessons: [
+                        { type: 'video', title: '1.1 中国六大茶类概述', desc: '绿茶、红茶、乌龙茶、白茶、黄茶、黑茶的分类与特征', duration: '28 分钟', video: 'video/CCTV《非遗里的中国》第三季技艺小片——乌龙茶制作技艺（潮州单丛茶制作技艺）.mp4' },
+                        { type: 'video', title: '1.2 茶树品种与生长环境', desc: '从品种到风土，理解茶叶品质的源头', duration: '32 分钟', video: 'video/高山茶园采摘.mp4' },
+                        { type: 'doc', title: '1.3 鲜叶采摘标准与时节', desc: '明前、雨前、秋茶——不同采摘时节对品质的影响', duration: '22 分钟', video: '' },
+                        { type: 'quiz', title: '1.4 章节测验', desc: '检验你对茶叶基础知识的掌握程度', duration: '15 分钟', video: '' }
+                    ]
+                },
+                {
+                    title: '第二章 · 初制工艺详解',
+                    meta: '4 课时 · 约 2.5 小时',
+                    lessons: [
+                        { type: 'video', title: '2.1 萎凋工艺', desc: '自然萎凋与人工萎凋的原理与实践', duration: '35 分钟', video: 'video/茶场.mp4' },
+                        { type: 'video', title: '2.2 杀青工艺', desc: '炒青、蒸青、烘青——不同杀青方式对茶叶的影响', duration: '40 分钟', video: 'video/纯手工制茶过程.mp4' },
+                        { type: 'video', title: '2.3 揉捻与干燥', desc: '塑造茶叶外形与锁定风味的核心工艺', duration: '38 分钟', video: 'video/西南这座"大茶山"上，藏着中国山与茶的秘密.mp4' },
+                        { type: 'quiz', title: '2.4 章节测验', desc: '检验你对初制工艺的理解', duration: '15 分钟', video: '' }
+                    ]
+                },
+                {
+                    title: '第三章 · 精制与品鉴入门',
+                    meta: '4 课时 · 约 2 小时',
+                    lessons: [
+                        { type: 'video', title: '3.1 精制工艺概览', desc: '筛分、拣剔、拼配——从毛茶到商品茶的蜕变', duration: '30 分钟', video: 'video/纯手工制茶过程.mp4' },
+                        { type: 'video', title: '3.2 茶叶感官审评基础', desc: '观形、察色、闻香、品味、看叶底的五步审评法', duration: '35 分钟', video: 'video/茶道.mp4' },
+                        { type: 'doc', title: '3.3 非遗技艺保护与传承', desc: '了解中国茶类非遗项目的现状与未来', duration: '25 分钟', video: '' },
+                        { type: 'quiz', title: '3.4 课程结业测验', desc: '综合检验学习成果，获取结业证书', duration: '20 分钟', video: '' }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 1,
+            title: '中国茶史精讲',
+            category: 'history',
+            instructor: {
+                avatar: '李',
+                name: '李文渊',
+                title: '茶文化史学教授 · 中国茶文化研究会理事',
+                desc: '深耕茶史研究 20 余年',
+                bio: '李文渊教授毕业于浙江大学茶学系，后赴日本静冈大学深造。著有《中国茶文化通史》《唐宋茶事考》等学术著作，是国内茶史研究领域的权威学者。'
+            },
+            features: [
+                '史学教授系统梳理五千年茶文明',
+                '丰富的历史文献与考古资料支撑',
+                '从先秦到当代的完整时间线',
+                '配合古画、器物等珍贵影像资料',
+                '完成全部课程可获得电子结业证书',
+                '课程永久有效，随时回看复习'
+            ],
+            chapters: [
+                {
+                    title: '第一章 · 茶的起源与早期传播',
+                    meta: '6 课时 · 约 3 小时',
+                    lessons: [
+                        { type: 'video', title: '1.1 神农尝百草与茶的发现', desc: '从传说到考古，追溯茶饮的真正起源', duration: '30 分钟', video: 'video/讲好中国故事【茶香千年：探索中国茶文化之旅】.mp4' },
+                        { type: 'video', title: '1.2 先秦两汉的茶事萌芽', desc: '巴蜀之地，茶作为药用与祭祀品的早期形态', duration: '35 分钟', video: 'video/古风宣传片，茶叶广告片，茶文化宣传视频.mp4' },
+                        { type: 'doc', title: '1.3 魏晋南北朝的茶饮兴起', desc: '从药用转向日常饮用，文人茶事的雏形', duration: '25 分钟', video: '' },
+                        { type: 'video', title: '1.4 唐代煎茶法的巅峰', desc: '陆羽《茶经》与煎茶文化的黄金时代', duration: '40 分钟', video: 'video/乾隆一号.mp4' },
+                        { type: 'video', title: '1.5 宋代点茶与斗茶文化', desc: '从宫廷到民间的点茶美学', duration: '35 分钟', video: 'video/茶道.mp4' },
+                        { type: 'quiz', title: '1.6 章节测验', desc: '检验你对古代茶史的理解', duration: '15 分钟', video: '' }
+                    ]
+                },
+                {
+                    title: '第二章 · 明清至近现代茶文化',
+                    meta: '6 课时 · 约 3 小时',
+                    lessons: [
+                        { type: 'video', title: '2.1 明代散茶冲泡法的革命', desc: '朱元璋废团茶，散茶冲泡法的诞生', duration: '32 分钟', video: 'video/茶道.mp4' },
+                        { type: 'doc', title: '2.2 清代茶业的繁荣与衰落', desc: '茶叶贸易的黄金时代与近代冲击', duration: '28 分钟', video: '' },
+                        { type: 'video', title: '2.3 近现代茶业复兴之路', desc: '从民国到新中国，茶产业的重建与发展', duration: '30 分钟', video: 'video/茶场.mp4' },
+                        { type: 'video', title: '2.4 当代中国茶文化的全球化', desc: '中国茶如何走向世界舞台', duration: '35 分钟', video: 'video/茶无界！全球首支TVC「CHA」正式发布！.mp4' },
+                        { type: 'doc', title: '2.5 茶马古道与茶文化传播', desc: '一条古道，连接中国与世界的茶香之路', duration: '25 分钟', video: '' },
+                        { type: 'quiz', title: '2.6 章节测验', desc: '检验你对近现代茶史的掌握', duration: '15 分钟', video: '' }
+                    ]
+                },
+                {
+                    title: '第三章 · 茶文化专题研究',
+                    meta: '6 课时 · 约 3 小时',
+                    lessons: [
+                        { type: 'video', title: '3.1 茶与宗教文化', desc: '禅茶一味——茶在佛教、道教中的角色', duration: '35 分钟', video: 'video/云海·森林·茶园.mp4' },
+                        { type: 'doc', title: '3.2 茶与文学艺术', desc: '历代茶诗、茶画、茶器中的美学意蕴', duration: '28 分钟', video: '' },
+                        { type: 'video', title: '3.3 中国茶文化的世界影响', desc: '日本茶道、英国下午茶的源头', duration: '32 分钟', video: 'video/讲好中国故事【茶香千年：探索中国茶文化之旅】.mp4' },
+                        { type: 'video', title: '3.4 非遗茶文化保护', desc: '传统制茶技艺的申遗之路', duration: '30 分钟', video: 'video/CCTV《非遗里的中国》第三季技艺小片——乌龙茶制作技艺（潮州单丛茶制作技艺）.mp4' },
+                        { type: 'doc', title: '3.5 茶文化研究方法论', desc: '如何开展茶文化学术研究', duration: '25 分钟', video: '' },
+                        { type: 'quiz', title: '3.6 课程结业测验', desc: '综合检验学习成果，获取结业证书', duration: '20 分钟', video: '' }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 2,
+            title: '茶席设计与美学',
+            category: 'design',
+            instructor: {
+                avatar: '陈',
+                name: '陈雅琴',
+                title: '茶空间设计师 · 东方生活美学倡导者',
+                desc: '专注茶空间设计 15 年',
+                bio: '陈雅琴老师毕业于中央美术学院，后赴日本学习花道与茶室设计。她的作品融合东方美学与现代设计理念，曾为多家知名茶品牌打造旗舰空间。'
+            },
+            features: [
+                '专业茶空间设计师手把手教学',
+                '从理论到实操的完整设计流程',
+                '涵盖茶席、茶室、茶庭等多元空间',
+                '丰富的案例分析与实景展示',
+                '完成全部课程可获得电子结业证书',
+                '课程永久有效，随时回看复习'
+            ],
+            chapters: [
+                {
+                    title: '第一章 · 茶席美学基础',
+                    meta: '5 课时 · 约 2.5 小时',
+                    lessons: [
+                        { type: 'video', title: '1.1 茶席设计概论', desc: '什么是茶席？茶席设计的核心理念与美学原则', duration: '30 分钟', video: 'video/茶具空镜.mp4' },
+                        { type: 'video', title: '1.2 茶席的色彩与材质', desc: '如何运用色彩搭配与材质选择营造茶席氛围', duration: '35 分钟', video: 'video/过夏天。青提龙井冷泡茶.mp4' },
+                        { type: 'doc', title: '1.3 四季茶席的设计理念', desc: '春夏秋冬，不同季节的茶席美学', duration: '25 分钟', video: '' },
+                        { type: 'video', title: '1.4 茶器选配与摆放', desc: '壶、杯、盘、托——茶器的搭配艺术', duration: '32 分钟', video: 'video/茶具空镜.mp4' },
+                        { type: 'quiz', title: '1.5 章节测验', desc: '检验你对茶席美学基础的理解', duration: '15 分钟', video: '' }
+                    ]
+                },
+                {
+                    title: '第二章 · 茶室空间设计',
+                    meta: '5 课时 · 约 2.5 小时',
+                    lessons: [
+                        { type: 'video', title: '2.1 茶室空间规划', desc: '从功能分区到动线设计的实用方法', duration: '35 分钟', video: 'video/茶具空镜.mp4' },
+                        { type: 'video', title: '2.2 光影与氛围营造', desc: '自然光与人工照明的巧妙运用', duration: '30 分钟', video: 'video/云海·森林·茶园.mp4' },
+                        { type: 'doc', title: '2.3 茶室中的自然元素', desc: '花、木、水、石——将自然引入茶室', duration: '25 分钟', video: '' },
+                        { type: 'video', title: '2.4 现代茶室设计案例', desc: '解析三个不同风格的现代茶室设计', duration: '38 分钟', video: 'video/茶百道好茶之旅遇见滇南之乡.mp4' },
+                        { type: 'quiz', title: '2.5 章节测验', desc: '检验你对茶室设计的掌握', duration: '15 分钟', video: '' }
+                    ]
+                },
+                {
+                    title: '第三章 · 实践与创作',
+                    meta: '5 课时 · 约 2.5 小时',
+                    lessons: [
+                        { type: 'video', title: '3.1 主题茶席创作', desc: '从构思到落地，完成一个完整的主题茶席', duration: '40 分钟', video: 'video/茶具空镜.mp4' },
+                        { type: 'video', title: '3.2 茶席摄影技巧', desc: '如何拍出有质感的茶席照片', duration: '28 分钟', video: 'video/茶马古窖《茶和世界》 品牌片.mp4' },
+                        { type: 'doc', title: '3.3 茶席与节气文化', desc: '二十四节气与茶席设计的融合', duration: '25 分钟', video: '' },
+                        { type: 'video', title: '3.4 学员作品点评', desc: '讲师点评优秀学员茶席设计作品', duration: '30 分钟', video: 'video/「中国茶·潮起来」AIGC小罐茶茶饮料品牌片-AIGC-创意视频.mp4' },
+                        { type: 'quiz', title: '3.5 课程结业测验', desc: '综合检验学习成果，获取结业证书', duration: '20 分钟', video: '' }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 3,
+            title: '武夷岩茶专题',
+            category: 'heritage',
+            instructor: {
+                avatar: '王',
+                name: '王岩生',
+                title: '武夷岩茶非遗传承人 · 大红袍制作技艺',
+                desc: '武夷山制茶世家第四代传人',
+                bio: '王岩生老师自幼随父辈在武夷山学习岩茶制作，精通大红袍、肉桂、水仙等品种的传统制作工艺。其制作的岩茶多次荣获国家级评比金奖。'
+            },
+            features: [
+                '武夷岩茶非遗传承人亲授',
+                '深入茶园实地教学，感受岩骨花香',
+                '从采摘到焙火的完整工艺流程',
+                '品鉴正岩、半岩、洲茶的区别',
+                '完成全部课程可获得电子结业证书',
+                '课程永久有效，随时回看复习'
+            ],
+            chapters: [
+                {
+                    title: '第一章 · 武夷山与岩茶概览',
+                    meta: '4 课时 · 约 2 小时',
+                    lessons: [
+                        { type: 'video', title: '1.1 武夷山的茶文化底蕴', desc: '丹霞地貌与岩茶生长的独特环境', duration: '30 分钟', video: 'video/云海·森林·茶园.mp4' },
+                        { type: 'video', title: '1.2 武夷岩茶的品种体系', desc: '大红袍、肉桂、水仙等核心品种详解', duration: '35 分钟', video: 'video/高山茶园采摘.mp4' },
+                        { type: 'doc', title: '1.3 正岩、半岩与洲茶', desc: '不同山场环境对岩茶品质的影响', duration: '25 分钟', video: '' },
+                        { type: 'quiz', title: '1.4 章节测验', desc: '检验你对武夷岩茶基础知识的掌握', duration: '15 分钟', video: '' }
+                    ]
+                },
+                {
+                    title: '第二章 · 大红袍制作技艺',
+                    meta: '4 课时 · 约 2 小时',
+                    lessons: [
+                        { type: 'video', title: '2.1 岩茶采摘标准', desc: '开面采与驻芽采的技艺要点', duration: '30 分钟', video: 'video/三月，万物生长，千亩茶山，新芽初吐，信阳毛尖。松下S1h拍摄.mp4' },
+                        { type: 'video', title: '2.2 做青工艺', desc: '摇青与晾青的交替，岩茶风味的灵魂', duration: '40 分钟', video: 'video/纯手工制茶过程.mp4' },
+                        { type: 'video', title: '2.3 焙火工艺', desc: '炭焙与电焙，不同焙火程度的风格差异', duration: '35 分钟', video: 'video/CCTV《非遗里的中国》第三季技艺小片——乌龙茶制作技艺（潮州单丛茶制作技艺）.mp4' },
+                        { type: 'quiz', title: '2.4 章节测验', desc: '检验你对岩茶制作工艺的理解', duration: '15 分钟', video: '' }
+                    ]
+                },
+                {
+                    title: '第三章 · 岩茶品鉴与收藏',
+                    meta: '2 课时 · 约 1 小时',
+                    lessons: [
+                        { type: 'video', title: '3.1 岩茶感官审评', desc: '观色、闻香、品味——岩茶品鉴四步法', duration: '35 分钟', video: 'video/茶道.mp4' },
+                        { type: 'quiz', title: '3.2 课程结业测验', desc: '综合检验学习成果，获取结业证书', duration: '20 分钟', video: '' }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 4,
+            title: '茶道礼仪与修行',
+            category: 'aesthetics',
+            instructor: {
+                avatar: '林',
+                name: '林清远',
+                title: '茶道文化学者 · 中日茶道比较研究专家',
+                desc: '研习茶道文化 25 年',
+                bio: '林清远老师早年师从台湾茶艺名家，后赴日本里千家学习茶道。长期致力于中日茶道比较研究，著有《茶道东西》《一杯茶的修行》等畅销书籍。'
+            },
+            features: [
+                '茶道文化学者系统讲授',
+                '中日茶道对比，拓宽文化视野',
+                '从礼仪到心法的完整修行体系',
+                '配合实操演示，沉浸式学习',
+                '完成全部课程可获得电子结业证书',
+                '课程永久有效，随时回看复习'
+            ],
+            chapters: [
+                {
+                    title: '第一章 · 茶道礼仪基础',
+                    meta: '4 课时 · 约 2 小时',
+                    lessons: [
+                        { type: 'video', title: '1.1 茶道精神与礼仪概述', desc: '和敬清寂——茶道的核心精神', duration: '30 分钟', video: 'video/茶道.mp4' },
+                        { type: 'video', title: '1.2 泡茶礼仪详解', desc: '从备器到奉茶的完整礼仪流程', duration: '35 分钟', video: 'video/《春茶龙井》_无广，自发拍摄项目，取景地杭州龙坞茶村.mp4' },
+                        { type: 'doc', title: '1.3 品茶礼仪与禁忌', desc: '品茶时的注意事项与文化禁忌', duration: '22 分钟', video: '' },
+                        { type: 'quiz', title: '1.4 章节测验', desc: '检验你对茶道礼仪的掌握', duration: '15 分钟', video: '' }
+                    ]
+                },
+                {
+                    title: '第二章 · 中日茶道比较',
+                    meta: '4 课时 · 约 2 小时',
+                    lessons: [
+                        { type: 'video', title: '2.1 中国茶道的历史演变', desc: '从煎茶、点茶到泡茶的千年流变', duration: '32 分钟', video: 'video/讲好中国故事【茶香千年：探索中国茶文化之旅】.mp4' },
+                        { type: 'video', title: '2.2 日本茶道的形成与发展', desc: '千利休与日本茶道的确立', duration: '35 分钟', video: 'video/古风宣传片，茶叶广告片，茶文化宣传视频.mp4' },
+                        { type: 'doc', title: '2.3 中日茶道的美学差异', desc: '自然之美 vs 极简之美', duration: '25 分钟', video: '' },
+                        { type: 'quiz', title: '2.4 章节测验', desc: '检验你对中日茶道的理解', duration: '15 分钟', video: '' }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 5,
+            title: '茶叶审评与品鉴',
+            category: 'aesthetics',
+            instructor: {
+                avatar: '赵',
+                name: '赵品然',
+                title: '国家一级评茶师 · 茶叶感官审评专家',
+                desc: '从事茶叶审评工作 20 年',
+                bio: '赵品然老师毕业于安徽农业大学茶学专业，持有国家一级评茶师资格证书。曾担任多项国家级茶叶评比评委，在茶叶感官审评领域具有丰富的实践经验。'
+            },
+            features: [
+                '国家一级评茶师系统授课',
+                '科学的感官审评方法论',
+                '六大茶类实物品鉴训练',
+                '从入门到专业的进阶路径',
+                '完成全部课程可获得电子结业证书',
+                '课程永久有效，随时回看复习'
+            ],
+            chapters: [
+                {
+                    title: '第一章 · 感官审评基础',
+                    meta: '4 课时 · 约 2 小时',
+                    lessons: [
+                        { type: 'video', title: '1.1 茶叶感官审评概论', desc: '什么是感官审评？审评的基本流程与标准', duration: '30 分钟', video: 'video/茶道.mp4' },
+                        { type: 'video', title: '1.2 审评环境与器具', desc: '标准审评室的要求与审评杯碗的使用', duration: '28 分钟', video: 'video/茶具空镜.mp4' },
+                        { type: 'doc', title: '1.3 感官训练方法', desc: '如何训练你的味觉、嗅觉和视觉', duration: '25 分钟', video: '' },
+                        { type: 'quiz', title: '1.4 章节测验', desc: '检验你对审评基础的掌握', duration: '15 分钟', video: '' }
+                    ]
+                },
+                {
+                    title: '第二章 · 六大茶类品鉴',
+                    meta: '4 课时 · 约 2.5 小时',
+                    lessons: [
+                        { type: 'video', title: '2.1 绿茶品鉴', desc: '龙井、碧螺春、毛峰的品质特征与审评要点', duration: '35 分钟', video: 'video/《春茶龙井》_无广，自发拍摄项目，取景地杭州龙坞茶村.mp4' },
+                        { type: 'video', title: '2.2 乌龙茶品鉴', desc: '铁观音、大红袍、单丛的风味辨识', duration: '35 分钟', video: 'video/CCTV《非遗里的中国》第三季技艺小片——乌龙茶制作技艺（潮州单丛茶制作技艺）.mp4' },
+                        { type: 'video', title: '2.3 红茶与黑茶品鉴', desc: '正山小种、普洱茶的审评方法', duration: '32 分钟', video: 'video/狗牯脑茶TVC广告：功到自然成，遂川狗牯脑.mp4' },
+                        { type: 'quiz', title: '2.4 章节测验', desc: '检验你对六大茶类品鉴的掌握', duration: '15 分钟', video: '' }
+                    ]
+                },
+                {
+                    title: '第三章 · 专业审评实践',
+                    meta: '4 课时 · 约 2 小时',
+                    lessons: [
+                        { type: 'video', title: '3.1 审评术语与评分体系', desc: '专业审评报告的撰写方法', duration: '30 分钟', video: 'video/纯手工制茶过程.mp4' },
+                        { type: 'doc', title: '3.2 茶叶瑕疵辨识', desc: '如何识别茶叶的品质缺陷', duration: '25 分钟', video: '' },
+                        { type: 'video', title: '3.3 综合审评实操', desc: '模拟真实审评场景，完成完整审评流程', duration: '35 分钟', video: 'video/茶场.mp4' },
+                        { type: 'quiz', title: '3.4 课程结业测验', desc: '综合检验学习成果，获取结业证书', duration: '20 分钟', video: '' }
+                    ]
+                }
+            ]
+        }
+    ];
+
+    // ============================================================
+    //  STATE MANAGEMENT — learning progress stored in localStorage
+    // ============================================================
+    const STORAGE_KEY = 'courseProgress_mccy';
+
+    function getProgress() {
+        try {
+            const data = localStorage.getItem(STORAGE_KEY);
+            return data ? JSON.parse(data) : {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function saveProgress(progress) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+
+    function isLessonCompleted(courseId, lessonGlobalIndex) {
+        const progress = getProgress();
+        const key = `${courseId}_${lessonGlobalIndex}`;
+        return progress[key] === true;
+    }
+
+    function markLessonCompleted(courseId, lessonGlobalIndex) {
+        const progress = getProgress();
+        const key = `${courseId}_${lessonGlobalIndex}`;
+        progress[key] = true;
+        saveProgress(progress);
+    }
+
+    function getCourseCompletedCount(courseId) {
+        const course = coursesData[courseId];
+        let totalLessons = 0;
+        let completedLessons = 0;
+        let globalIndex = 0;
+        course.chapters.forEach(ch => {
+            ch.lessons.forEach(lesson => {
+                totalLessons++;
+                if (isLessonCompleted(courseId, globalIndex)) {
+                    completedLessons++;
+                }
+                globalIndex++;
+            });
+        });
+        return { total: totalLessons, completed: completedLessons };
+    }
+
+    function isCourseFullyCompleted(courseId) {
+        const { total, completed } = getCourseCompletedCount(courseId);
+        return completed === total && total > 0;
+    }
+
+    function getFirstIncompleteLesson(courseId) {
+        const course = coursesData[courseId];
+        let globalIndex = 0;
+        for (let ci = 0; ci < course.chapters.length; ci++) {
+            for (let li = 0; li < course.chapters[ci].lessons.length; li++) {
+                if (!isLessonCompleted(courseId, globalIndex)) {
+                    return { chapterIndex: ci, lessonIndex: li, globalIndex: globalIndex };
+                }
+                globalIndex++;
+            }
+        }
+        return null;
+    }
+
+    // ============================================================
+    //  RENDER FUNCTIONS
+    // ============================================================
+    let currentCourseId = 0;
+
+    function renderCourseDetail(courseId) {
+        const course = coursesData[courseId];
+        currentCourseId = courseId;
+
+        // Render curriculum
+        const curriculumEl = document.getElementById('courseCurriculum');
+        let curriculumHTML = `<h2>课程大纲 · ${course.title}</h2>`;
+        let globalIndex = 0;
+        const firstIncomplete = getFirstIncompleteLesson(courseId);
+
+        course.chapters.forEach((chapter, ci) => {
+            curriculumHTML += `
+            <div class="course-chapter">
+                <div class="course-chapter-header" data-chapter="${ci}">
+                    <h4>${chapter.title}</h4>
+                    <span class="chapter-meta">${chapter.meta}</span>
+                </div>
+                <div class="course-chapter-body" style="display: ${ci === 0 ? 'block' : 'none'};">`;
+
+            chapter.lessons.forEach((lesson, li) => {
+                const isCompleted = isLessonCompleted(courseId, globalIndex);
+                const isFirstIncomplete = firstIncomplete && firstIncomplete.globalIndex === globalIndex;
+                const isLocked = firstIncomplete && globalIndex > firstIncomplete.globalIndex && !isCompleted;
+                const statusClass = isCompleted ? 'completed' : (isFirstIncomplete ? 'current' : (isLocked ? 'locked' : ''));
+                const lockedClass = isLocked ? 'locked' : '';
+                const replayableClass = isCompleted && (lesson.type === 'video' || lesson.type === 'quiz') ? 'replayable' : '';
+                const iconClass = isCompleted && (lesson.type === 'video' || lesson.type === 'quiz') ? 'replay' : lesson.type;
+                const statusBadge = isCompleted
+                    ? '<span class="lesson-status done">已完成</span>'
+                    : (isFirstIncomplete
+                        ? '<span class="lesson-status current">当前</span>'
+                        : (isLocked ? '<span class="lesson-status locked">未解锁</span>' : ''));
+
+                curriculumHTML += `
+                    <div class="course-lesson ${statusClass} ${lockedClass} ${replayableClass}" 
+                         data-course-id="${courseId}" 
+                         data-global-index="${globalIndex}" 
+                         data-lesson-type="${lesson.type}"
+                         data-video="${lesson.video || ''}"
+                         data-lesson-title="${lesson.title}">
+                        <div class="lesson-icon ${iconClass}"></div>
+                        <div class="lesson-info">
+                            <h5>${lesson.title}</h5>
+                            <p>${lesson.desc}</p>
+                        </div>
+                        <span class="lesson-duration">${lesson.duration}</span>
+                        ${statusBadge}
+                    </div>`;
+                globalIndex++;
+            });
+
+            curriculumHTML += `</div></div>`;
+        });
+
+        curriculumEl.innerHTML = curriculumHTML;
+
+        // Render sidebar
+        const sidebarEl = document.getElementById('courseSidebar');
+        const { total, completed } = getCourseCompletedCount(courseId);
+        const progressPercent = total > 0 ? Math.round((completed / total) * 100) : 0;
+        const isFullyDone = isCourseFullyCompleted(courseId);
+
+        sidebarEl.innerHTML = `
+            <!-- Instructor Card -->
+            <div class="sidebar-card">
+                <h3>讲师介绍</h3>
+                <div class="instructor-detail">
+                    <div class="instructor-detail-avatar">${course.instructor.avatar}</div>
+                    <div class="instructor-detail-info">
+                        <h4>${course.instructor.name}</h4>
+                        <p>${course.instructor.desc}</p>
+                        <div class="instructor-title">${course.instructor.title}</div>
+                    </div>
+                </div>
+                <p style="font-size: 14px; color: #5a8a5a; line-height: 1.8;">${course.instructor.bio}</p>
+            </div>
+
+            <!-- Features Card -->
+            <div class="sidebar-card">
+                <h3>课程特色</h3>
+                <ul class="feature-list">
+                    ${course.features.map(f => `<li>${f}</li>`).join('')}
+                </ul>
+            </div>
+
+            <!-- Progress Card -->
+            <div class="sidebar-card">
+                <h3>学习进度</h3>
+                <div style="font-size: 28px; font-family: 'Noto Serif SC', serif; color: #2d5a3f; font-weight: 700; margin-bottom: 4px;">${progressPercent}%</div>
+                <div class="course-progress-bar">
+                    <div class="course-progress-fill" style="width: ${progressPercent}%"></div>
+                </div>
+                <div class="course-progress-text">已完成 ${completed} / ${total} 节</div>
+            </div>
+
+            <!-- Start Learning Button -->
+            <button class="btn-start-learning" id="btnStartLearning" ${isFullyDone ? 'disabled style="opacity:0.6;cursor:default;"' : ''}>
+                ${isFullyDone ? '✓ 已完成全部课程' : '开始学习'}
+            </button>
+        `;
+
+        // Update certificate
+        updateCertificate(courseId);
+
+        // Re-bind events
+        bindDetailEvents();
+    }
+
+    function updateCertificate(courseId) {
+        const course = coursesData[courseId];
+        const certMockup = document.getElementById('certMockup');
+        const certName = document.getElementById('certName');
+        const certDesc = document.getElementById('certDesc');
+        const certDate = document.getElementById('certDate');
+        const isDone = isCourseFullyCompleted(courseId);
+
+        certName.textContent = '茶韵学员';
+        certDesc.innerHTML = `已完成《${course.title}》全部课程学习<br>经考核合格，特发此证`;
+
+        if (isDone) {
+            certMockup.classList.remove('locked');
+            const now = new Date();
+            const dateStr = `${now.getFullYear()} 年 ${now.getMonth() + 1} 月 ${now.getDate()} 日`;
+            certDate.innerHTML = `颁发日期：${dateStr}`;
+        } else {
+            certMockup.classList.add('locked');
+            certDate.innerHTML = '<span class="cert-date-placeholder">完成学习后自动生成结业日期</span>';
+        }
+    }
+
+    // ============================================================
+    //  QUIZ MODAL LOGIC
+    // ============================================================
+    let currentQuizCourseId = null;
+    let currentQuizGlobalIndex = null;
+    let currentQuizKey = null;
+    let quizAnswers = {};
+    let quizSubmitted = false;
+
+    function openQuizModal(courseId, globalIndex, title, quizKey) {
+        currentQuizCourseId = courseId;
+        currentQuizGlobalIndex = globalIndex;
+        currentQuizKey = quizKey;
+        quizAnswers = {};
+        quizSubmitted = false;
+
+        const questions = quizData[quizKey];
+        if (!questions || questions.length === 0) {
+            alert('暂无测验题目');
+            return;
+        }
+
+        const modal = document.getElementById('quizModal');
+        const titleEl = document.getElementById('quizModalTitle');
+        const body = document.getElementById('quizBody');
+        const counter = document.getElementById('quizCounter');
+        const answeredEl = document.getElementById('quizAnswered');
+        const progressFill = document.getElementById('quizProgressFill');
+        const btnSubmit = document.getElementById('btnSubmitQuiz');
+
+        titleEl.textContent = title;
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = '提交测验';
+        answeredEl.textContent = '0';
+        progressFill.style.width = '0%';
+        counter.textContent = `0/${questions.length}`;
+
+        let html = '';
+        const labels = ['A', 'B', 'C', 'D'];
+        questions.forEach((q, qi) => {
+            html += `<div class="quiz-question" data-qi="${qi}">
+                <div class="quiz-question-text">
+                    <span class="quiz-question-num">${qi + 1}</span>
+                    ${q.q}
+                </div>
+                <ul class="quiz-options">`;
+            q.options.forEach((opt, oi) => {
+                html += `<li class="quiz-option" data-qi="${qi}" data-oi="${oi}" onclick="selectQuizOption(${qi}, ${oi})">
+                    <span class="quiz-option-label">${labels[oi]}</span>
+                    <span>${opt}</span>
+                </li>`;
+            });
+            html += `</ul></div>`;
+        });
+        body.innerHTML = html;
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function selectQuizOption(qi, oi) {
+        if (quizSubmitted) return;
+        quizAnswers[qi] = oi;
+        // Update UI
+        document.querySelectorAll(`.quiz-option[data-qi="${qi}"]`).forEach(opt => {
+            opt.classList.remove('selected');
+            if (parseInt(opt.dataset.oi) === oi) {
+                opt.classList.add('selected');
+            }
+        });
+        // Update counter
+        const questions = quizData[currentQuizKey];
+        const answeredCount = Object.keys(quizAnswers).length;
+        document.getElementById('quizAnswered').textContent = answeredCount;
+        document.getElementById('quizCounter').textContent = `${answeredCount}/${questions.length}`;
+        document.getElementById('quizProgressFill').style.width = `${(answeredCount / questions.length) * 100}%`;
+    }
+
+    function submitQuiz() {
+        if (quizSubmitted) return;
+        const questions = quizData[currentQuizKey];
+        if (Object.keys(quizAnswers).length < questions.length) {
+            const unanswered = questions.length - Object.keys(quizAnswers).length;
+            if (!confirm(`还有 ${unanswered} 题未作答，确定提交吗？`)) return;
+        }
+        quizSubmitted = true;
+
+        let correctCount = 0;
+        questions.forEach((q, qi) => {
+            const options = document.querySelectorAll(`.quiz-option[data-qi="${qi}"]`);
+            options.forEach(opt => {
+                const oi = parseInt(opt.dataset.oi);
+                opt.style.cursor = 'default';
+                if (oi === q.answer) {
+                    opt.classList.add('correct');
+                    opt.classList.remove('selected');
+                }
+                if (quizAnswers[qi] === oi && oi !== q.answer) {
+                    opt.classList.add('wrong');
+                    opt.classList.remove('selected');
+                }
+            });
+            if (quizAnswers[qi] === q.answer) correctCount++;
+        });
+
+        const score = Math.round((correctCount / questions.length) * 100);
+        const passed = score >= 60;
+
+        document.getElementById('btnSubmitQuiz').textContent = '已提交';
+        document.getElementById('btnSubmitQuiz').disabled = true;
+
+        const body = document.getElementById('quizBody');
+        const resultHTML = `
+        <div class="quiz-result">
+            <div class="quiz-result-icon">${passed ? '🎉' : '📚'}</div>
+            <h3>${passed ? '恭喜通过测验！' : '继续加油！'}</h3>
+            <div class="result-score">${score}</div>
+            <div class="result-label">得分（答对 ${correctCount} / ${questions.length} 题，及格线 60 分）</div>
+            <p>${passed ? '你已掌握本章节的核心知识，可以进入下一节课的学习。' : '建议回顾本章节内容后重新测验，争取达到及格线以上。'}</p>
+            <button class="btn-quiz-close" onclick="closeQuizModal(${passed})">${passed ? '✓ 完成本节' : '关闭测验'}</button>
+        </div>`;
+
+        // Scroll to top of body and append result
+        body.scrollTop = 0;
+        const resultDiv = document.createElement('div');
+        resultDiv.innerHTML = resultHTML;
+        body.prepend(resultDiv.firstElementChild);
+    }
+
+    function closeQuizModal(passed) {
+        const modal = document.getElementById('quizModal');
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+
+        if (passed && currentQuizCourseId !== null && currentQuizGlobalIndex !== null) {
+            markLessonCompleted(currentQuizCourseId, currentQuizGlobalIndex);
+            renderCourseDetail(currentQuizCourseId);
+        }
+    }
+
+    // ============================================================
+    //  VIDEO MODAL
+    // ============================================================
+    let currentVideoLessonGlobalIndex = null;
+    let currentVideoCourseId = null;
+    let videoWatchedEnough = false;
+
+    function openVideoModal(courseId, globalIndex, videoSrc, title, isReplay) {
+        currentVideoCourseId = courseId;
+        currentVideoLessonGlobalIndex = globalIndex;
+        videoWatchedEnough = false;
+
+        const modal = document.getElementById('videoModal');
+        const player = document.getElementById('videoPlayer');
+        const source = document.getElementById('videoSource');
+        const titleEl = document.getElementById('videoModalTitle');
+        const btnComplete = document.getElementById('btnCompleteLesson');
+        const hint = document.getElementById('videoWatchingHint');
+
+        titleEl.textContent = isReplay ? title + '（回放）' : title;
+        source.src = videoSrc;
+        player.load();
+
+        if (isReplay) {
+            // 回放模式：不需要完成按钮，直接观看
+            btnComplete.style.display = 'none';
+            hint.innerHTML = '↻ 回放模式 · 随时关闭';
+            hint.style.display = 'flex';
+            hint.style.background = '#edf5ea';
+            hint.style.color = '#5a9a6e';
+        } else {
+            btnComplete.disabled = true;
+            btnComplete.classList.remove('visible');
+            btnComplete.style.display = '';
+            hint.innerHTML = '⏳ 请观看完整视频后标记完成';
+            hint.style.display = 'flex';
+            hint.style.background = '#fff3e0';
+            hint.style.color = '#e65100';
+        }
+
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeVideoModal() {
+        const modal = document.getElementById('videoModal');
+        const player = document.getElementById('videoPlayer');
+        player.pause();
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    function onVideoComplete() {
+        videoWatchedEnough = true;
+        const btnComplete = document.getElementById('btnCompleteLesson');
+        const hint = document.getElementById('videoWatchingHint');
+        btnComplete.disabled = false;
+        btnComplete.classList.add('visible');
+        hint.innerHTML = '✅ 视频观看完毕，请点击右侧按钮标记完成';
+        hint.style.display = 'flex';
+    }
+
+    function completeCurrentLesson() {
+        if (currentVideoCourseId !== null && currentVideoLessonGlobalIndex !== null) {
+            markLessonCompleted(currentVideoCourseId, currentVideoLessonGlobalIndex);
+            closeVideoModal();
+            // Re-render to update progress
+            renderCourseDetail(currentVideoCourseId);
+        }
+    }
+
+    // ============================================================
+    //  EVENT BINDINGS
+    // ============================================================
+    function bindDetailEvents() {
+        // Chapter accordion
+        document.querySelectorAll('.course-chapter-header').forEach(header => {
+            header.addEventListener('click', function () {
+                const body = this.nextElementSibling;
+                const isExpanded = body.style.display !== 'none';
+                document.querySelectorAll('.course-chapter-body').forEach(b => b.style.display = 'none');
+                body.style.display = isExpanded ? 'none' : 'block';
+            });
+        });
+
+        // Lesson click — open video, handle doc/quiz, or replay completed lessons
+        document.querySelectorAll('.course-lesson:not(.locked)').forEach(lessonEl => {
+            lessonEl.style.cursor = 'pointer';
+            lessonEl.addEventListener('click', function () {
+                const courseId = parseInt(this.dataset.courseId);
+                const globalIndex = parseInt(this.dataset.globalIndex);
+                const lessonType = this.dataset.lessonType;
+                const videoSrc = this.dataset.video;
+                const title = this.dataset.lessonTitle;
+                const isReplay = this.classList.contains('completed');
+
+                if (lessonType === 'video' && videoSrc) {
+                    openVideoModal(courseId, globalIndex, videoSrc, title, isReplay);
+                } else if (lessonType === 'doc') {
+                    // For doc type, mark as completed directly
+                    if (!isReplay) {
+                        markLessonCompleted(courseId, globalIndex);
+                        renderCourseDetail(courseId);
+                    }
+                } else if (lessonType === 'quiz') {
+                    // Determine quiz key: courseId + chapterIndex
+                    const course = coursesData[courseId];
+                    let gIdx = 0;
+                    let chapterIdx = 0;
+                    for (let ci = 0; ci < course.chapters.length; ci++) {
+                        for (let li = 0; li < course.chapters[ci].lessons.length; li++) {
+                            if (gIdx === globalIndex) { chapterIdx = ci; break; }
+                            gIdx++;
+                        }
+                    }
+                    const quizKey = `${courseId}_${chapterIdx}`;
+                    openQuizModal(courseId, globalIndex, title, quizKey);
+                }
+            });
+        });
+
+        // Start learning button
+        const btnStart = document.getElementById('btnStartLearning');
+        if (btnStart && !btnStart.disabled) {
+            btnStart.addEventListener('click', function () {
+                const firstIncomplete = getFirstIncompleteLesson(currentCourseId);
+                if (firstIncomplete) {
+                    const course = coursesData[currentCourseId];
+                    const lesson = course.chapters[firstIncomplete.chapterIndex].lessons[firstIncomplete.lessonIndex];
+                    if (lesson.type === 'video' && lesson.video) {
+                        openVideoModal(currentCourseId, firstIncomplete.globalIndex, lesson.video, lesson.title);
+                    } else if (lesson.type === 'doc') {
+                        markLessonCompleted(currentCourseId, firstIncomplete.globalIndex);
+                        renderCourseDetail(currentCourseId);
+                    } else if (lesson.type === 'quiz') {
+                        const course2 = coursesData[currentCourseId];
+                        let gIdx2 = 0;
+                        let chIdx2 = 0;
+                        for (let ci2 = 0; ci2 < course2.chapters.length; ci2++) {
+                            for (let li2 = 0; li2 < course2.chapters[ci2].lessons.length; li2++) {
+                                if (gIdx2 === firstIncomplete.globalIndex) { chIdx2 = ci2; break; }
+                                gIdx2++;
+                            }
+                        }
+                        const quizKey = `${currentCourseId}_${chIdx2}`;
+                        openQuizModal(currentCourseId, firstIncomplete.globalIndex, lesson.title, quizKey);
+                    }
+                }
+            });
+        }
+    }
+
+    // ============================================================
+    //  INITIALIZATION
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', function () {
+        // Render first course detail
+        renderCourseDetail(0);
+
+        // Course card click — switch active course
+        document.querySelectorAll('.course-card').forEach(card => {
+            card.addEventListener('click', function () {
+                const courseId = parseInt(this.dataset.courseId);
+                // Update selected state
+                document.querySelectorAll('.course-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                // Re-render detail
+                renderCourseDetail(courseId);
+                // Smooth scroll to detail section
+                document.querySelector('.course-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Filter functionality
+        document.querySelectorAll('.filter-tag').forEach(tag => {
+            tag.addEventListener('click', function () {
+                document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                const filter = this.dataset.filter;
+                document.querySelectorAll('.course-card').forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'flex';
+                        card.style.animation = 'fadeInUp 0.5s ease forwards';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Video modal events
+        document.getElementById('videoModalClose').addEventListener('click', closeVideoModal);
+        document.getElementById('videoModal').addEventListener('click', function (e) {
+            if (e.target === this) closeVideoModal();
+        });
+        document.getElementById('btnCompleteLesson').addEventListener('click', completeCurrentLesson);
+
+        // Quiz modal events
+        document.getElementById('btnSubmitQuiz').addEventListener('click', submitQuiz);
+
+        // Video ended event
+        const videoPlayer = document.getElementById('videoPlayer');
+        videoPlayer.addEventListener('ended', onVideoComplete);
+
+        // Also allow marking complete after 80% watch
+        videoPlayer.addEventListener('timeupdate', function () {
+            if (this.duration && this.currentTime / this.duration >= 0.8 && !videoWatchedEnough) {
+                videoWatchedEnough = true;
+                onVideoComplete();
+            }
+        });
+
+        // ESC key to close modal
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeVideoModal();
+        });
+    });
+    </script>
+
+<!-- 浮动用户头像 -->
+<div id="floatAvatar" style="position:fixed;bottom:24px;right:24px;z-index:9999;cursor:pointer;transition:transform 0.3s ease,box-shadow 0.3s ease;display:flex;align-items:center;gap:8px;" onclick="location.href='tea-space.html'" title="我的茶空间"></div>
+<style>
+#floatAvatar:hover{transform:scale(1.08);box-shadow:0 4px 16px rgba(0,0,0,0.25);}
+</style>
+<script>
+(function(){
+  var el=document.getElementById('floatAvatar');
+  if(!el)return;
+  var loginUser=localStorage.getItem('loginUser');
+  if(loginUser){
+    try{
+      var user=JSON.parse(loginUser);
+      var username=user.username||'用户';
+      var firstChar=username.charAt(0);
+      var avatarData=localStorage.getItem('teaSpace_avatar');
+      if(avatarData){
+        el.innerHTML='<img src="'+avatarData+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.4);box-shadow:0 2px 8px rgba(0,0,0,0.2);" alt="头像"><span style="background:rgba(58,79,95,0.9);color:#f0e8d8;padding:4px 12px;border-radius:12px;font-size:12px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.15);">'+username+'</span>';
+      }else{
+        el.innerHTML='<div style="width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7a8a7a,#4a5f4a);display:flex;align-items:center;justify-content:center;font-size:18px;color:#f0e8d8;border:2px solid rgba(255,255,255,0.3);box-shadow:0 2px 8px rgba(0,0,0,0.2);">'+firstChar+'</div><span style="background:rgba(58,79,95,0.9);color:#f0e8d8;padding:4px 12px;border-radius:12px;font-size:12px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.15);">'+username+'</span>';
+      }
+    }catch(e){el.style.display='none';}
+  }else{
+    el.innerHTML='<a href="login_mccy.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;background:rgba(58,79,95,0.9);color:#f0e8d8;padding:8px 16px;border-radius:20px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,0.2);white-space:nowrap;">登录</a>';
+  }
+})();
+</script>
+</body>
+</html>

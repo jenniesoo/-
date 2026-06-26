@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>六大茶系 · 国风分栏展示</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "思源宋体", "Noto Serif SC", serif;
+}
+/* 总容器：六栏横向排列 */
+.tea-wrap {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+/* 基础单栏样式 */
+.tea-col {
+  position: relative;
+  height: 100%;
+  flex: 1;
+  overflow: hidden;
+  transition: all 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+  cursor: pointer;
+}
+/* 悬浮当前栏加宽，其余收缩 */
+.tea-wrap:hover .tea-col {
+  flex: 0.6;
+}
+.tea-wrap .tea-col:hover {
+  flex: 2.2;
+}
+/* 栏内背景图 */
+.col-bg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.8s ease;
+}
+.tea-col:hover .col-bg {
+  transform: scale(1.08);
+}
+/* 半透明遮罩，保证文字可读 */
+.col-mask {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.15) 60%);
+}
+/* 竖排文字容器 */
+.col-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  writing-mode: vertical-rl;
+  text-align: center;
+  color: #fff;
+  letter-spacing: 0.3em;
+  z-index: 2;
+}
+/* 主茶名大字 */
+.col-title {
+  font-size: 36px;
+  margin-bottom: 24px;
+  text-shadow: 0 0 12px rgba(0,0,0,0.6);
+}
+/* 发酵小字 */
+.col-sub {
+  font-size: 14px;
+  opacity: 0.85;
+  margin-bottom: 30px;
+}
+/* 古风分割装饰 */
+.col-divider {
+  width: 1px;
+  height: 80px;
+  background: rgba(255,255,255,0.3);
+  margin: 0 auto 20px;
+  position: relative;
+}
+.col-divider::before, .col-divider::after {
+  content: "❖";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  opacity: 0.7;
+}
+.col-divider::before { top: -12px; }
+.col-divider::after { bottom: -12px; }
+/* 查看更多小字 */
+.col-more {
+  font-size: 13px;
+  opacity: 0.75;
+}
+/* 各栏专属底色暗纹 */
+.col-1 { background: #1f382b; background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px); }
+.col-2 { background: #e9e5e0; background-image: radial-gradient(rgba(0,0,0,0.04) 1px, transparent 1px); }
+.col-3 { background: #b89c6e; background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px); }
+.col-4 { background: #2c4852; background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px); }
+.col-5 { background: #702c2c; background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px); }
+.col-6 { background: #362820; background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px); }
+</style>
+</head>
+<body>
+<div class="tea-wrap">
+  <!-- 第一栏：绿茶 -->
+  <div class="tea-col col-1">
+    <div class="col-bg" style="background-image: url('image/lv.png');"></div>
+    <div class="col-mask"></div>
+    <div class="col-text">
+      <div class="col-title" onclick="location.href='moremaketea_mccy.html#green-tea'">绿茶</div>
+      <div class="col-sub">不发酵茶</div>
+      <div class="col-divider"></div>
+      <div class="col-more">查看茶叙</div>
+    </div>
+  </div>
+
+  <!-- 第二栏：白茶 -->
+  <div class="tea-col col-2">
+    <div class="col-bg" style="background-image: url('image/bai.png') ;"></div>
+    <div class="col-mask"></div>
+    <div class="col-text">
+      <div class="col-title" onclick="location.href='moremaketea_mccy.html#white-tea'">白茶</div>
+      <div class="col-sub">微发酵茶</div>
+      <div class="col-divider"></div>
+      <div class="col-more">查看茶叙</div>
+    </div>
+  </div>
+
+  <!-- 第三栏：黄茶（初始居中主视觉） -->
+  <div class="tea-col col-3">
+    <div class="col-bg" style="background-image: url('image/huang.png');"></div>
+    <div class="col-mask"></div>
+    <div class="col-text">
+      <div class="col-title" onclick="location.href='moremaketea_mccy.html#yellow-tea'">黄茶</div>
+      <div class="col-sub">轻发酵茶</div>
+      <div class="col-divider"></div>
+      <div class="col-more">查看茶叙</div>
+    </div>
+  </div>
+
+  <!-- 第四栏：青茶（乌龙茶） -->
+  <div class="tea-col col-4">
+    <div class="col-bg" style="background-image: url('image/qing.png');"></div>
+    <div class="col-mask"></div>
+    <div class="col-text">
+      <div class="col-title" onclick="location.href='moremaketea_mccy.html#qing-tea'">青茶</div>
+      <div class="col-sub">半发酵茶</div>
+      <div class="col-divider"></div>
+      <div class="col-more">查看茶叙</div>
+    </div>
+  </div>
+
+  <!-- 第五栏：红茶 -->
+  <div class="tea-col col-5">
+    <div class="col-bg" style="background-image: url('image/hong.png');"></div>
+    <div class="col-mask"></div>
+    <div class="col-text">
+      <div class="col-title" onclick="location.href='moremaketea_mccy.html#red-tea'">红茶</div>
+      <div class="col-sub">全发酵茶</div>
+      <div class="col-divider"></div>
+      <div class="col-more">查看茶叙</div>
+    </div>
+  </div>
+
+  <!-- 第六栏：黑茶 -->
+  <div class="tea-col col-6">
+    <div class="col-bg" style="background-image: url('image/hei.png');"></div>
+    <div class="col-mask"></div>
+    <div class="col-text">
+      <div class="col-title" onclick="location.href='moremaketea_mccy.html#black-tea'">黑茶</div>
+      <div class="col-sub">后发酵茶</div>
+      <div class="col-divider"></div>
+      <div class="col-more">查看茶叙</div>
+    </div>
+  </div>
+</div>
+<!-- 浮动用户头像 -->
+<div id="floatAvatar" style="position:fixed;bottom:24px;right:24px;z-index:9999;cursor:pointer;transition:transform 0.3s ease,box-shadow 0.3s ease;display:flex;align-items:center;gap:8px;" onclick="location.href='tea-space.html'" title="我的茶空间"></div>
+<style>
+#floatAvatar:hover{transform:scale(1.08);box-shadow:0 4px 16px rgba(0,0,0,0.25);}
+</style>
+<script>
+(function(){
+  var el=document.getElementById('floatAvatar');
+  if(!el)return;
+  var loginUser=localStorage.getItem('loginUser');
+  if(loginUser){
+    try{
+      var user=JSON.parse(loginUser);
+      var username=user.username||'用户';
+      var firstChar=username.charAt(0);
+      var avatarData=localStorage.getItem('teaSpace_avatar');
+      if(avatarData){
+        el.innerHTML='<img src="'+avatarData+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.4);box-shadow:0 2px 8px rgba(0,0,0,0.2);" alt="头像"><span style="background:rgba(58,79,95,0.9);color:#f0e8d8;padding:4px 12px;border-radius:12px;font-size:12px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.15);">'+username+'</span>';
+      }else{
+        el.innerHTML='<div style="width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7a8a7a,#4a5f4a);display:flex;align-items:center;justify-content:center;font-size:18px;color:#f0e8d8;border:2px solid rgba(255,255,255,0.3);box-shadow:0 2px 8px rgba(0,0,0,0.2);">'+firstChar+'</div><span style="background:rgba(58,79,95,0.9);color:#f0e8d8;padding:4px 12px;border-radius:12px;font-size:12px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.15);">'+username+'</span>';
+      }
+    }catch(e){el.style.display='none';}
+  }else{
+    el.innerHTML='<a href="login_mccy.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;background:rgba(58,79,95,0.9);color:#f0e8d8;padding:8px 16px;border-radius:20px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,0.2);white-space:nowrap;">登录</a>';
+  }
+})();
+</script>
+</body>
+</html>

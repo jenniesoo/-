@@ -1,0 +1,335 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  font-family: "Inter", sans-serif;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background-image: url("image/bac 4.png");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  color: white;
+  animation: backgroundImage 1.6s ease-out forwards;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 220, 150, 0.18), transparent 30%),
+    linear-gradient(to bottom, rgba(8, 28, 31, 0.08) 0%, rgba(4, 18, 15, 0.22) 48%, rgba(0, 0, 0, 0.86) 100%);
+}
+
+header {
+  position: absolute;
+  top: 0;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 10px 5%;
+  background-color: rgba(255, 255, 255, 0.24);
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+  animation: topIn 1.2s ease-out forwards;
+}
+
+nav a {
+  width: 110px;
+  padding: 15px 0;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  color: rgb(38, 51, 44);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.active,
+nav a:hover {
+  background-color: #16423c;
+  color: white;
+}
+
+nav:hover > a:not(:hover) {
+  background-color: transparent;
+  color: rgb(38, 51, 44);
+}
+
+.content {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.scene-layer {
+  position: absolute;
+  left: 50%;
+  width: 100%;
+  max-width: none;
+  user-select: none;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.back-3 {
+  bottom: 4%;
+  z-index: 1;
+  width: 108%;
+  animation: bottomIn 1.5s ease-out forwards;
+}
+
+.back-2 {
+  bottom: -8%;
+  z-index: 3;
+  width: 112%;
+  animation: bottomIn 1.35s ease-out forwards;
+}
+
+.mist-layer {
+  bottom: -3%;
+  z-index: 5;
+  width: 112%;
+  animation: mistIn 1.7s ease-out forwards;
+}
+
+.back-1 {
+  bottom: -4%;
+  z-index: 7;
+  width: 114%;
+  animation: bottomIn 1s ease-out forwards;
+}
+
+.title {
+  position: absolute;
+  top: 38%;
+  right: 50%;
+  z-index: 5;
+  transform: translate(50%, -50%);
+  width: min(1400px, 98vw);
+  text-align: center;
+}
+
+.title h3 {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(1rem, 1.6vw, 1.7rem);
+  font-weight: 400;
+  letter-spacing: clamp(10px, 1.4vw, 18px);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
+  animation: bottomInText 1s ease-out forwards;
+}
+
+.title h1 {
+  margin: -10px 0 0;
+  color: white;
+  font-size: clamp(5rem, 12vw, 13rem);
+  font-weight: 900;
+  letter-spacing: clamp(12px, 2.6vw, 46px);
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 8px 35px rgba(0, 0, 0, 0.26);
+  animation: bottomInText 1.2s ease-out forwards;
+}
+
+.info-wrap {
+  position: absolute;
+  bottom: 16%;
+  z-index: 8;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+p {
+  width: min(1000px, 72%);
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.8;
+  letter-spacing: 1px;
+  text-align: center;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  animation: bottomInText 1.2s ease-out forwards;
+  animation-delay: 0.2s;
+}
+
+.cta {
+  position: absolute;
+  bottom: 7%;
+  z-index: 8;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.cta button {
+  width: 300px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 50px;
+  background-color: rgba(0, 0, 0, 0.04);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.2s;
+  animation: bottomInText 1.2s ease-out forwards;
+  animation-delay: 0.3s;
+}
+
+.cta button:hover {
+  background-color: rgba(255, 255, 255, 0.86);
+  color: rgb(39, 52, 45);
+}
+
+.slider {
+  position: absolute;
+  top: 50%;
+  z-index: 8;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  animation: zoomOut 1.2s ease-out forwards;
+}
+
+.slider i {
+  padding: 0 5%;
+  color: rgba(255, 255, 255, 0.44);
+  font-size: 36px;
+}
+
+@keyframes bottomIn {
+  from {
+    transform: translate(-50%, 190px);
+  }
+  to {
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes mistIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 120px) scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes bottomInText {
+  from {
+    transform: translateY(500px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes backgroundImage {
+  from {
+    background-position: center top;
+    background-size: 112%;
+  }
+  to {
+    background-position: center 14%;
+    background-size: 104%;
+  }
+}
+
+@keyframes topIn {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoomOut {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  nav {
+    gap: 0;
+    padding: 8px 3%;
+  }
+
+  nav a {
+    width: auto;
+    min-width: 74px;
+    padding-inline: 10px;
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  .title {
+    top: 36%;
+  }
+
+  .title h1 {
+    white-space: normal;
+    line-height: 0.95;
+  }
+
+  p {
+    width: min(92%, 720px);
+    font-size: 12px;
+  }
+
+  .info-wrap {
+    bottom: 17%;
+  }
+}

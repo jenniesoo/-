@@ -1,0 +1,5796 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>茶境 · TeaScape</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700;800&display=swap');
+
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+      border: none;
+      outline: none;
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-weight: 350;
+    }
+
+    /* ===== 第一页 ===== */
+    .page-1 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      overflow: hidden;
+      background-color: #c8dcc4;
+      background-image: url("image/bac 4.png");
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      color: white;
+      animation: backgroundImage 1.6s ease-out forwards;
+      z-index: 10;
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .page-1.slide-up {
+      transform: translateY(-100%);
+    }
+
+    .page-1.slide-right {
+      transform: translateX(100%);
+    }
+
+    .page-1::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(255, 220, 150, 0.25), transparent 30%);
+    }
+
+    /* 首页按钮（各子页面通用） */
+    .home-btn {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(74, 122, 74, 0.2);
+      color: #4a7a4a;
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+    .home-btn:hover {
+      background: rgba(74, 122, 74, 0.15);
+      border-color: rgba(74, 122, 74, 0.4);
+      transform: translateX(-50%) translateY(-2px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+    }
+    .home-btn i {
+      font-size: 13px;
+      transition: transform 0.3s ease;
+    }
+    .home-btn:hover i {
+      transform: translateX(-2px);
+    }
+
+    header {
+      position: absolute;
+      top: 0;
+      z-index: 10;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .home-link {
+      position: absolute;
+      top: 12px;
+      right: 24px;
+      z-index: 11;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(74, 122, 74, 0.2);
+      color: #4a7a4a;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .interview-link {
+      position: absolute;
+      top: 12px;
+      right: 110px;
+      z-index: 11;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 50px;
+      background: rgba(90, 138, 90, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 12px rgba(74, 122, 74, 0.15);
+    }
+
+    .interview-link:hover {
+      background: rgba(74, 122, 74, 0.9);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(74, 122, 74, 0.25);
+    }
+
+    .interview-link i {
+      font-size: 12px;
+    }
+
+    .home-link:hover {
+      background: rgba(74, 122, 74, 0.15);
+      border-color: rgba(74, 122, 74, 0.4);
+      color: #3a6a3a;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .home-link i {
+      font-size: 12px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 48px;
+      padding: 10px 5%;
+      background-color: rgba(255, 255, 255, 0.3);
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+      animation: topIn 1.2s ease-out forwards;
+    }
+
+    nav a {
+      width: 110px;
+      padding: 15px 0;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      color: rgb(50, 70, 50);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .active, nav a:hover {
+      background-color: #5a8a5a;
+      color: white;
+    }
+
+    nav:hover > a:not(:hover) {
+      background-color: transparent;
+      color: rgb(50, 70, 50);
+    }
+
+    .content {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .scene-layer {
+      position: absolute;
+      left: 50%;
+      width: 100%;
+      max-width: none;
+      user-select: none;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+
+    .back-3 {
+      bottom: 4%;
+      z-index: 1;
+      width: 108%;
+      animation: bottomIn 7.0s ease-out forwards;
+      animation-delay: 0.3s;
+      opacity: 0;
+    }
+
+    .back-2 {
+      bottom: -8%;
+      z-index: 3;
+      width: 112%;
+      animation: bottomIn 7.0s ease-out forwards;
+      animation-delay: 5.5s;
+      opacity: 0;
+    }
+
+    .mist-layer {
+      bottom: -3%;
+      z-index: 5;
+      width: 112%;
+      animation: mistIn 7.5s ease-out forwards;
+      animation-delay: 10.5s;
+      opacity: 0;
+    }
+
+    .back-1 {
+      bottom: -4%;
+      z-index: 7;
+      width: 114%;
+      animation: bottomIn 6.5s ease-out forwards;
+      animation-delay: 15.0s;
+      opacity: 0;
+    }
+
+    .title {
+      position: absolute;
+      top: 38%;
+      right: 50%;
+      z-index: 5;
+      transform: translate(50%, -50%);
+      width: min(1400px, 98vw);
+      text-align: center;
+    }
+
+    .title h3 {
+      font-family: "Noto Serif SC", serif;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: clamp(1rem, 1.6vw, 1.7rem);
+      font-weight: 400;
+      letter-spacing: clamp(10px, 1.4vw, 18px);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.05);
+      animation: bottomInText 1s ease-out forwards;
+    }
+
+    .title h1 {
+      font-family: "Noto Serif SC", serif;
+      font-size:30px;
+      margin: -10px 0 0;
+      color: white;
+      font-size: clamp(5rem, 12vw, 13rem);
+      font-weight: 900;
+      letter-spacing: clamp(12px, 2.6vw, 46px);
+      text-transform: uppercase;
+      white-space: nowrap;
+      text-shadow: 0 8px 35px rgba(0, 0, 0, 0.05);
+      animation: bottomInText 1.2s ease-out forwards;
+    }
+
+    .info-wrap {
+      position: absolute;
+      bottom: 16%;
+      z-index: 8;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 0 20px;
+    }
+
+    .page-1 p {
+      width: min(1000px, 72%);
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.8;
+      letter-spacing: 1px;
+      text-align: center;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.02);
+      opacity: 0;
+      animation: bottomInText 1.2s ease-out forwards;
+      animation-delay: 0.2s;
+    }
+
+    .cta {
+      position: absolute;
+      bottom: 7%;
+      z-index: 8;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cta button {
+      width: 300px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      border-radius: 50px;
+      background-color: rgba(0, 0, 0, 0.01);
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      cursor: pointer;
+      opacity: 0;
+      transition: all 0.2s;
+      animation: bottomInText 1.2s ease-out forwards;
+      animation-delay: 0.3s;
+    }
+
+    .cta button:hover {
+      background-color: rgba(255, 255, 255, 0.86);
+      color: rgb(50, 70, 50);
+    }
+
+    /* 左侧箭头按钮 */
+    .slider {
+      position: absolute;
+      top: 50%;
+      z-index: 8;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      animation: zoomOut 1.2s ease-out forwards;
+      pointer-events: none;
+    }
+
+    .slider i {
+      padding: 0 5%;
+      color: rgba(255, 255, 255, 0.44);
+      font-size: 36px;
+      pointer-events: none;
+    }
+
+    .slider-left-btn {
+      position: absolute;
+      left: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 9;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      animation: zoomOut 1.2s ease-out forwards;
+    }
+
+    .slider-left-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      color: white;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    /* 右侧箭头按钮 */
+    .slider-right-btn {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 9;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      animation: zoomOut 1.2s ease-out forwards;
+    }
+
+    .slider-right-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      color: white;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    /* ===== 第二页 ===== */
+    .page-2 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("image/fang.png") center / cover no-repeat;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .video-mask {
+      position: absolute;
+      left: 28%;
+      top: 0;
+      width: 74%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .video-mask video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 第二页返回按钮 */
+    .back-btn {
+      position: absolute;
+      bottom: 40px;
+      left: 40px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 50px;
+      background: rgba(90, 138, 90, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: rgba(255, 255, 255, 0.92);
+      font-family: "Noto Serif SC", "Noto Sans SC", "PingFang SC", serif;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.88);
+      color: rgb(50, 70, 50);
+      border-color: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.06);
+      transform: translateY(-2px);
+    }
+    .back-btn i {
+      font-size: 14px;
+      transition: transform 0.3s ease;
+    }
+    .back-btn:hover i {
+      transform: translateX(-3px);
+    }
+
+    /* ===== 第三页：茶文化访谈（高级版） ===== */
+    .page-3 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background:
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234a7a4a' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 15% 40%, rgba(90, 138, 90, 0.25), transparent 55%),
+        radial-gradient(ellipse at 85% 15%, rgba(74, 122, 74, 0.1), transparent 45%),
+        radial-gradient(ellipse at 50% 100%, rgba(10, 31, 26, 0.8), transparent 60%),
+        linear-gradient(160deg, #bcd4b8 0%, #c0d8bc 30%, #c4dcc0 60%, #b8d4b4 100%);
+      z-index: 15;
+      overflow: hidden;
+      transform: translateX(-100%);
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .page-3.active {
+      transform: translateX(0);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    /* 背景动态粒子层 */
+    .bg-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    /* 圆形光点粒子 */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+      animation: particleFloat linear infinite;
+    }
+
+    .particle.gold {
+      background: radial-gradient(circle, rgba(74, 122, 74, 0.9), transparent 60%);
+      box-shadow: 0 0 12px rgba(74, 122, 74, 0.5), 0 0 24px rgba(74, 122, 74, 0.2);
+    }
+
+    .particle.green {
+      background: radial-gradient(circle, rgba(80, 140, 90, 0.8), transparent 60%);
+      box-shadow: 0 0 10px rgba(80, 140, 90, 0.4), 0 0 20px rgba(80, 140, 90, 0.15);
+    }
+
+    .particle.white {
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.7), transparent 60%);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+    }
+
+    @keyframes particleFloat {
+      0% {
+        opacity: 0;
+        transform: translateY(110vh) scale(0.2) rotate(0deg);
+      }
+      8% {
+        opacity: 1;
+      }
+      92% {
+        opacity: 0.8;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-30vh) scale(1.3) rotate(720deg);
+      }
+    }
+
+    /* 茶叶飘落形状 */
+    .tea-leaf-particle {
+      position: absolute;
+      opacity: 0;
+      animation: leafFall linear infinite;
+    }
+
+    .tea-leaf-particle::before {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(80, 140, 90, 0.7), rgba(74, 122, 74, 0.5));
+      border-radius: 0 80% 0 80%;
+      transform: rotate(-45deg);
+      box-shadow: 0 0 8px rgba(80, 140, 90, 0.3);
+    }
+
+    @keyframes leafFall {
+      0% {
+        opacity: 0;
+        transform: translateY(-10vh) translateX(0) rotate(0deg) scale(0.5);
+      }
+      10% {
+        opacity: 0.85;
+      }
+      25% {
+        transform: translateY(25vh) translateX(30px) rotate(90deg) scale(1);
+      }
+      50% {
+        transform: translateY(50vh) translateX(-20px) rotate(180deg) scale(0.9);
+      }
+      75% {
+        transform: translateY(75vh) translateX(40px) rotate(270deg) scale(1.1);
+      }
+      90% {
+        opacity: 0.7;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(110vh) translateX(-10px) rotate(360deg) scale(0.6);
+      }
+    }
+
+    /* 闪烁星光 */
+    .star-twinkle {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px rgba(74, 122, 74, 0.4);
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.5); }
+    }
+
+    /* 背景光晕流动 */
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bg-orb-1 {
+      width: 500px;
+      height: 500px;
+      background: rgba(74, 122, 74, 0.12);
+      top: 5%;
+      right: 10%;
+      animation: orbDrift1 15s ease-in-out infinite;
+    }
+
+    .bg-orb-2 {
+      width: 400px;
+      height: 400px;
+      background: rgba(90, 138, 90, 0.18);
+      bottom: 10%;
+      left: 20%;
+      animation: orbDrift2 20s ease-in-out infinite;
+    }
+
+    .bg-orb-3 {
+      width: 350px;
+      height: 350px;
+      background: rgba(74, 122, 74, 0.08);
+      top: 40%;
+      left: 55%;
+      animation: orbDrift3 12s ease-in-out infinite;
+    }
+
+    @keyframes orbDrift1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(-60px, 40px) scale(1.2); }
+      50% { transform: translate(30px, -30px) scale(0.9); }
+      75% { transform: translate(-20px, 50px) scale(1.1); }
+    }
+
+    @keyframes orbDrift2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(50px, -50px) scale(1.3); }
+      66% { transform: translate(-30px, 30px) scale(0.85); }
+    }
+
+    @keyframes orbDrift3 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-50px, -40px) scale(1.4); }
+    }
+
+    /* 流动网格线 */
+    .grid-flow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image:
+        linear-gradient(rgba(74, 122, 74, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 122, 74, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+
+    /* 蒸汽效果 */
+    .steam-container {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 250px;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .steam-line {
+      position: absolute;
+      bottom: -20px;
+      width: 3px;
+      height: 100px;
+      background: linear-gradient(to top, transparent, rgba(255, 255, 255, 0.12), transparent);
+      border-radius: 99px;
+      animation: steamRise 5s ease-in-out infinite;
+    }
+
+    @keyframes steamRise {
+      0% {
+        opacity: 0;
+        transform: translateY(0) scaleY(0.3) scaleX(1);
+      }
+      20% {
+        opacity: 0.8;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-250px) scaleY(2) scaleX(3);
+      }
+    }
+
+    /* 访谈页返回按钮 */
+    .interview-back-btn {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      z-index: 110;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.35s ease;
+    }
+    .interview-back-btn:hover {
+      background: rgba(74, 122, 74, 0.2);
+      border-color: rgba(74, 122, 74, 0.4);
+      color: #4a7a4a;
+      transform: scale(1.12) rotate(-5deg);
+    }
+
+    /* 访谈页面内容 */
+    .interview-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      padding: 0;
+      gap: 0;
+    }
+
+    /* 左侧主题列表 */
+    .interview-sidebar {
+      width: 300px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 90px 24px 30px 40px;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.01);
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+    }
+
+    .interview-sidebar::before {
+      content: "";
+      position: absolute;
+      top: 80px;
+      left: 40px;
+      right: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(74, 122, 74, 0.4), transparent);
+    }
+
+    .interview-sidebar h2 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: rgba(74, 122, 74, 0.5);
+      margin-bottom: 28px;
+      padding-left: 12px;
+    }
+
+    .topic-item {
+      padding: 14px 16px 14px 52px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-left: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+
+    .topic-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      background: linear-gradient(90deg, rgba(74, 122, 74, 0.15), transparent);
+      transition: width 0.4s ease;
+    }
+
+    .topic-item:hover::before {
+      width: 100%;
+    }
+
+    .topic-item:hover {
+      border-left-color: rgba(74, 122, 74, 0.4);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .topic-item.active {
+      border-left-color: #4a7a4a;
+      background: rgba(74, 122, 74, 0.08);
+    }
+
+    .topic-item.active::before {
+      width: 100%;
+    }
+
+    .topic-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .topic-item:hover .topic-icon,
+    .topic-item.active .topic-icon {
+      background: rgba(74, 122, 74, 0.2);
+      color: #4a7a4a;
+    }
+
+    .topic-item h4 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.82);
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .topic-item p {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.38);
+      font-weight: 400;
+      line-height: 1.5;
+      position: relative;
+      z-index: 2;
+    }
+
+    .topic-num {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      font-size: 10px;
+      color: rgba(74, 122, 74, 0.35);
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* 右侧内容区 */
+    .interview-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 英雄区 */
+    .interview-hero {
+      padding: 90px 50px 30px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .interview-hero::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50px;
+      right: 50px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(74, 122, 74, 0.3), rgba(255, 255, 255, 0.05), transparent);
+    }
+
+    .interview-hero h3 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.95);
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .interview-hero .subtitle {
+      font-size: 13px;
+      color: rgba(74, 122, 74, 0.6);
+      letter-spacing: 3px;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .interview-hero .hero-desc {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.7;
+      max-width: 600px;
+      font-weight: 300;
+    }
+
+    /* 统计条 */
+    .stats-bar {
+      display: flex;
+      gap: 40px;
+      margin-top: 20px;
+    }
+
+    .stat-item {
+      text-align: left;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: #4a7a4a;
+      line-height: 1;
+      letter-spacing: 1px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 3px;
+      margin-top: 6px;
+    }
+
+    /* 内容滚动区 */
+    .interview-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 30px 50px 40px;
+    }
+
+    .interview-body::-webkit-scrollbar {
+      width: 4px;
+    }
+    .interview-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .interview-body::-webkit-scrollbar-thumb {
+      background: rgba(74, 122, 74, 0.2);
+      border-radius: 99px;
+    }
+
+    /* 时间线 */
+    .timeline-section {
+      margin-bottom: 32px;
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .timeline-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: rgba(74, 122, 74, 0.6);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timeline-title::before {
+      content: "";
+      width: 20px;
+      height: 2px;
+      background: rgba(74, 122, 74, 0.4);
+      border-radius: 2px;
+    }
+
+    .timeline-list {
+      display: flex;
+      gap: 0;
+      position: relative;
+    }
+
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      top: 20px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(74, 122, 74, 0.3), rgba(74, 122, 74, 0.1), transparent);
+    }
+
+    .timeline-node {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      padding-top: 32px;
+    }
+
+    .timeline-node::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(74, 122, 74, 0.3);
+      border: 2px solid rgba(74, 122, 74, 0.5);
+      transition: all 0.3s ease;
+    }
+
+    .timeline-node:hover::before {
+      background: #4a7a4a;
+      box-shadow: 0 0 12px rgba(74, 122, 74, 0.4);
+    }
+
+    .timeline-node .year {
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 4px;
+    }
+
+    .timeline-node .event {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.4);
+      line-height: 1.4;
+      padding: 0 8px;
+    }
+
+    /* Q&A 区域标题 */
+    .qa-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: rgba(74, 122, 74, 0.6);
+      margin: 32px 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qa-section-title::before {
+      content: "";
+      width: 20px;
+      height: 2px;
+      background: rgba(74, 122, 74, 0.4);
+      border-radius: 2px;
+    }
+
+    /* Q&A 卡片 */
+    .qa-card {
+      margin-bottom: 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: all 0.4s ease;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: cardIn 0.6s ease forwards;
+    }
+
+    .qa-card:nth-child(1) { animation-delay: 0.1s; }
+    .qa-card:nth-child(2) { animation-delay: 0.2s; }
+    .qa-card:nth-child(3) { animation-delay: 0.3s; }
+    .qa-card:nth-child(4) { animation-delay: 0.4s; }
+
+    .qa-card:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(74, 122, 74, 0.15);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+    }
+
+    .qa-header {
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .qa-header:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .qa-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(74, 122, 74, 0.12);
+      color: #4a7a4a;
+      font-size: 13px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-family: 'Courier New', monospace;
+    }
+
+    .qa-question-text {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.5;
+    }
+
+    .qa-toggle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 12px;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .qa-card:hover .qa-toggle {
+      color: rgba(74, 122, 74, 0.7);
+    }
+
+    .qa-answer {
+      padding: 0 24px 0 70px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.9;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding-bottom 0.5s ease;
+    }
+
+    .qa-card.expanded .qa-answer {
+      max-height: 500px;
+      padding-bottom: 20px;
+    }
+
+    .qa-card.expanded .qa-toggle {
+      transform: rotate(180deg);
+      color: #4a7a4a;
+    }
+
+    .qa-answer strong {
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 600;
+    }
+
+    /* 知识卡片 */
+    .knowledge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .knowledge-card {
+      padding: 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .knowledge-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(74, 122, 74, 0.4), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .knowledge-card:hover::before {
+      opacity: 1;
+    }
+
+    .knowledge-card:hover {
+      background: rgba(255, 255, 255, 0.04);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.05);
+    }
+
+    .knowledge-card i {
+      font-size: 20px;
+      color: rgba(74, 122, 74, 0.6);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .knowledge-card h5 {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .knowledge-card p {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.4);
+      line-height: 1.7;
+    }
+    /* 引用块 */
+    .quote-block {
+      margin: 28px 0;
+      padding: 24px 28px;
+      border-radius: 16px;
+      background: rgba(74, 122, 74, 0.06);
+      border-left: 3px solid rgba(74, 122, 74, 0.4);
+      position: relative;
+    }
+    .quote-block::before {
+      content: """;
+      position: absolute;
+      top: 8px;
+      right: 20px;
+      font-size: 60px;
+      color: rgba(74, 122, 74, 0.15);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .quote-text {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.8;
+      font-style: italic;
+      position: relative;
+      z-index: 2;
+    }
+
+    .quote-author {
+      margin-top: 12px;
+      font-size: 12px;
+      color: rgba(74, 122, 74, 0.6);
+      font-weight: 500;
+    }
+
+    /* 底部 */
+    .interview-footer {
+      padding: 20px 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(0, 0, 0, 0.03);
+      flex-shrink: 0;
+    }
+
+    .interview-footer span {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.3);
+      letter-spacing: 3px;
+    }
+
+    .tea-leaf-decoration {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .tea-leaf-decoration i {
+      color: rgba(74, 122, 74, 0.25);
+      font-size: 12px;
+    }
+
+    .footer-line {
+      width: 40px;
+      height: 1px;
+      background: rgba(74, 122, 74, 0.2);
+    }
+
+    /* ===== 全局美化 ===== */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    ::selection {
+      background: rgba(74, 122, 74, 0.3);
+      color: #2a3a2a;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(74, 122, 74, 0.05);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(74, 122, 74, 0.25);
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(74, 122, 74, 0.4);
+    }
+
+    /* 页面加载遮罩 */
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #c8dcc4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 20px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-leaf {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(74, 122, 74, 0.15);
+      border-top-color: #4a7a4a;
+      border-radius: 50%;
+      animation: loaderSpin 1s linear infinite;
+    }
+
+    .loader-text {
+      font-size: 13px;
+      color: rgba(74, 122, 74, 0.7);
+      letter-spacing: 6px;
+    }
+
+    @keyframes loaderSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* 图库图片悬停效果 */
+    .gallery-item img {
+      transition: transform 0.5s ease, filter 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+      filter: brightness(1.05);
+    }
+
+    /* 卡片进入动画 */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 按钮光效 */
+    .cta button::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .cta button:hover::after {
+      left: 100%;
+    }
+
+    /* 飘落花瓣效果 */
+    .petal-container {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      width: 2px;
+      height: 22px;
+      background: linear-gradient(to bottom, transparent, rgba(180, 210, 255, 0.7));
+      border-radius: 0 0 2px 2px;
+      opacity: 0;
+      animation: petalFall linear infinite;
+    }
+
+    @keyframes petalFall {
+      0% {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+      5% {
+        opacity: 0.8;
+      }
+      95% {
+        opacity: 0.6;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(100vh);
+      }
+    }
+
+    /* ===== 动画关键帧 ===== */
+    @keyframes bottomIn {
+      from { transform: translate(-50%, 190px); }
+      to { transform: translate(-50%, 0); }
+    }
+
+    @keyframes mistIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 120px) scale(1.04);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+      }
+    }
+
+    @keyframes bottomInText {
+      from {
+        transform: translateY(500px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes backgroundImage {
+      from {
+        background-position: center top;
+        background-size: 112%;
+      }
+      to {
+        background-position: center 14%;
+        background-size: 104%;
+      }
+    }
+
+    @keyframes topIn {
+      from {
+        opacity: 0;
+        transform: translateY(-100%);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes zoomOut {
+      from {
+        opacity: 0;
+        transform: scale(1.5);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        gap: 0;
+        padding: 8px 3%;
+      }
+      nav a {
+        width: auto;
+        min-width: 74px;
+        padding-inline: 10px;
+        font-size: 13px;
+        letter-spacing: 1px;
+      }
+      .title {
+        top: 36%;
+      }
+      .title h1 {
+        font-family: "Noto Serif SC", serif;
+        white-space: normal;
+        line-height: 0.95;
+      }
+      .page-1 p {
+        width: min(92%, 720px);
+        font-size: 12px;
+      }
+      .info-wrap {
+        bottom: 17%;
+      }
+      .video-mask {
+        left: 30%;
+        width: 70%;
+      }
+      .interview-container {
+        flex-direction: column;
+        padding: 80px 24px 24px;
+        gap: 24px;
+      }
+      .interview-sidebar {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 8px;
+      }
+      .interview-sidebar h2 {
+        font-family: "Noto Serif SC", serif;
+        display: none;
+      }
+      .topic-item {
+        flex-shrink: 0;
+        width: 200px;
+        border-left: none;
+        border-top: 3px solid transparent;
+      }
+      .topic-item.active {
+        border-left-color: transparent;
+        border-top-color: #4a7a4a;
+      }
+      .interview-back-btn {
+        top: 16px;
+        right: 16px;
+      }
+    }
+
+
+    /* ===== 第三页（增强版）：茶文化传承人访谈 ===== */
+
+    /* 开场覆盖层 */
+    .opening-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 100;
+      background:
+        radial-gradient(ellipse at 30% 70%, rgba(10, 40, 20, 0.85), transparent 60%),
+        radial-gradient(ellipse at 70% 30%, rgba(20, 50, 30, 0.7), transparent 50%),
+        linear-gradient(160deg, #1a2e1a 0%, #0f1f0f 40%, #1a2a1a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+      cursor: pointer;
+      overflow: hidden;
+      pointer-events: auto;
+    }
+    .opening-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .opening-overlay:active {
+      transform: scale(0.995);
+      transition: transform 0.15s ease, opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+    }
+
+    /* 开场背景视频/动画层 */
+    .opening-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(74, 122, 74, 0.15), transparent 50%),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%25" height="100%25" filter="url(%23n)" opacity="0.08"/></svg>');
+      animation: openingBgPulse 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes openingBgPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.02); }
+    }
+
+    /* 蒸汽动画（开场） */
+    .opening-steam {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40%;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .opening-steam-line {
+      position: absolute;
+      bottom: -20px;
+      width: 2px;
+      background: linear-gradient(to top, transparent, rgba(255,255,255,0.15), transparent);
+      border-radius: 99px;
+      animation: steamUp 4s ease-out infinite;
+    }
+    @keyframes steamUp {
+      0% { opacity: 0; transform: translateY(0) scaleY(0.5); }
+      30% { opacity: 0.6; }
+      100% { opacity: 0; transform: translateY(-300px) scaleY(2.5) scaleX(4); }
+    }
+
+    /* 开场竖排文字 */
+    .opening-text-wrap {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+    .opening-vertical-text {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-family: "Noto Serif SC", serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 12px;
+      line-height: 2.2;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+      animation: textReveal 2s ease-out forwards;
+      opacity: 0;
+      margin: 0 auto;
+      height: 380px;
+    }
+    @keyframes textReveal {
+      0% { opacity: 0; transform: translateY(30px); filter: blur(8px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    .opening-hint {
+      position: absolute;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 4px;
+      animation: hintPulse 2s ease-in-out infinite;
+    }
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.7; }
+    }
+
+    /* 静音按钮 */
+    .mute-btn {
+      position: absolute;
+      top: 28px;
+      right: 80px;
+      z-index: 111;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: grid;
+      place-items: center;
+    }
+    .mute-btn:hover {
+      background: rgba(74, 122, 74, 0.3);
+      border-color: rgba(74, 122, 74, 0.5);
+      color: #4a7a4a;
+      transform: scale(1.1);
+    }
+
+    /* ===== 双线叙事主布局 ===== */
+    .dual-narrative {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      opacity: 0;
+      transition: opacity 1s ease 0.3s;
+      position: relative;
+      z-index: 10;
+    }
+    .dual-narrative.visible {
+      opacity: 1;
+    }
+
+    /* 左侧文字流 */
+    .text-flow {
+      width: 55%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 60px 50px 100px 60px;
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+      position: relative;
+    }
+    .text-flow::-webkit-scrollbar {
+      width: 4px;
+    }
+    .text-flow::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .text-flow::-webkit-scrollbar-thumb {
+      background: rgba(74, 122, 74, 0.25);
+      border-radius: 99px;
+    }
+
+    /* 篇章区块 */
+    .chapter {
+      min-height: 85vh;
+      padding: 40px 0;
+      scroll-snap-align: start;
+      position: relative;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .chapter.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 篇章标题 */
+    .chapter-title {
+      font-family: "Noto Serif SC", serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.95);
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .chapter-subtitle {
+      font-size: 13px;
+      color: rgba(74, 122, 74, 0.7);
+      letter-spacing: 6px;
+      margin-bottom: 32px;
+      font-weight: 500;
+    }
+    .chapter-divider {
+      width: 40px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(74, 122, 74, 0.6), transparent);
+      margin-bottom: 32px;
+    }
+
+    /* 访谈问答 */
+    .dialogue-block {
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+    .dialogue-q {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      padding-left: 16px;
+      border-left: 2px solid rgba(74, 122, 74, 0.3);
+      line-height: 1.6;
+    }
+    .dialogue-a {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 2;
+      letter-spacing: 0.5px;
+      font-weight: 300;
+    }
+    .dialogue-a strong {
+      color: rgba(255, 255, 255, 0.95);
+      font-weight: 600;
+    }
+
+    /* 竖排金句 */
+    .vertical-quote {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-family: "Noto Serif SC", serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      letter-spacing: 8px;
+      line-height: 2;
+      padding: 20px;
+      margin: 30px 0 30px auto;
+      height: 300px;
+      position: relative;
+    }
+    .vertical-quote::before {
+      content: ""茶"";
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      font-size: 60px;
+      color: rgba(74, 122, 74, 0.12);
+      font-family: "Noto Serif SC", serif;
+      font-weight: 900;
+      z-index: -1;
+    }
+
+    /* 印章样式 */
+    .seal-mark {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 2px solid rgba(180, 60, 60, 0.7);
+      color: rgba(180, 60, 60, 0.85);
+      font-family: "Noto Serif SC", serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      transform: rotate(-3deg);
+      margin: 16px 0;
+      position: relative;
+    }
+    .seal-mark::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border: 1px solid rgba(180, 60, 60, 0.3);
+      transform: rotate(2deg);
+    }
+
+    /* 大号书法字体动词 */
+    .calligraphy-word {
+      font-family: "Noto Serif SC", "STKaiti", "KaiTi", serif;
+      font-size: 56px;
+      font-weight: 900;
+      color: rgba(74, 122, 74, 0.25);
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%) rotate(8deg);
+      pointer-events: none;
+      z-index: 0;
+      line-height: 1;
+    }
+
+    /* 右侧视觉流 */
+    .visual-flow {
+      width: 45%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0a1f0a 0%, #1a2e1a 100%);
+    }
+    .visual-image {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: opacity 1.2s ease, transform 8s ease;
+      opacity: 0.7;
+    }
+    .visual-image.active {
+      opacity: 0.85;
+      transform: scale(1.05);
+    }
+    .visual-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(10, 31, 26, 0.6) 0%, transparent 30%),
+        linear-gradient(to top, rgba(10, 31, 26, 0.4) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* 视差效果层 */
+    .visual-parallax {
+      position: absolute;
+      inset: -20px;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.3s ease-out;
+      opacity: 0.6;
+    }
+
+    /* 篇章导航指示器 */
+    .chapter-nav {
+      position: fixed;
+      right: 30px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chapter-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: all 0.4s ease;
+      position: relative;
+    }
+    .chapter-dot:hover {
+      background: rgba(74, 122, 74, 0.6);
+      transform: scale(1.3);
+    }
+    .chapter-dot.active {
+      background: #4a7a4a;
+      box-shadow: 0 0 12px rgba(74, 122, 74, 0.5);
+      transform: scale(1.4);
+    }
+    .chapter-dot::after {
+      content: attr(data-label);
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.5);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      letter-spacing: 2px;
+    }
+    .chapter-dot:hover::after {
+      opacity: 1;
+    }
+
+    /* ===== 茶票档案样式 ===== */
+    .tea-ticket {
+      background:
+        linear-gradient(135deg, rgba(245, 235, 220, 0.95), rgba(235, 225, 210, 0.9));
+      border: 1px solid rgba(180, 150, 120, 0.3);
+      border-radius: 8px;
+      padding: 36px;
+      margin: 30px 0;
+      position: relative;
+      box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      color: #3a3020;
+      max-width: 480px;
+    }
+    .tea-ticket::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      border: 1px solid rgba(180, 150, 120, 0.2);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    .tea-ticket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3"/></filter><rect width="100%25" height="100%25" filter="url(%23g)" opacity="0.03"/></svg>');
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .ticket-header {
+      text-align: center;
+      border-bottom: 1px solid rgba(180, 150, 120, 0.25);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .ticket-header h4 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #5a3020;
+      letter-spacing: 6px;
+      margin-bottom: 4px;
+    }
+    .ticket-header span {
+      font-size: 10px;
+      color: rgba(90, 48, 32, 0.5);
+      letter-spacing: 3px;
+    }
+
+    .ticket-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .ticket-field {
+      font-size: 12px;
+    }
+    .ticket-field label {
+      display: block;
+      font-size: 10px;
+      color: rgba(90, 48, 32, 0.5);
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+    .ticket-field value {
+      display: block;
+      font-family: "Noto Serif SC", serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #4a3020;
+    }
+
+    .ticket-seal {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 56px;
+      height: 56px;
+      border: 2px solid rgba(180, 60, 60, 0.7);
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      transform: rotate(12deg);
+    }
+    .ticket-seal span {
+      font-family: "Noto Serif SC", serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(180, 60, 60, 0.8);
+      letter-spacing: 2px;
+      writing-mode: vertical-rl;
+    }
+
+    /* 茶样展示 */
+    .tea-sample {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      cursor: pointer;
+      border: 3px solid rgba(180, 150, 120, 0.3);
+      margin: 16px auto;
+      transition: all 0.5s ease;
+    }
+    .tea-sample:hover {
+      transform: scale(1.08);
+      border-color: rgba(74, 122, 74, 0.5);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    }
+    .tea-sample .dry-leaf {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.5s ease;
+    }
+    .tea-sample .tea-liquor {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      background: linear-gradient(135deg, rgba(180, 140, 80, 0.9), rgba(160, 120, 60, 0.9));
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.8);
+      letter-spacing: 2px;
+    }
+    .tea-sample:hover .tea-liquor {
+      opacity: 1;
+    }
+    .tea-sample:hover .dry-leaf {
+      opacity: 0;
+    }
+
+    /* ===== 煮茶进度条 ===== */
+    .tea-progress {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(0, 0, 0, 0.2);
+      z-index: 60;
+      overflow: hidden;
+    }
+    .progress-water {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(74, 122, 74, 0.6), rgba(120, 160, 100, 0.8), rgba(180, 140, 80, 0.9));
+      transition: width 0.3s ease;
+      position: relative;
+    }
+    .progress-water::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 20px;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3));
+      animation: progressShine 2s ease-in-out infinite;
+    }
+    @keyframes progressShine {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 1; }
+    }
+    .progress-label {
+      position: fixed;
+      bottom: 12px;
+      right: 20px;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 3px;
+      z-index: 61;
+      transition: all 0.5s ease;
+    }
+
+    /* ===== 奉茶按钮 ===== */
+    .offer-tea-btn {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      z-index: 55;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(74, 122, 74, 0.2);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(74, 122, 74, 0.3);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    .offer-tea-btn:hover {
+      background: rgba(74, 122, 74, 0.4);
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 8px 30px rgba(74, 122, 74, 0.2);
+    }
+    .offer-tea-btn::after {
+      content: "奉茶";
+      position: absolute;
+      bottom: -18px;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 2px;
+    }
+
+    /* 奉茶弹层 */
+    .tea-offering-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(10, 20, 15, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s ease, visibility 0.8s;
+      pointer-events: none;
+    }
+    .tea-offering-overlay.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* 茶杯CSS动画 */
+    .tea-cup {
+      width: 100px;
+      height: 70px;
+      position: relative;
+      margin-bottom: 40px;
+    }
+    .tea-cup-body {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 55px;
+      background: linear-gradient(135deg, rgba(200, 180, 160, 0.3), rgba(180, 160, 140, 0.2));
+      border: 2px solid rgba(200, 180, 160, 0.4);
+      border-radius: 0 0 40px 40px;
+      overflow: hidden;
+    }
+    .tea-cup-liquid {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 0%;
+      background: linear-gradient(to top, rgba(140, 100, 40, 0.9), rgba(180, 140, 60, 0.7));
+      transition: height 2s ease;
+      border-radius: 0 0 38px 38px;
+    }
+    .tea-offering-overlay.active .tea-cup-liquid {
+      height: 75%;
+    }
+    .tea-cup-handle {
+      position: absolute;
+      right: -4px;
+      top: 12px;
+      width: 20px;
+      height: 30px;
+      border: 2px solid rgba(200, 180, 160, 0.4);
+      border-left: none;
+      border-radius: 0 15px 15px 0;
+    }
+
+    /* 热气动画 */
+    .steam-particle {
+      position: absolute;
+      top: -10px;
+      width: 3px;
+      height: 20px;
+      background: linear-gradient(to top, rgba(255,255,255,0.2), transparent);
+      border-radius: 99px;
+      opacity: 0;
+    }
+    .steam-particle:nth-child(1) { left: 30%; animation: steamFloat 2.5s ease-out infinite; animation-delay: 0s; }
+    .steam-particle:nth-child(2) { left: 50%; animation: steamFloat 2.5s ease-out infinite; animation-delay: 0.7s; }
+    .steam-particle:nth-child(3) { left: 70%; animation: steamFloat 2.5s ease-out infinite; animation-delay: 1.4s; }
+    @keyframes steamFloat {
+      0% { opacity: 0; transform: translateY(0) scaleY(0.5); }
+      30% { opacity: 0.6; }
+      100% { opacity: 0; transform: translateY(-60px) scaleY(2) scaleX(2); }
+    }
+
+    .offering-text {
+      font-family: "Noto Serif SC", serif;
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.8);
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+    .offering-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 2px;
+    }
+
+    /* 底部结语 */
+    .chapter-footer {
+      padding: 60px 0 80px;
+      text-align: center;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .chapter-footer p {
+      font-family: "Noto Serif SC", serif;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 2.2;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+    .chapter-footer .footer-cta {
+      margin-top: 24px;
+      font-size: 12px;
+      color: rgba(74, 122, 74, 0.6);
+      letter-spacing: 3px;
+    }
+
+    /* 声音波装饰 */
+    .sound-wave {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 20px;
+      margin: 16px 0;
+    }
+    .sound-wave span {
+      width: 2px;
+      background: linear-gradient(to top, rgba(74, 122, 74, 0.3), rgba(74, 122, 74, 0.7));
+      border-radius: 99px;
+      animation: soundPulse 1.5s ease-in-out infinite;
+    }
+    .sound-wave span:nth-child(1) { height: 6px; animation-delay: 0s; }
+    .sound-wave span:nth-child(2) { height: 12px; animation-delay: 0.2s; }
+    .sound-wave span:nth-child(3) { height: 18px; animation-delay: 0.4s; }
+    .sound-wave span:nth-child(4) { height: 10px; animation-delay: 0.1s; }
+    .sound-wave span:nth-child(5) { height: 16px; animation-delay: 0.3s; }
+    @keyframes soundPulse {
+      0%, 100% { transform: scaleY(0.5); opacity: 0.3; }
+      50% { transform: scaleY(1); opacity: 0.8; }
+    }
+
+    /* 响应式 */
+    @media (max-width: 900px) {
+      .dual-narrative {
+        flex-direction: column;
+      }
+      .text-flow {
+        width: 100%;
+        padding: 40px 24px 80px;
+      }
+      .visual-flow {
+        width: 100%;
+        height: 40vh;
+        position: relative;
+      }
+      .chapter-nav {
+        right: 12px;
+      }
+      .opening-vertical-text {
+        font-size: 16px;
+        height: 280px;
+      }
+    }
+
+    /* ===== 第四页：茶艺大师访谈录 ===== */
+    .page-4 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background:
+        radial-gradient(ellipse at 20% 30%, rgba(74, 122, 74, 0.08), transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(90, 138, 90, 0.15), transparent 50%),
+        linear-gradient(135deg, #b4d0b0 0%, #c0d8bc 40%, #c4dcc0 70%, #b8d4b4 100%);
+      z-index: 18;
+      overflow: hidden;
+      transform: translateX(100%);
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .page-4.active {
+      transform: translateX(0);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    /* 第四页返回按钮 */
+    .masters-back-btn {
+      position: absolute;
+      top: 24px;
+      left: 32px;
+      z-index: 30;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.35s ease;
+    }
+    .masters-back-btn:hover {
+      background: rgba(74, 122, 74, 0.2);
+      border-color: rgba(74, 122, 74, 0.4);
+      color: #4a7a4a;
+      transform: scale(1.12) rotate(5deg);
+    }
+
+    /* 页面标题 */
+    .masters-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 28px 80px 20px;
+      z-index: 20;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .masters-header h2 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.92);
+      letter-spacing: 3px;
+      line-height: 1;
+    }
+    .masters-header .subtitle {
+      font-size: 11px;
+      color: rgba(74, 122, 74, 0.55);
+      letter-spacing: 4px;
+      font-weight: 500;
+      margin-top: 8px;
+    }
+    .masters-header .page-indicator {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .masters-header .page-indicator span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      transition: all 0.3s ease;
+    }
+    .masters-header .page-indicator span.active {
+      background: #4a7a4a;
+      box-shadow: 0 0 8px rgba(74, 122, 74, 0.5);
+      width: 24px;
+      border-radius: 3px;
+    }
+
+    /* 大师卡片网格 */
+    .masters-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      padding: 100px 60px 40px;
+      gap: 30px;
+    }
+
+    /* 左侧大师列表 */
+    .masters-sidebar {
+      width: 320px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 20px;
+      overflow-y: auto;
+    }
+    .masters-sidebar::-webkit-scrollbar { width: 3px; }
+    .masters-sidebar::-webkit-scrollbar-track { background: transparent; }
+    .masters-sidebar::-webkit-scrollbar-thumb { background: rgba(74, 122, 74, 0.2); border-radius: 99px; }
+
+    .master-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .master-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #4a7a4a, transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .master-card:hover::before,
+    .master-card.active::before {
+      opacity: 1;
+    }
+    .master-card:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(74, 122, 74, 0.15);
+      transform: translateX(6px);
+    }
+    .master-card.active {
+      background: rgba(74, 122, 74, 0.08);
+      border-color: rgba(74, 122, 74, 0.25);
+      transform: translateX(10px);
+    }
+
+    .master-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(74, 122, 74, 0.3), rgba(90, 138, 90, 0.4));
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      color: rgba(255, 255, 255, 0.7);
+      flex-shrink: 0;
+      border: 2px solid rgba(74, 122, 74, 0.2);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+    .master-card.active .master-avatar {
+      border-color: rgba(74, 122, 74, 0.5);
+      box-shadow: 0 0 20px rgba(74, 122, 74, 0.2);
+      transform: scale(1.05);
+    }
+
+    .master-avatar-img, .detail-avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+
+    .master-info h4 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+    .master-info .master-title {
+      font-size: 11px;
+      color: rgba(74, 122, 74, 0.6);
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .master-info .master-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .master-info .master-tags span {
+      font-size: 9px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 0.5px;
+    }
+
+    .master-card .play-icon {
+      margin-left: auto;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(74, 122, 74, 0.15);
+      display: grid;
+      place-items: center;
+      color: rgba(74, 122, 74, 0.7);
+      font-size: 11px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+    .master-card:hover .play-icon,
+    .master-card.active .play-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* 右侧访谈内容区 */
+    .masters-detail {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 255, 255, 0.015);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* 访谈头部 */
+    .detail-header {
+      padding: 28px 36px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(0, 0, 0, 0.03);
+    }
+    .detail-header .detail-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(74, 122, 74, 0.4), rgba(90, 138, 90, 0.5));
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      color: rgba(255, 255, 255, 0.85);
+      border: 2px solid rgba(74, 122, 74, 0.3);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .detail-header .detail-meta h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 4px;
+      letter-spacing: 1px;
+    }
+    .detail-header .detail-meta .detail-role {
+      font-size: 12px;
+      color: rgba(74, 122, 74, 0.65);
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+    .detail-header .detail-meta .detail-desc {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.45);
+      line-height: 1.6;
+      max-width: 500px;
+    }
+
+    /* 音频波形装饰 */
+    .audio-wave {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 24px;
+      margin-left: auto;
+    }
+    .audio-wave span {
+      width: 3px;
+      background: linear-gradient(to top, rgba(74, 122, 74, 0.3), rgba(74, 122, 74, 0.7));
+      border-radius: 99px;
+      animation: wave 1.2s ease-in-out infinite;
+    }
+    .audio-wave span:nth-child(1) { height: 8px; animation-delay: 0s; }
+    .audio-wave span:nth-child(2) { height: 16px; animation-delay: 0.1s; }
+    .audio-wave span:nth-child(3) { height: 22px; animation-delay: 0.2s; }
+    .audio-wave span:nth-child(4) { height: 12px; animation-delay: 0.3s; }
+    .audio-wave span:nth-child(5) { height: 20px; animation-delay: 0.15s; }
+    .audio-wave span:nth-child(6) { height: 10px; animation-delay: 0.25s; }
+    .audio-wave span:nth-child(7) { height: 18px; animation-delay: 0.05s; }
+
+    @keyframes wave {
+      0%, 100% { transform: scaleY(0.5); opacity: 0.4; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* 访谈对话区 */
+    .detail-chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .detail-chat::-webkit-scrollbar { width: 4px; }
+    .detail-chat::-webkit-scrollbar-track { background: transparent; }
+    .detail-chat::-webkit-scrollbar-thumb { background: rgba(74, 122, 74, 0.15); border-radius: 99px; }
+
+    .chat-bubble {
+      max-width: 85%;
+      padding: 16px 20px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.8;
+      position: relative;
+      animation: chatIn 0.5s ease forwards;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .chat-bubble:nth-child(1) { animation-delay: 0.1s; }
+    .chat-bubble:nth-child(2) { animation-delay: 0.25s; }
+    .chat-bubble:nth-child(3) { animation-delay: 0.4s; }
+    .chat-bubble:nth-child(4) { animation-delay: 0.55s; }
+    .chat-bubble:nth-child(5) { animation-delay: 0.7s; }
+    .chat-bubble:nth-child(6) { animation-delay: 0.85s; }
+
+    @keyframes chatIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chat-bubble.question {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.65);
+      border-bottom-left-radius: 4px;
+    }
+    .chat-bubble.question::before {
+      content: "Q";
+      position: absolute;
+      top: -8px;
+      left: 12px;
+      font-size: 9px;
+      font-weight: 800;
+      color: rgba(74, 122, 74, 0.8);
+      background: rgba(0, 0, 0, 0.5);
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    .chat-bubble.answer {
+      align-self: flex-end;
+      background: rgba(74, 122, 74, 0.08);
+      border: 1px solid rgba(74, 122, 74, 0.12);
+      color: rgba(255, 255, 255, 0.78);
+      border-bottom-right-radius: 4px;
+    }
+    .chat-bubble.answer::before {
+      content: "A";
+      position: absolute;
+      top: -8px;
+      right: 12px;
+      font-size: 9px;
+      font-weight: 800;
+      color: rgba(74, 122, 74, 0.9);
+      background: rgba(0, 0, 0, 0.5);
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    .chat-bubble strong {
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+    }
+
+    /* 互动按钮区 */
+    .detail-actions {
+      padding: 16px 36px;
+      display: flex;
+      gap: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(0, 0, 0, 0.02);
+    }
+    .detail-actions button {
+      padding: 10px 20px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .detail-actions button:hover {
+      background: rgba(74, 122, 74, 0.12);
+      border-color: rgba(74, 122, 74, 0.25);
+      color: #4a7a4a;
+      transform: translateY(-1px);
+    }
+    .detail-actions button.liked {
+      background: rgba(74, 122, 74, 0.15);
+      border-color: rgba(74, 122, 74, 0.3);
+      color: #4a7a4a;
+    }
+
+    /* 大师成就面板 */
+    .achievement-panel {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 0 36px 20px;
+    }
+    .achievement-item {
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .achievement-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(74, 122, 74, 0.1);
+      transform: translateY(-2px);
+    }
+    .achievement-item i {
+      font-size: 18px;
+      color: rgba(74, 122, 74, 0.5);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .achievement-item .ach-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: #4a7a4a;
+      line-height: 1;
+    }
+    .achievement-item .ach-label {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.35);
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+
+    /* 打字光标 */
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 14px;
+      background: #4a7a4a;
+      margin-left: 2px;
+      animation: blink 1s step-end infinite;
+      vertical-align: middle;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* 鼠标跟随光晕 */
+    .cursor-glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74, 122, 74, 0.06), transparent 70%);
+      pointer-events: none;
+      z-index: 5;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s ease;
+      opacity: 0;
+    }
+    .page-4.active .cursor-glow {
+      opacity: 1;
+    }
+
+    /* ===== 关于茶山页面 ===== */
+    .page-nav {
+      position: fixed;
+      inset: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #c8dcc4 0%, #c0d8bc 50%, #c8dcc4 100%);
+      color: white;
+      z-index: 20;
+      transform: translateY(100%);
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .page-nav.active {
+      transform: translateY(0);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .page-nav::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(74, 122, 74, 0.08), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(90, 138, 90, 0.15), transparent 45%);
+    }
+
+    .about-back-btn {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      z-index: 30;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(74, 122, 74, 0.15);
+      color: rgba(42, 58, 42, 0.7);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .about-back-btn:hover {
+      background: rgba(74, 122, 74, 0.25);
+      border-color: rgba(74, 122, 74, 0.5);
+      color: #4a7a4a;
+      transform: scale(1.08);
+    }
+
+    .about-container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 24px 60px;
+    }
+
+    /* Hero Section */
+    .about-hero {
+      text-align: center;
+      padding: 60px 0 50px;
+    }
+
+    .about-hero h2 {
+      font-family: "Noto Serif SC", serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: #2a3a2a;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .about-hero .subtitle {
+      font-size: clamp(0.9rem, 2vw, 1.2rem);
+      color: rgba(74, 122, 74, 0.9);
+      letter-spacing: 4px;
+      font-weight: 400;
+    }
+
+    /* Video Section */
+    .about-video-section {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 40px 0;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.02);
+    }
+
+    .about-video-section video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-video-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.02) 50%, rgba(0, 0, 0, 0.15) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-video-overlay span {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 3px;
+      background: rgba(0, 0, 0, 0.15);
+      padding: 10px 24px;
+      border-radius: 30px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Brand Story */
+    .about-story {
+      padding: 50px 0;
+      text-align: center;
+    }
+
+    .about-story h3 {
+      font-family: "Noto Serif SC", serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      color: #4a7a4a;
+      margin-bottom: 24px;
+      letter-spacing: 3px;
+    }
+
+    .about-story p {
+      font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+      line-height: 2;
+      color: rgba(42, 58, 42, 0.75);
+      max-width: 800px;
+      margin: 0 auto;
+      letter-spacing: 1px;
+    }
+
+    /* Feature Cards */
+    .about-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      padding: 40px 0;
+    }
+
+    .about-feature-card {
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(74, 122, 74, 0.12);
+      border-radius: 16px;
+      padding: 36px 24px;
+      text-align: center;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .about-feature-card:hover {
+      background: rgba(255, 255, 255, 0.75);
+      border-color: rgba(74, 122, 74, 0.3);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    .about-feature-card i {
+      font-size: 2.4rem;
+      color: #4a7a4a;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .about-feature-card h4 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #2a3a2a;
+      margin-bottom: 10px;
+      letter-spacing: 3px;
+    }
+
+    .about-feature-card p {
+      font-size: 0.9rem;
+      color: rgba(42, 58, 42, 0.65);
+      line-height: 1.7;
+    }
+
+    /* Statistics */
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+      padding: 50px 0;
+    }
+
+    .about-stat-item {
+      text-align: center;
+      padding: 24px 16px;
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 12px;
+      border: 1px solid rgba(74, 122, 74, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .about-stat-item:hover {
+      background: rgba(74, 122, 74, 0.08);
+      border-color: rgba(74, 122, 74, 0.2);
+    }
+
+    .about-stat-item .stat-number {
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      color: #4a7a4a;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .about-stat-item .stat-label {
+      font-size: 0.85rem;
+      color: rgba(42, 58, 42, 0.6);
+      letter-spacing: 1px;
+    }
+
+    /* Timeline */
+    .about-timeline {
+      padding: 50px 0 30px;
+    }
+
+    .about-timeline h3 {
+      font-family: "Noto Serif SC", serif;
+      text-align: center;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      color: #4a7a4a;
+      margin-bottom: 40px;
+      letter-spacing: 3px;
+    }
+
+    .timeline-list {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+      padding-left: 30px;
+    }
+
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(74, 122, 74, 0.4), rgba(74, 122, 74, 0.1));
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 36px 30px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -28px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #c8dcc4;
+      border: 2px solid #4a7a4a;
+      box-shadow: 0 0 0 4px rgba(74, 122, 74, 0.15);
+    }
+
+    .timeline-item .timeline-era {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #4a7a4a;
+      margin-bottom: 6px;
+      letter-spacing: 3px;
+    }
+
+    .timeline-item .timeline-desc {
+      font-size: 0.95rem;
+      color: rgba(42, 58, 42, 0.7);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 640px) {
+      .about-container {
+        padding: 70px 16px 40px;
+      }
+
+      .about-video-section {
+        height: 260px;
+      }
+
+      .about-features {
+        grid-template-columns: 1fr;
+      }
+
+      .about-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ===== 茶品评测页面 ===== */
+    #pageReviews {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: linear-gradient(135deg, #c8dcc4 0%, #c0d8bc 50%, #c8dcc4 100%);
+      overflow-y: auto;
+      transform: translateY(100%);
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #pageReviews.active {
+      transform: translateY(0);
+    }
+
+    .reviews-back-btn {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      z-index: 30;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(74, 122, 74, 0.15);
+      color: rgba(42, 58, 42, 0.6);
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: grid;
+      place-items: center;
+    }
+
+    .reviews-back-btn:hover {
+      background: rgba(74, 122, 74, 0.15);
+      border-color: rgba(74, 122, 74, 0.3);
+      color: #4a7a4a;
+      transform: translateX(-3px);
+    }
+
+    .reviews-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 40px 60px;
+    }
+
+    .reviews-hero {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .reviews-hero h2 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: #2a3a2a;
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+    }
+
+    .reviews-hero .subtitle {
+      font-size: 15px;
+      color: rgba(74, 122, 74, 0.8);
+      letter-spacing: 3px;
+    }
+
+    .reviews-filter {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .reviews-filter button {
+      padding: 10px 24px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(74, 122, 74, 0.15);
+      color: rgba(42, 58, 42, 0.6);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      letter-spacing: 1px;
+    }
+
+    .reviews-filter button:hover,
+    .reviews-filter button.active {
+      background: rgba(74, 122, 74, 0.15);
+      border-color: rgba(74, 122, 74, 0.4);
+      color: #4a7a4a;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .review-card {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(74, 122, 74, 0.12);
+      border-radius: 16px;
+      padding: 28px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .review-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(74, 122, 74, 0.5), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .review-card:hover {
+      background: rgba(255, 255, 255, 0.75);
+      border-color: rgba(74, 122, 74, 0.25);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .review-card:hover::before {
+      opacity: 1;
+    }
+
+    .review-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .review-tea-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2a3a2a;
+      letter-spacing: 3px;
+    }
+
+    .review-score {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(74, 122, 74, 0.12);
+      border: 1px solid rgba(74, 122, 74, 0.25);
+      color: #4a7a4a;
+      font-size: 18px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .review-stars i {
+      color: #4a7a4a;
+      font-size: 13px;
+    }
+
+    .review-tags {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .review-tag {
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: rgba(74, 122, 74, 0.1);
+      border: 1px solid rgba(74, 122, 74, 0.18);
+      color: rgba(74, 122, 74, 0.9);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    .review-text {
+      font-size: 13px;
+      color: rgba(42, 58, 42, 0.65);
+      line-height: 1.9;
+    }
+
+    .review-text strong {
+      color: rgba(42, 58, 42, 0.85);
+      font-weight: 600;
+    }
+
+    /* 精选评测 */
+    .featured-review {
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(74, 122, 74, 0.15);
+      border-radius: 20px;
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-review::before {
+      content: '"';
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      font-size: 120px;
+      color: rgba(74, 122, 74, 0.12);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .featured-review-label {
+      font-size: 12px;
+      color: #4a7a4a;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .featured-review-quote {
+      font-size: 20px;
+      color: rgba(42, 58, 42, 0.85);
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .featured-review-author {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .featured-review-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(74, 122, 74, 0.15);
+      border: 2px solid rgba(74, 122, 74, 0.3);
+      display: grid;
+      place-items: center;
+      color: #4a7a4a;
+      font-size: 20px;
+    }
+
+    .featured-review-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .featured-review-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: #2a3a2a;
+    }
+
+    .featured-review-title {
+      font-size: 13px;
+      color: rgba(42, 58, 42, 0.55);
+    }
+
+    @media (max-width: 960px) {
+      .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .reviews-container {
+        padding: 70px 20px 40px;
+      }
+
+      .reviews-hero h2 {
+        font-family: "Noto Serif SC", serif;
+        font-size: 30px;
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-review {
+        padding: 28px 20px;
+      }
+
+      .featured-review-quote {
+        font-size: 16px;
+      }
+    }
+
+    /* ===== 茶文化图库页面 ===== */
+    #pageGallery {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: linear-gradient(135deg, #c8dcc4 0%, #c0d8bc 50%, #c8dcc4 100%);
+      overflow-y: auto;
+      transform: translateY(100%);
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #pageGallery.active {
+      transform: translateY(0);
+    }
+
+    .gallery-back-btn {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      z-index: 30;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: grid;
+      place-items: center;
+    }
+
+    .gallery-back-btn:hover {
+      background: rgba(74, 122, 74, 0.15);
+      border-color: rgba(74, 122, 74, 0.3);
+      color: #4a7a4a;
+      transform: translateX(-3px);
+    }
+
+    .gallery-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 40px 60px;
+    }
+
+    .gallery-hero {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .gallery-hero h2 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+    }
+
+    .gallery-hero .subtitle {
+      font-size: 15px;
+      color: rgba(74, 122, 74, 0.8);
+      letter-spacing: 3px;
+    }
+
+    .gallery-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .gallery-tabs button {
+      padding: 10px 24px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      letter-spacing: 1px;
+    }
+
+    .gallery-tabs button:hover,
+    .gallery-tabs button.active {
+      background: rgba(74, 122, 74, 0.15);
+      border-color: rgba(74, 122, 74, 0.4);
+      color: #4a7a4a;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 200px;
+      gap: 16px;
+      margin-bottom: 60px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.02);
+    }
+
+    .gallery-item .gallery-img {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover .gallery-img {
+      transform: scale(1.08);
+    }
+
+    .gallery-item .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 31, 26, 0.9) 0%, rgba(10, 31, 26, 0.3) 40%, transparent 70%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-item .gallery-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 3px;
+      transform: translateY(10px);
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover .gallery-title {
+      transform: translateY(0);
+    }
+
+    .gallery-item .gallery-category {
+      font-size: 12px;
+      color: rgba(74, 122, 74, 0.85);
+      letter-spacing: 1px;
+      margin-top: 4px;
+      transform: translateY(10px);
+      transition: transform 0.4s ease 0.05s;
+    }
+
+    .gallery-item:hover .gallery-category {
+      transform: translateY(0);
+    }
+
+    /* masonry spans */
+    .gallery-item:nth-child(1) { grid-row: span 2; grid-column: span 2; }
+    .gallery-item:nth-child(2) { grid-row: span 1; grid-column: span 1; }
+    .gallery-item:nth-child(3) { grid-row: span 1; grid-column: span 1; }
+    .gallery-item:nth-child(4) { grid-row: span 2; grid-column: span 2; }
+    .gallery-item:nth-child(5) { grid-row: span 1; grid-column: span 1; }
+    .gallery-item:nth-child(6) { grid-row: span 1; grid-column: span 1; }
+    .gallery-item:nth-child(7) { grid-row: span 1; grid-column: span 2; }
+    .gallery-item:nth-child(8) { grid-row: span 1; grid-column: span 2; }
+
+    /* gallery lightbox */
+    .gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .gallery-lightbox.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .gallery-lightbox-inner {
+      position: relative;
+      max-width: 85vw;
+      max-height: 85vh;
+      border-radius: 16px;
+      overflow: hidden;
+      transform: scale(0.9);
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-lightbox.active .gallery-lightbox-inner {
+      transform: scale(1);
+    }
+
+    .gallery-lightbox-img {
+      width: 100%;
+      height: 100%;
+      max-height: 85vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .gallery-lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: grid;
+      place-items: center;
+      z-index: 5;
+    }
+
+    .gallery-lightbox-close:hover {
+      background: rgba(74, 122, 74, 0.2);
+      border-color: rgba(74, 122, 74, 0.4);
+      color: #4a7a4a;
+    }
+
+    .gallery-lightbox-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 30px 40px;
+      background: linear-gradient(to top, rgba(10, 31, 26, 0.95), transparent);
+      z-index: 2;
+    }
+
+    .gallery-lightbox-info h3 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 3px;
+      margin-bottom: 4px;
+    }
+
+    .gallery-lightbox-info p {
+      font-size: 14px;
+      color: rgba(74, 122, 74, 0.85);
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 960px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 160px;
+      }
+
+      .gallery-item:nth-child(1) { grid-row: span 2; grid-column: span 2; }
+      .gallery-item:nth-child(2) { grid-row: span 1; grid-column: span 1; }
+      .gallery-item:nth-child(3) { grid-row: span 1; grid-column: span 1; }
+      .gallery-item:nth-child(4) { grid-row: span 2; grid-column: span 2; }
+      .gallery-item:nth-child(5) { grid-row: span 1; grid-column: span 1; }
+      .gallery-item:nth-child(6) { grid-row: span 1; grid-column: span 1; }
+      .gallery-item:nth-child(7) { grid-row: span 1; grid-column: span 2; }
+      .gallery-item:nth-child(8) { grid-row: span 1; grid-column: span 2; }
+    }
+
+    @media (max-width: 640px) {
+      .gallery-container {
+        padding: 70px 20px 40px;
+      }
+
+      .gallery-hero h2 {
+        font-family: "Noto Serif SC", serif;
+        font-size: 30px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 180px;
+      }
+
+      .gallery-item:nth-child(n) {
+        grid-row: span 1;
+        grid-column: span 1;
+      }
+
+      .gallery-lightbox-inner {
+        max-width: 95vw;
+        max-height: 70vh;
+      }
+    }
+
+    /* ===== 联系我们页面 ===== */
+    #pageContacts {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: linear-gradient(135deg, #c8dcc4 0%, #c0d8bc 50%, #c8dcc4 100%);
+      overflow-y: auto;
+      transform: translateY(100%);
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #pageContacts.active {
+      transform: translateY(0);
+    }
+
+    .contacts-back-btn {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      z-index: 30;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: grid;
+      place-items: center;
+    }
+
+    .contacts-back-btn:hover {
+      background: rgba(74, 122, 74, 0.15);
+      border-color: rgba(74, 122, 74, 0.3);
+      color: #4a7a4a;
+      transform: translateX(-3px);
+    }
+
+    .contacts-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px 60px;
+      color: white;
+    }
+
+    .contacts-hero {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .contacts-hero h2 {
+      font-family: "Noto Serif SC", serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+      color: white;
+    }
+
+    .contacts-hero .subtitle {
+      font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+      color: rgba(74, 122, 74, 0.9);
+      letter-spacing: 3px;
+    }
+
+    .contacts-info-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .contacts-info-card {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 16px;
+      padding: 32px 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .contacts-info-card:hover {
+      background: rgba(255, 255, 255, 0.28);
+      border-color: rgba(74, 122, 74, 0.35);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .contacts-info-card i {
+      font-size: 28px;
+      color: #4a7a4a;
+      margin-bottom: 16px;
+    }
+
+    .contacts-info-card h4 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 8px;
+    }
+
+    .contacts-info-card p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.6;
+    }
+
+    .contacts-form-section {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 48px;
+      margin-bottom: 60px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .contacts-form-section h3 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      margin-bottom: 32px;
+      text-align: center;
+      color: white;
+    }
+
+    .contacts-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .contacts-form .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contacts-form .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .contacts-form label {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .contacts-form input,
+    .contacts-form select,
+    .contacts-form textarea {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: white;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .contacts-form input:focus,
+    .contacts-form select:focus,
+    .contacts-form textarea:focus {
+      border-color: rgba(74, 122, 74, 0.5);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .contacts-form input::placeholder,
+    .contacts-form textarea::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .contacts-form select option {
+      background: #c0d8bc;
+      color: white;
+    }
+
+    .contacts-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .contacts-form button[type="submit"] {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: min(280px, 100%);
+      padding: 14px 32px;
+      border-radius: 50px;
+      background: transparent;
+      border: 1px solid #4a7a4a;
+      color: #4a7a4a;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 12px;
+    }
+
+    .contacts-form button[type="submit"]:hover {
+      background: #4a7a4a;
+      color: #c8dcc4;
+    }
+
+    .contacts-social {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+
+    .contacts-social a {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .contacts-social a:hover {
+      background: rgba(74, 122, 74, 0.15);
+      border-color: rgba(74, 122, 74, 0.4);
+      color: #4a7a4a;
+      transform: translateY(-3px);
+    }
+
+    .contacts-footer {
+      text-align: center;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .contacts-footer p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 3px;
+      font-style: italic;
+    }
+
+    @media (max-width: 768px) {
+      .contacts-info-row {
+        grid-template-columns: 1fr;
+      }
+
+      .contacts-form {
+        grid-template-columns: 1fr;
+      }
+
+      .contacts-form-section {
+        padding: 32px 20px;
+      }
+
+      .contacts-social {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 页面加载动画 -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-leaf"></div>
+    <div class="loader-text">茶境</div>
+  </div>
+
+  <!-- 第四页：茶艺大师访谈录（固定在右侧） -->
+  <section class="page-4" id="page4">
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <button class="masters-back-btn" id="mastersBackBtn" title="返回">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="masters-header">
+      <div>
+        <h2>茶艺大师访谈录</h2>
+        <div class="subtitle">茶艺大师访谈录</div>
+      </div>
+      <div class="page-indicator" id="pageIndicator">
+        <span></span><span></span><span></span><span></span><span class="active"></span>
+      </div>
+    </div>
+
+    <div class="masters-container">
+      <!-- 左侧大师列表 -->
+      <aside class="masters-sidebar" id="mastersSidebar">
+        <!-- 由 JS 动态填充 -->
+      </aside>
+
+      <!-- 右侧访谈详情 -->
+      <div class="masters-detail" id="mastersDetail">
+        <!-- 由 JS 动态填充 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于茶山页面 -->
+  <section class="page-nav" id="pageAbout">
+    <button class="about-back-btn" id="aboutBackBtn" title="Back">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="about-container">
+      <!-- Hero Section -->
+      <div class="about-hero">
+        <h2>关于茶山</h2>
+        <div class="subtitle">关于茶山</div>
+      </div>
+
+      <!-- Video Section -->
+      <div class="about-video-section">
+        <video autoplay muted loop playsinline>
+          <source src="video/乾隆一号.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <!-- Brand Story -->
+      <div class="about-story">
+        <h3>品牌故事</h3>
+        <p>
+          茶山坐落于云雾缭绕的群山之间，海拔一千二百米，四季如春，雨露丰沛。这里远离尘嚣，土壤肥沃，
+          是茶树生长的天然福地。几代茶人秉承匠心，以传统手工技艺采制每一片茶叶，
+          将大自然的馈赠化作杯中清香，让每一位品茗者都能感受到来自高山深处的纯净与悠远。
+        </p>
+      </div>
+
+      <!-- Feature Cards -->
+      <div class="about-features">
+        <div class="about-feature-card">
+          <i class="fa-solid fa-mountain"></i>
+          <h4>自然环境</h4>
+          <p>海拔1200米高山茶园，云雾缭绕，土壤肥沃，得天独厚的自然条件孕育出顶级茶品。</p>
+        </div>
+        <div class="about-feature-card">
+          <i class="fa-solid fa-leaf"></i>
+          <h4>传统工艺</h4>
+          <p>传承三代制茶技艺，坚持手工采摘与传统工艺，每一道工序都凝聚着匠人的心血。</p>
+        </div>
+        <div class="about-feature-card">
+          <i class="fa-solid fa-mug-hot"></i>
+          <h4>纯正口感</h4>
+          <p>从茶园到茶杯，严格把控每一个环节，只为呈现最纯正、最自然的茶香与回甘。</p>
+        </div>
+      </div>
+
+      <!-- Statistics -->
+      <div class="about-stats">
+        <div class="about-stat-item">
+          <span class="stat-number">1200m</span>
+          <span class="stat-label">海拔高度</span>
+        </div>
+        <div class="about-stat-item">
+          <span class="stat-number">60+</span>
+          <span class="stat-label">年历史</span>
+        </div>
+        <div class="about-stat-item">
+          <span class="stat-number">500</span>
+          <span class="stat-label">亩茶园</span>
+        </div>
+        <div class="about-stat-item">
+          <span class="stat-number">6</span>
+          <span class="stat-label">大茶类</span>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="about-timeline">
+        <h3>发展历程</h3>
+        <div class="timeline-list">
+          <div class="timeline-item">
+            <div class="timeline-era">1960s</div>
+            <div class="timeline-desc">茶山初建，第一代茶人扎根高山，开垦首批茶园，奠定制茶基业。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-era">1980s</div>
+            <div class="timeline-desc">茶园规模扩大至数百亩，制茶工艺日臻成熟，产品开始远销各地。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-era">2000s</div>
+            <div class="timeline-desc">获得有机认证，全面推行生态种植，成为行业绿色发展的标杆。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-era">2020s</div>
+            <div class="timeline-desc">荣获多项国际茶叶大奖，品牌走向世界，将中国茶文化传播至全球。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 茶品评测页面 -->
+  <section class="page-nav" id="pageReviews">
+    <button class="reviews-back-btn" id="reviewsBackBtn" title="Back">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="reviews-container">
+      <!-- Hero -->
+      <div class="reviews-hero">
+        <h2>茶品评测</h2>
+        <div class="subtitle">茶品评测</div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="reviews-filter">
+        <button class="active">全部</button>
+        <button>绿茶</button>
+        <button>红茶</button>
+        <button>乌龙茶</button>
+        <button>白茶</button>
+        <button>普洱</button>
+      </div>
+
+      <!-- Review Cards Grid -->
+      <div class="reviews-grid">
+        <div class="review-card" data-category="绿茶">
+          <div class="review-card-header">
+            <div class="review-tea-name">西湖龙井</div>
+            <div class="review-score">9.2</div>
+          </div>
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="review-tags">
+            <span class="review-tag">清香</span>
+            <span class="review-tag">甘醇</span>
+            <span class="review-tag">回甘</span>
+          </div>
+          <div class="review-text">
+            西湖龙井位列中国十大名茶之首，色泽翠绿，香气浓郁，甘醇爽口，形如雀舌。冲泡后汤色清澈明亮，叶底嫩绿匀整，入口清香持久，回味甘甜悠长。
+          </div>
+        </div>
+
+        <div class="review-card" data-category="乌龙茶">
+          <div class="review-card-header">
+            <div class="review-tea-name">大红袍</div>
+            <div class="review-score">9.5</div>
+          </div>
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="review-tags">
+            <span class="review-tag">岩韵</span>
+            <span class="review-tag">浓香</span>
+            <span class="review-tag">醇厚</span>
+          </div>
+          <div class="review-text">
+            武夷山大红袍，岩茶之王，具有独特的"岩骨花香"。茶汤橙黄透亮，香气馥郁持久，滋味醇厚回甘，岩韵明显。七泡有余香，堪称乌龙茶中的极品。
+          </div>
+        </div>
+
+        <div class="review-card" data-category="乌龙茶">
+          <div class="review-card-header">
+            <div class="review-tea-name">铁观音</div>
+            <div class="review-score">9.0</div>
+          </div>
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="review-tags">
+            <span class="review-tag">兰花香</span>
+            <span class="review-tag">甘滑</span>
+            <span class="review-tag">观音韵</span>
+          </div>
+          <div class="review-text">
+            安溪铁观音，乌龙茶之珍品，独具"观音韵"。冲泡后散发天然兰花香气，滋味纯浓甘滑，香气高长持久。茶汤金黄明亮，饮后唇齿留香，心旷神怡。
+          </div>
+        </div>
+
+        <div class="review-card" data-category="白茶">
+          <div class="review-card-header">
+            <div class="review-tea-name">白毫银针</div>
+            <div class="review-score">9.3</div>
+          </div>
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="review-tags">
+            <span class="review-tag">毫香</span>
+            <span class="review-tag">清甜</span>
+            <span class="review-tag">鲜爽</span>
+          </div>
+          <div class="review-text">
+            福鼎白毫银针，白茶中的极品，素有"茶中美女"之美誉。全由肥壮芽头制成，满披白毫，色白如银。汤色浅杏黄，滋味清甜鲜爽，毫香显露，淡雅怡人。
+          </div>
+        </div>
+
+        <div class="review-card" data-category="普洱">
+          <div class="review-card-header">
+            <div class="review-tea-name">普洱熟茶</div>
+            <div class="review-score">9.1</div>
+          </div>
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="review-tags">
+            <span class="review-tag">陈香</span>
+            <span class="review-tag">顺滑</span>
+            <span class="review-tag">温润</span>
+          </div>
+          <div class="review-text">
+            云南普洱熟茶，经过渥堆发酵工艺，茶性温和。茶汤红浓透亮如红酒，陈香浓郁，入口顺滑醇厚，回甘生津。久藏愈香，是品茗养生的上佳之选。
+          </div>
+        </div>
+
+        <div class="review-card" data-category="绿茶">
+          <div class="review-card-header">
+            <div class="review-tea-name">碧螺春</div>
+            <div class="review-score">8.9</div>
+          </div>
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="review-tags">
+            <span class="review-tag">花果香</span>
+            <span class="review-tag">鲜嫩</span>
+            <span class="review-tag">清甜</span>
+          </div>
+          <div class="review-text">
+            洞庭碧螺春，卷曲如螺，满披茸毛。冲泡后茶叶徐徐舒展，上下翻飞，清香袭人。汤色碧绿清澈，滋味鲜爽甘醇，带有天然的花果香气，令人陶醉。
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Review -->
+      <div class="featured-review">
+        <div class="featured-review-label">精选茶评 · Featured Review</div>
+        <div class="featured-review-quote">
+          品茶如品人生，初尝或觉苦涩，细品方知回甘。一杯好茶，不仅在于茶叶本身的品质，更在于冲泡者的心境与技艺。水温、时间、器具，每一个细节都影响着茶汤的呈现。真正懂茶之人，能从一杯茶汤中读出山川的灵气、季节的更替，以及制茶人的匠心。
+        </div>
+        <div class="featured-review-author">
+          <div class="featured-review-avatar">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div class="featured-review-info">
+            <div class="featured-review-name">陈宗懋</div>
+            <div class="featured-review-title">中国工程院院士 · 著名茶学专家</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 茶文化图库页面 -->
+  <section class="page-nav" id="pageGallery">
+    <button class="gallery-back-btn" id="galleryBackBtn" title="Back">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="gallery-container">
+      <!-- Hero -->
+      <div class="gallery-hero">
+        <h2>茶文化图库</h2>
+        <div class="subtitle">茶文化图库</div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="gallery-tabs">
+        <button class="active">全部</button>
+        <button>茶园风光</button>
+        <button>茶艺表演</button>
+        <button>制茶工艺</button>
+        <button>茶具珍藏</button>
+      </div>
+
+      <!-- Masonry Photo Grid -->
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" data-title="晨雾茶园" data-category="茶园风光">
+          <div class="gallery-img" style="background: url('image/hero_tea_mountain_1280x720.jpg') center / cover no-repeat;"></div>
+          <div class="gallery-overlay">
+            <div class="gallery-title">晨雾茶园</div>
+            <div class="gallery-category">茶园风光</div>
+          </div>
+        </div>
+        <div class="gallery-item" data-title="采茶姑娘" data-category="茶园风光">
+          <div class="gallery-img" style="background: url('image/plantation_1280x720.jpg') center / cover no-repeat;"></div>
+          <div class="gallery-overlay">
+            <div class="gallery-title">采茶姑娘</div>
+            <div class="gallery-category">茶园风光</div>
+          </div>
+        </div>
+        <div class="gallery-item" data-title="古法制茶" data-category="制茶工艺">
+          <div class="gallery-img" style="background: url('image/processing_1280x720.jpg') center / cover no-repeat;"></div>
+          <div class="gallery-overlay">
+            <div class="gallery-title">古法制茶</div>
+            <div class="gallery-category">制茶工艺</div>
+          </div>
+        </div>
+        <div class="gallery-item" data-title="茶道表演" data-category="茶艺表演">
+          <div class="gallery-img" style="background: url('image/tea_ceremony_1280x720.jpg') center / cover no-repeat;"></div>
+          <div class="gallery-overlay">
+            <div class="gallery-title">茶道表演</div>
+            <div class="gallery-category">茶艺表演</div>
+          </div>
+        </div>
+        <div class="gallery-item" data-title="紫砂壶艺" data-category="茶具珍藏">
+          <div class="gallery-img" style="background: url('image/tea_set_zisha.jpg') center / cover no-repeat;"></div>
+          <div class="gallery-overlay">
+            <div class="gallery-title">紫砂壶艺</div>
+            <div class="gallery-category">茶具珍藏</div>
+          </div>
+        </div>
+        <div class="gallery-item" data-title="茶叶特写" data-category="制茶工艺">
+          <div class="gallery-img" style="background: url('image/tea_leaves_macro_1280x720.jpg') center / cover no-repeat;"></div>
+          <div class="gallery-overlay">
+            <div class="gallery-title">茶叶特写</div>
+            <div class="gallery-category">制茶工艺</div>
+          </div>
+        </div>
+        <div class="gallery-item" data-title="茶山日出" data-category="茶园风光">
+          <div class="gallery-img" style="background: url('image/hero_tea_mountains.jpg') center / cover no-repeat;"></div>
+          <div class="gallery-overlay">
+            <div class="gallery-title">茶山日出</div>
+            <div class="gallery-category">茶园风光</div>
+          </div>
+        </div>
+        <div class="gallery-item" data-title="茶马古道" data-category="茶园风光">
+          <div class="gallery-img" style="background: url('image/mountain-wuyi.jpg') center / cover no-repeat;"></div>
+          <div class="gallery-overlay">
+            <div class="gallery-title">茶马古道</div>
+            <div class="gallery-category">茶园风光</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="gallery-lightbox" id="galleryLightbox">
+      <button class="gallery-lightbox-close" id="galleryLightboxClose" title="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="gallery-lightbox-inner">
+        <div class="gallery-lightbox-img" id="galleryLightboxImg" style="background: linear-gradient(135deg, #1a3c2f, #4a7c59); width: 80vw; height: 60vh;"></div>
+        <div class="gallery-lightbox-info">
+          <h3 id="galleryLightboxTitle">晨雾茶园</h3>
+          <p id="galleryLightboxCategory">茶园风光</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系我们页面 -->
+  <section class="page-nav" id="pageContacts">
+    <button class="contacts-back-btn" id="contactsBackBtn" title="Back">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="contacts-container">
+      <!-- Hero -->
+      <div class="contacts-hero">
+        <h2>联系我们</h2>
+        <div class="subtitle">联系我们</div>
+      </div>
+
+      <!-- Contact Info Cards -->
+      <div class="contacts-info-row">
+        <div class="contacts-info-card">
+          <i class="fa-solid fa-map-pin"></i>
+          <h4>地址</h4>
+          <p>浙江省杭州市西湖区龙井路88号</p>
+        </div>
+        <div class="contacts-info-card">
+          <i class="fa-solid fa-phone"></i>
+          <h4>电话</h4>
+          <p>+86 571-8888-8888</p>
+        </div>
+        <div class="contacts-info-card">
+          <i class="fa-solid fa-envelope"></i>
+          <h4>邮箱</h4>
+          <p>contact@teahills.com</p>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contacts-form-section">
+        <h3>预约品茶</h3>
+        <form class="contacts-form" id="contactsForm">
+          <div class="form-group">
+            <label for="contactName">姓名</label>
+            <input type="text" id="contactName" name="name" placeholder="请输入您的姓名" required>
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">邮箱</label>
+            <input type="email" id="contactEmail" name="email" placeholder="请输入您的邮箱" required>
+          </div>
+          <div class="form-group">
+            <label for="contactDate">预约日期</label>
+            <input type="date" id="contactDate" name="date" required>
+          </div>
+          <div class="form-group">
+            <label for="contactTea">茶品偏好</label>
+            <select id="contactTea" name="tea" required>
+              <option value="" disabled selected>请选择茶品</option>
+              <option value="green">绿茶</option>
+              <option value="black">红茶</option>
+              <option value="oolong">乌龙茶</option>
+              <option value="white">白茶</option>
+              <option value="puer">普洱</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label for="contactMessage">留言内容</label>
+            <textarea id="contactMessage" name="message" placeholder="请输入您的留言或特殊需求..."></textarea>
+          </div>
+          <button type="submit">预约品茶</button>
+        </form>
+      </div>
+
+      <!-- Social Media -->
+      <div class="contacts-social">
+        <a href="#" title="WeChat"><i class="fa-brands fa-weixin"></i></a>
+        <a href="#" title="Weibo"><i class="fa-brands fa-weibo"></i></a>
+        <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      </div>
+
+      <!-- Footer -->
+      <div class="contacts-footer">
+        <p>期待与您在茶山相遇</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第三页：茶文化传承人访谈（增强版） -->
+  <section class="page-3" id="page3">
+    <!-- 背景动态效果层 -->
+    <div class="grid-flow"></div>
+    <div class="bg-particles" id="bgParticles"></div>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="steam-container" id="steamContainer"></div>
+
+    <!-- 返回按钮 -->
+    <button class="interview-back-btn" id="interviewBackBtn" title="返回">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <!-- 静音按钮 -->
+    <button class="mute-btn" id="muteBtn" title="静音/开启声音">
+      <i class="fa-solid fa-volume-high" id="muteIcon"></i>
+    </button>
+
+    <!-- ===== 开场覆盖层：未见其人，先闻其声 ===== -->
+    <div class="opening-overlay" id="openingOverlay">
+      <div class="opening-bg"></div>
+      <div class="opening-steam" id="openingSteam"></div>
+      <div class="opening-text-wrap">
+        <div class="sound-wave">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="opening-vertical-text">
+          茶烟起处<br>
+          听陈师傅讲<br>
+          三十年守艺
+        </p>
+        <div style="margin-top: 24px; font-size: 12px; color: rgba(255,255,255,0.3); letter-spacing: 3px;">
+          "三十载守艺，只为留住这口山野的呼吸。"
+        </div>
+      </div>
+      <div class="opening-hint">点击任意处进入</div>
+    </div>
+
+    <!-- ===== 双线叙事主内容 ===== -->
+    <div class="dual-narrative" id="dualNarrative">
+      <!-- 左侧：文字流 -->
+      <div class="text-flow" id="textFlow">
+
+        <!-- 篇章一：【溯源】· 寻茶·见山是山 -->
+        <section class="chapter" data-chapter="0" data-image="image/xbj.png">
+          <h2 class="chapter-title">【溯源】</h2>
+          <div class="chapter-subtitle">寻茶 · 见山是山</div>
+          <div class="chapter-divider"></div>
+
+          <div class="dialogue-block">
+            <div class="dialogue-q">最初是怎么与茶结缘的？</div>
+            <div class="dialogue-a">
+              我出生在闽北的一个小山村，<strong>茶山就是我家后院</strong>。小时候天不亮就被父亲叫起来，跟着他去茶园采青。露水打湿裤脚，雾气沾满脸颊，那时候不懂什么叫"茶道"，只知道这叶子里藏着一家人一整年的指望。
+            </div>
+          </div>
+
+          <div class="dialogue-block">
+            <div class="dialogue-q">第一次独立做茶是什么感觉？</div>
+            <div class="dialogue-a">
+              十六岁那年，父亲把一口铁锅交到我手里，说："今天你来。"<strong>手掌贴着锅底，感受水汽的蒸腾</strong>，那种温度至今记得。多一秒则焦，少一秒则涩，一锅茶炒糊了，父亲没骂我，只是默默把那锅茶倒在院子里，说："明年这时，你再来。"
+            </div>
+          </div>
+
+          <div class="dialogue-block">
+            <div class="dialogue-q">为什么选择坚守这条路？</div>
+            <div class="dialogue-a">
+              年轻时也曾出去打工，在城里待了两年，发现心里总是空落落的。后来回到茶山，<strong>闻到第一缕春茶香</strong>，眼泪就掉下来了。那一刻我知道，这地方我是离不开了。不是茶离不开我，是我离不开茶。
+            </div>
+          </div>
+
+          <div class="vertical-quote">
+            "茶山在哪里，<br>家就在哪里。"
+          </div>
+        </section>
+
+        <!-- 篇章二：【技艺】· 守艺·见山不是山 -->
+        <section class="chapter" data-chapter="1" data-image="image/xbj.png">
+          <h2 class="chapter-title">【技艺】</h2>
+          <div class="chapter-subtitle">守艺 · 见山不是山</div>
+          <div class="chapter-divider"></div>
+
+          <div class="dialogue-block">
+            <div class="dialogue-q">做茶最考验人的是哪一步？</div>
+            <div class="dialogue-a">
+              <strong>杀青。</strong>很多人以为就是炒一下，其实不然。杀青定的是茶的"魂"。锅温要刚好，手要快而不乱。<span style="font-family:'Noto Serif SC';font-size:24px;color:rgba(74,122,74,0.5);">抖、搭、捺、压</span>，四个字，练了二十年才算摸到门槛。
+            </div>
+          </div>
+
+          <div class="dialogue-block">
+            <div class="dialogue-q">手工制茶和机器制茶最大的区别在哪？</div>
+            <div class="dialogue-a">
+              <div class="seal-mark">手心里的温度</div><br>
+              机器能复制形状，但复制不了手心里的温度。人的手掌是有灵性的，能感知茶叶的软硬、干湿、老嫩。同样的茶叶，不同的人做出来，味道是不一样的。这就是<strong>手艺人的指纹</strong>，印在每一泡茶里。
+            </div>
+          </div>
+
+          <div class="dialogue-block">
+            <div class="dialogue-q">做茶如做人，这句话怎么理解？</div>
+            <div class="dialogue-a">
+              <div class="vertical-quote" style="height: 220px; font-size: 22px;">
+                "做茶如做人，<br>火候到了，<br>味道自然就出来了。"
+              </div>
+              急躁的人做不出好茶。揉捻时要等，等茶叶自己"醒"过来；焙火时要忍，忍得住慢，才守得住香。这和做人是一个道理——<strong>急不得</strong>。
+            </div>
+          </div>
+
+          <div class="dialogue-block">
+            <div class="dialogue-q">最难掌握的是哪道工序？</div>
+            <div class="dialogue-a">
+              焙火。都说"<strong>火功是茶命的最后一关</strong>"。火轻了，茶性浮躁，存不住；火重了，茶香尽失，只剩焦味。这分寸的拿捏，没有三十年功夫，是不敢自称掌握的。现在市面上很多茶，火是火了，但火气还在，喝了上头，那不是焙火，那是"烤"茶。
+            </div>
+          </div>
+        </section>
+
+        <!-- 篇章三：【心法】· 悟道·见山还是山 -->
+        <section class="chapter" data-chapter="2" data-image="image/xbj.png">
+          <h2 class="chapter-title">【心法】</h2>
+          <div class="chapter-subtitle">悟道 · 见山还是山</div>
+          <div class="chapter-divider"></div>
+
+          <div class="dialogue-block">
+            <div class="dialogue-q">三十年来，做茶的心境有什么变化？</div>
+            <div class="dialogue-a" style="background: rgba(0,0,0,0.1); padding: 20px; border-radius: 12px; margin: 16px 0;">
+              年轻时争的是"好"——<br>
+              要好茶、好价钱、好名声。<br><br>
+              中年时求的是"稳"——<br>
+              工艺稳定、品质稳定、心气稳定。<br><br>
+              到现在，<strong>只求一个"真"</strong>——<br>
+              真茶、真味、真心。<br><br>
+              <span style="color: rgba(255,255,255,0.5);">见山是山，见山不是山，见山还是山。</span>
+            </div>
+          </div>
+
+          <div class="dialogue-block">
+            <div class="dialogue-q">在这个快节奏的时代，慢下来做茶，会觉得孤独吗？</div>
+            <div class="dialogue-a">
+              孤独是有的。看着身边一个个老伙计转行、机器替代手工，说不慌是假的。但反过来想，<strong>正因为走得慢，才看得见别人看不见的风景</strong>。茶叶在锅里翻滚的轨迹，晨雾从山谷升起的节奏，这些快了是感受不到的。
+            </div>
+          </div>
+
+          <div class="dialogue-block">
+            <div class="dialogue-q">传统和创新，您怎么看？</div>
+            <div class="dialogue-a">
+              传统是根，创新是枝叶。<strong>没有根，枝叶活不了；没有枝叶，根也长不大。</strong>我不排斥新技术，比如用温湿度传感器辅助焙火，这是好事。但核心的手艺——手与茶的对话、人与自然的感应——这些不能丢，丢了就不是它了。
+            </div>
+          </div>
+
+          <div class="vertical-quote" style="height: 350px; font-size: 20px; color: rgba(255,255,255,0.7);">
+            "快的东西来得快，<br>去得也快。<br>好茶像老朋友，<br>经得起等，<br>才留得住。"
+          </div>
+        </section>
+
+        <!-- 篇章四：【器物】· 传承人档案 -->
+        <section class="chapter" data-chapter="3" data-image="image/xbj.png">
+          <h2 class="chapter-title">【器物】</h2>
+          <div class="chapter-subtitle">传承人档案</div>
+          <div class="chapter-divider"></div>
+
+          <!-- 茶票档案 -->
+          <div class="tea-ticket">
+            <div class="ticket-seal"><span>非遗</span></div>
+            <div class="ticket-header">
+              <h4>茶 人 名 帖</h4>
+              <span>TEA MASTER CERTIFICATE</span>
+            </div>
+            <div class="ticket-body">
+              <div class="ticket-field">
+                <label>姓名</label>
+                <value>陈守义</value>
+              </div>
+              <div class="ticket-field">
+                <label>流派</label>
+                <value>闽北乌龙 · 传统炭焙</value>
+              </div>
+              <div class="ticket-field">
+                <label>非遗级别</label>
+                <value>省级非物质文化遗产</value>
+              </div>
+              <div class="ticket-field">
+                <label>从业年限</label>
+                <value>三十六年</value>
+              </div>
+            </div>
+            <div style="text-align: center; margin-top: 16px; padding-top: 16px; border-top: 1px dashed rgba(180,150,120,0.25);">
+              <div style="font-family:'Noto Serif SC'; font-size: 13px; color: #5a3020; letter-spacing: 2px; margin-bottom: 8px;">
+                "守一城茶烟，等一个懂它的人"
+              </div>
+              <div style="font-size: 10px; color: rgba(90,48,32,0.4); letter-spacing: 1px;">
+                手签：陈守义 · 乙巳年春
+              </div>
+            </div>
+          </div>
+
+          <!-- 茶样展示 -->
+          <div style="text-align: center; margin: 32px 0;">
+            <div style="font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 3px; margin-bottom: 16px;">代表作 · 老枞水仙</div>
+            <div class="tea-sample">
+              <img src="image/xbj.png" alt="干茶" class="dry-leaf">
+              <div class="tea-liquor">琥珀汤色<br>醇厚回甘</div>
+            </div>
+            <div style="font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 8px;">鼠标悬停查看茶汤</div>
+          </div>
+        </section>
+
+        <!-- 底部结语 -->
+        <footer class="chapter-footer">
+          <p>"茶烟已散，余味尚存。"</p>
+          <p>"愿这杯数字清茶，能为你洗去几分尘世浮躁。"</p>
+          <div class="footer-cta">
+            茶凉需续，人来人往<br>
+            关注公众号，我们下期再叙
+          </div>
+          <div style="margin-top: 40px; font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: 2px;">
+            "今天，我们不谈喧嚣，只听陈师傅，讲一段关于茶与光阴的故事。"
+          </div>
+        </footer>
+      </div>
+
+      <!-- 右侧：视觉流 -->
+      <div class="visual-flow" id="visualFlow">
+        <div class="visual-image active" id="visualImage" style="background-image: url('image/xbj.png');"></div>
+        <div class="visual-overlay"></div>
+      </div>
+    </div>
+
+    <!-- 篇章导航 -->
+    <div class="chapter-nav" id="chapterNav">
+      <div class="chapter-dot active" data-index="0" data-label="溯源" title="溯源"></div>
+      <div class="chapter-dot" data-index="1" data-label="技艺" title="技艺"></div>
+      <div class="chapter-dot" data-index="2" data-label="心法" title="心法"></div>
+      <div class="chapter-dot" data-index="3" data-label="器物" title="器物"></div>
+    </div>
+
+    <!-- 煮茶进度条 -->
+    <div class="tea-progress">
+      <div class="progress-water" id="progressWater"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">干茶入壶...</div>
+
+    <!-- 奉茶按钮 -->
+    <button class="offer-tea-btn" id="offerTeaBtn" title="奉茶">
+      <i class="fa-solid fa-mug-hot"></i>
+    </button>
+
+    <!-- 奉茶弹层 -->
+    <div class="tea-offering-overlay" id="teaOfferingOverlay">
+      <div class="tea-cup">
+        <div class="tea-cup-body">
+          <div class="tea-cup-liquid"></div>
+        </div>
+        <div class="tea-cup-handle"></div>
+        <div class="steam-particle"></div>
+        <div class="steam-particle"></div>
+        <div class="steam-particle"></div>
+      </div>
+      <p class="offering-text">读累了，喝口茶再走。</p>
+      <p class="offering-sub">"一盏茶的时间，足够让心静下来。"</p>
+    </div>
+  </section>
+
+
+  <!-- 第二页（固定在下层） -->
+  <section class="page-2" id="page2">
+    <div class="video-mask">
+      <video src="video/乾隆一号.mp4" autoplay muted loop playsinline></video>
+    </div>
+    <button class="back-btn" id="backBtn">
+      <i class="fa-solid fa-arrow-up"></i>
+      返回茶山
+    </button>
+  </section>
+
+  <!-- 第一页（分层视差效果） -->
+  <section class="page-1" id="page1">
+    <!-- 飘落花瓣效果 -->
+    <div class="petal-container" id="petalContainer"></div>
+
+    <header>
+      <nav>
+        <a class="nav-items active" data-page="home">首页</a>
+        <a class="nav-items" data-page="about">关于</a>
+        <a class="nav-items" data-page="reviews">评测</a>
+        <a class="nav-items" data-page="gallery">图库</a>
+        <a class="nav-items" data-page="contacts">联系</a>
+      <div id="navAvatar" style="margin-left:auto; display:flex; align-items:center; gap:6px; cursor:pointer; font-size:13px; color:inherit; text-decoration:none;" onclick="location.href='tea-space.html'" title="我的茶空间"></div>
+      </nav>
+      <a href="tea-interview_mccy.html" class="interview-link">
+        <i class="fa-solid fa-mug-hot"></i>
+        茶访谈
+      </a>
+      <a href="index_mccy.html" class="home-link">
+        <i class="fa-solid fa-house"></i>
+        首页
+      </a>
+    </header>
+
+    <main class="content">
+      <img src="image/bac 3.png" alt="distant tea mountains" class="scene-layer back-3">
+      <img src="image/bac 2.png" alt="middle tea terraces" class="scene-layer back-2">
+      <section class="title">
+        <h3>云雾茶山</h3>
+        <h1>论茶<h1>
+      </section>
+      <img src="image/bac 2.2.png" alt="floating mountain mist" class="scene-layer mist-layer">
+      <img src="image/bac 1.png" alt="foreground tea bushes" class="scene-layer back-1">
+      <section class="info-wrap">
+        <p>
+          漫步于翠绿的茶梯田间，晨雾缭绕，群山叠嶂。这片茶山之旅融合了清新的空气、幽静的小径和广阔的绿意，带来一段宁静的户外旅程。
+        </p>
+      </section>
+      <div class="cta">
+        <button id="scrollBtn">
+          探索更多
+          <i class="fa-solid fa-arrow-down"></i>
+        </button>
+      </div>
+      <div class="slider" aria-hidden="true">
+        <i class="fa-solid fa-chevron-left"></i>
+        <i class="fa-solid fa-chevron-right"></i>
+      </div>
+      <!-- 左侧可点击箭头 -->
+      <button class="slider-left-btn" id="toInterviewBtn" title="茶文化访谈">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <!-- 右侧可点击箭头 -->
+      <button class="slider-right-btn" id="toMastersBtn" title="茶艺大师">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </main>
+  </section>
+
+  <script>
+    (function() {
+      var scrollBtn = document.getElementById('scrollBtn');
+      var page1 = document.getElementById('page1');
+      var page3 = document.getElementById('page3');
+
+      // 第一页 → 第二页（向下）
+      scrollBtn.addEventListener('click', function() {
+        page1.classList.add('slide-up');
+      });
+
+      // 第二页返回按钮 → 第一页
+      document.getElementById('backBtn').addEventListener('click', function() {
+        page1.classList.remove('slide-up');
+        document.querySelectorAll('.nav-items').forEach(function(n) {
+          n.classList.remove('active');
+        });
+        document.querySelector('[data-page="home"]').classList.add('active');
+      });
+
+      // 第一页 → 第三页（访谈，向左滑出）
+      document.getElementById('toInterviewBtn').addEventListener('click', function() {
+        page3.classList.add('active');
+        // 重置开场覆盖层（确保每次进入都显示开场）
+        var openingOverlay = document.getElementById('openingOverlay');
+        var dualNarrative = document.getElementById('dualNarrative');
+        if (openingOverlay) openingOverlay.classList.remove('hidden');
+        if (dualNarrative) dualNarrative.classList.remove('visible');
+      });
+
+      // 第三页返回按钮 → 第一页
+      document.getElementById('interviewBackBtn').addEventListener('click', function() {
+        page3.classList.remove('active');
+        document.querySelectorAll('.nav-items').forEach(function(n) {
+          n.classList.remove('active');
+        });
+        document.querySelector('[data-page="home"]').classList.add('active');
+      });
+
+      // ===== 导航页面切换 =====
+      var pageAbout = document.getElementById('pageAbout');
+      var pageReviews = document.getElementById('pageReviews');
+      var pageGallery = document.getElementById('pageGallery');
+      var pageContacts = document.getElementById('pageContacts');
+      var allNavPages = [pageAbout, pageReviews, pageGallery, pageContacts];
+
+      function closeAllNavPages() {
+        allNavPages.forEach(function(p) { if (p) p.classList.remove('active'); });
+      }
+
+      function closeAllPages() {
+        page1.classList.remove('slide-up');
+        page3.classList.remove('active');
+        if (page4) page4.classList.remove('active');
+        closeAllNavPages();
+      }
+
+      // 页面加载完成后隐藏加载动画
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          var loader = document.getElementById('pageLoader');
+          if (loader) loader.classList.add('hidden');
+        }, 800);
+
+        // 生成下落雨滴
+        var petalContainer = document.getElementById('petalContainer');
+        if (petalContainer) {
+          for (var i = 0; i < 50; i++) {
+            var petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (0.8 + Math.random() * 1.2) + 's';
+            petal.style.animationDelay = (Math.random() * 2) + 's';
+            petal.style.height = (16 + Math.random() * 14) + 'px';
+            petal.style.opacity = 0.4 + Math.random() * 0.4;
+            petalContainer.appendChild(petal);
+          }
+        }
+      });
+
+      // 滚动渐入动画
+      var fadeObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.review-card, .about-feature-card, .about-stat-item, .timeline-item').forEach(function(el) {
+        el.classList.add('fade-in-up');
+        fadeObserver.observe(el);
+      });
+
+      // 导航按钮点击
+      document.querySelectorAll('.nav-items').forEach(function(item) {
+        item.addEventListener('click', function() {
+          var pageName = item.getAttribute('data-page');
+
+          // 更新导航激活状态
+          document.querySelectorAll('.nav-items').forEach(function(n) {
+            n.classList.remove('active');
+          });
+          item.classList.add('active');
+
+          if (pageName === 'home') {
+            closeAllPages();
+          } else if (pageName === 'about') {
+            closeAllPages();
+            if (pageAbout) pageAbout.classList.add('active');
+          } else if (pageName === 'reviews') {
+            closeAllPages();
+            if (pageReviews) pageReviews.classList.add('active');
+          } else if (pageName === 'gallery') {
+            closeAllPages();
+            if (pageGallery) pageGallery.classList.add('active');
+          } else if (pageName === 'contacts') {
+            closeAllPages();
+            if (pageContacts) pageContacts.classList.add('active');
+          }
+        });
+      });
+
+      // 各导航页面返回按钮
+      if (document.getElementById('aboutBackBtn')) {
+        document.getElementById('aboutBackBtn').addEventListener('click', function() {
+          if (pageAbout) pageAbout.classList.remove('active');
+          document.querySelectorAll('.nav-items').forEach(function(n) {
+            n.classList.remove('active');
+          });
+          document.querySelector('[data-page="home"]').classList.add('active');
+        });
+      }
+      if (document.getElementById('reviewsBackBtn')) {
+        document.getElementById('reviewsBackBtn').addEventListener('click', function() {
+          if (pageReviews) pageReviews.classList.remove('active');
+          document.querySelectorAll('.nav-items').forEach(function(n) {
+            n.classList.remove('active');
+          });
+          document.querySelector('[data-page="home"]').classList.add('active');
+        });
+      }
+      if (document.getElementById('galleryBackBtn')) {
+        document.getElementById('galleryBackBtn').addEventListener('click', function() {
+          if (pageGallery) pageGallery.classList.remove('active');
+          document.querySelectorAll('.nav-items').forEach(function(n) {
+            n.classList.remove('active');
+          });
+          document.querySelector('[data-page="home"]').classList.add('active');
+        });
+      }
+      if (document.getElementById('contactsBackBtn')) {
+        document.getElementById('contactsBackBtn').addEventListener('click', function() {
+          if (pageContacts) pageContacts.classList.remove('active');
+          document.querySelectorAll('.nav-items').forEach(function(n) {
+            n.classList.remove('active');
+          });
+          document.querySelector('[data-page="home"]').classList.add('active');
+        });
+      }
+
+      // ===== Gallery 图库交互 =====
+      (function initGallery() {
+        var galleryLightbox = document.getElementById('galleryLightbox');
+        var galleryLightboxClose = document.getElementById('galleryLightboxClose');
+        var galleryLightboxImg = document.getElementById('galleryLightboxImg');
+        var galleryLightboxTitle = document.getElementById('galleryLightboxTitle');
+        var galleryLightboxCategory = document.getElementById('galleryLightboxCategory');
+        var galleryItems = document.querySelectorAll('.gallery-item');
+        var galleryTabs = document.querySelectorAll('.gallery-tabs button');
+
+        if (!galleryLightbox) return;
+
+        // 图库项点击打开灯箱
+        galleryItems.forEach(function(item) {
+          item.addEventListener('click', function() {
+            var title = item.getAttribute('data-title') || item.querySelector('.gallery-title')?.textContent || '';
+            var category = item.getAttribute('data-category') || item.querySelector('.gallery-category')?.textContent || '';
+            var bg = item.querySelector('.gallery-img')?.style.background || '';
+            if (galleryLightboxTitle) galleryLightboxTitle.textContent = title;
+            if (galleryLightboxCategory) galleryLightboxCategory.textContent = category;
+            if (galleryLightboxImg && bg) galleryLightboxImg.style.background = bg;
+            galleryLightbox.classList.add('active');
+          });
+        });
+
+        // 关闭灯箱
+        if (galleryLightboxClose) {
+          galleryLightboxClose.addEventListener('click', function() {
+            galleryLightbox.classList.remove('active');
+          });
+        }
+        if (galleryLightbox) {
+          galleryLightbox.addEventListener('click', function(e) {
+            if (e.target === galleryLightbox) {
+              galleryLightbox.classList.remove('active');
+            }
+          });
+        }
+
+        // 分类标签筛选
+        galleryTabs.forEach(function(tab) {
+          tab.addEventListener('click', function() {
+            galleryTabs.forEach(function(t) { t.classList.remove('active'); });
+            tab.classList.add('active');
+            var category = tab.textContent.trim();
+            galleryItems.forEach(function(item) {
+              var itemCategory = item.getAttribute('data-category') || '';
+              if (category === '全部' || itemCategory === category) {
+                item.style.display = 'block';
+              } else {
+                item.style.display = 'none';
+              }
+            });
+          });
+        });
+      })();
+
+      // ===== Reviews 评测筛选 =====
+      (function initReviews() {
+        var reviewCards = document.querySelectorAll('.review-card');
+        var reviewFilterBtns = document.querySelectorAll('.reviews-filter button');
+
+        reviewFilterBtns.forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            reviewFilterBtns.forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            var category = btn.textContent.trim();
+            reviewCards.forEach(function(card) {
+              var cardCategory = card.getAttribute('data-category') || '';
+              if (category === '全部' || cardCategory === category) {
+                card.style.display = 'block';
+              } else {
+                card.style.display = 'none';
+              }
+            });
+          });
+        });
+      })();
+
+     
+
+      // 渲染主题内容
+      function renderTopic(topicKey) {
+        var data = interviewData[topicKey];
+        if (!data) return;
+
+        document.getElementById('contentTitle').textContent = data.title;
+        document.getElementById('contentSubtitle').textContent = data.subtitle;
+        document.getElementById('heroDesc').textContent = data.desc;
+
+        // 统计数据
+        var statsBar = document.getElementById('statsBar');
+        statsBar.innerHTML = '';
+        data.stats.forEach(function(stat) {
+          var item = document.createElement('div');
+          item.className = 'stat-item';
+          item.innerHTML = '<div class="stat-value">' + stat.value + '</div><div class="stat-label">' + stat.label + '</div>';
+          statsBar.appendChild(item);
+        });
+
+        var body = document.getElementById('interviewBody');
+        body.innerHTML = '';
+
+        // 时间线
+        if (data.timeline) {
+          var timelineSection = document.createElement('div');
+          timelineSection.className = 'timeline-section';
+          var timelineHTML = '<div class="timeline-title">Timeline</div><div class="timeline-list">';
+          data.timeline.forEach(function(node) {
+            timelineHTML += '<div class="timeline-node"><div class="year">' + node.year + '</div><div class="event">' + node.event + '</div></div>';
+          });
+          timelineHTML += '</div>';
+          timelineSection.innerHTML = timelineHTML;
+          body.appendChild(timelineSection);
+        }
+
+        // 知识卡片
+        if (data.knowledge) {
+          var knowledgeGrid = document.createElement('div');
+          knowledgeGrid.className = 'knowledge-grid';
+          data.knowledge.forEach(function(k) {
+            var card = document.createElement('div');
+            card.className = 'knowledge-card';
+            card.innerHTML = '<i class="' + k.icon + '"></i><h5>' + k.title + '</h5><p>' + k.text + '</p>';
+            knowledgeGrid.appendChild(card);
+          });
+          body.appendChild(knowledgeGrid);
+        }
+
+        // 引用块
+        if (data.quote) {
+          var quoteBlock = document.createElement('div');
+          quoteBlock.className = 'quote-block';
+          quoteBlock.innerHTML = '<div class="quote-text">' + data.quote.text + '</div><div class="quote-author">' + data.quote.author + '</div>';
+          body.appendChild(quoteBlock);
+        }
+
+        // Q&A 标题
+        var qaTitle = document.createElement('div');
+        qaTitle.className = 'qa-section-title';
+        qaTitle.textContent = 'Deep Dive';
+        body.appendChild(qaTitle);
+
+        // Q&A 卡片
+        data.qa.forEach(function(item, index) {
+          var card = document.createElement('div');
+          card.className = 'qa-card';
+          card.style.animationDelay = (0.1 + index * 0.1) + 's';
+          card.innerHTML =
+            '<div class="qa-header" onclick="toggleQA(this)">' +
+              '<div class="qa-number">' + (index + 1) + '</div>' +
+              '<div class="qa-question-text">' + item.q + '</div>' +
+              '<div class="qa-toggle"><i class="fa-solid fa-chevron-down"></i></div>' +
+            '</div>' +
+            '<div class="qa-answer">' + item.a + '</div>';
+          body.appendChild(card);
+        });
+      }
+
+      // Q&A 折叠交互（保留以备后用）
+      window.toggleQA = function(header) {
+        var card = header.parentElement;
+        card.classList.toggle('expanded');
+      };
+
+      // 注：原始主题切换逻辑已移除，新page-3使用双线叙事结构
+
+      // ===== 背景动态效果初始化 =====
+      (function initBgEffects() {
+        var particlesContainer = document.getElementById('bgParticles');
+        var steamContainer = document.getElementById('steamContainer');
+        var colors = ['gold', 'green', 'white'];
+
+        // 1) 生成更多漂浮光点粒子 (60个)
+        for (var i = 0; i < 60; i++) {
+          var p = document.createElement('div');
+          p.className = 'particle ' + colors[Math.floor(Math.random() * colors.length)];
+          var size = 2 + Math.random() * 6;
+          p.style.width = size + 'px';
+          p.style.height = size + 'px';
+          p.style.left = Math.random() * 100 + '%';
+          p.style.top = Math.random() * 100 + '%';
+          p.style.animationDuration = (8 + Math.random() * 18) + 's';
+          p.style.animationDelay = Math.random() * 12 + 's';
+          particlesContainer.appendChild(p);
+        }
+
+        // 2) 生成茶叶飘落粒子 (18片)
+        for (var l = 0; l < 18; l++) {
+          var leaf = document.createElement('div');
+          leaf.className = 'tea-leaf-particle';
+          var leafSize = 8 + Math.random() * 14;
+          leaf.style.width = leafSize + 'px';
+          leaf.style.height = leafSize + 'px';
+          leaf.style.left = Math.random() * 100 + '%';
+          leaf.style.top = '-30px';
+          leaf.style.animationDuration = (10 + Math.random() * 14) + 's';
+          leaf.style.animationDelay = Math.random() * 12 + 's';
+          particlesContainer.appendChild(leaf);
+        }
+
+        // 3) 生成闪烁星光 (22颗)
+        for (var sIdx = 0; sIdx < 22; sIdx++) {
+          var star = document.createElement('div');
+          star.className = 'star-twinkle';
+          var starSize = 1.5 + Math.random() * 3;
+          star.style.width = starSize + 'px';
+          star.style.height = starSize + 'px';
+          star.style.left = Math.random() * 100 + '%';
+          star.style.top = Math.random() * 100 + '%';
+          star.style.animationDuration = (2 + Math.random() * 4) + 's';
+          star.style.animationDelay = Math.random() * 5 + 's';
+          particlesContainer.appendChild(star);
+        }
+
+        // 4) 生成蒸汽线 (15条)
+        for (var j = 0; j < 15; j++) {
+          var s = document.createElement('div');
+          s.className = 'steam-line';
+          s.style.left = (5 + Math.random() * 90) + '%';
+          s.style.animationDuration = (4 + Math.random() * 5) + 's';
+          s.style.animationDelay = Math.random() * 8 + 's';
+          s.style.height = (60 + Math.random() * 50) + 'px';
+          steamContainer.appendChild(s);
+        }
+      })();
+
+
+      // ===== 第三页增强版：茶文化传承人访谈交互 =====
+      (function initInterviewEnhanced() {
+        var openingOverlay = document.getElementById('openingOverlay');
+        var dualNarrative = document.getElementById('dualNarrative');
+        var textFlow = document.getElementById('textFlow');
+        var visualImage = document.getElementById('visualImage');
+        var progressWater = document.getElementById('progressWater');
+        var progressLabel = document.getElementById('progressLabel');
+        var offerTeaBtn = document.getElementById('offerTeaBtn');
+        var teaOfferingOverlay = document.getElementById('teaOfferingOverlay');
+        var muteBtn = document.getElementById('muteBtn');
+        var muteIcon = document.getElementById('muteIcon');
+        var chapterDots = document.querySelectorAll('.chapter-dot');
+        var chapters = document.querySelectorAll('.chapter');
+
+        // 开场覆盖层点击隐藏
+        if (openingOverlay) {
+          // 生成开场蒸汽线
+          var openingSteam = document.getElementById('openingSteam');
+          if (openingSteam) {
+            for (var s = 0; s < 12; s++) {
+              var line = document.createElement('div');
+              line.className = 'opening-steam-line';
+              line.style.left = (10 + Math.random() * 80) + '%';
+              line.style.animationDuration = (3 + Math.random() * 3) + 's';
+              line.style.animationDelay = Math.random() * 3 + 's';
+              line.style.height = (80 + Math.random() * 60) + 'px';
+              openingSteam.appendChild(line);
+            }
+          }
+
+          function dismissOverlay() {
+            openingOverlay.classList.add('hidden');
+            if (dualNarrative) dualNarrative.classList.add('visible');
+          }
+
+          // 点击事件
+          openingOverlay.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dismissOverlay();
+          });
+
+          // 键盘事件支持
+          document.addEventListener('keydown', function keyHandler(e) {
+            if (!openingOverlay.classList.contains('hidden')) {
+              if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+                e.preventDefault();
+                dismissOverlay();
+                document.removeEventListener('keydown', keyHandler);
+              }
+            }
+          });
+        }
+
+        // 静音按钮
+        var isMuted = false;
+        if (muteBtn) {
+          muteBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            isMuted = !isMuted;
+            if (isMuted) {
+              muteIcon.classList.remove('fa-volume-high');
+              muteIcon.classList.add('fa-volume-xmark');
+            } else {
+              muteIcon.classList.remove('fa-volume-xmark');
+              muteIcon.classList.add('fa-volume-high');
+            }
+          });
+        }
+
+        // 章节滚动监听
+        if (textFlow && chapters.length > 0) {
+          var scrollStates = ['干茶入壶...', '注水初沸...', '冲泡出汤...', '细品回甘...', '余韵悠长...'];
+
+          textFlow.addEventListener('scroll', function() {
+            var scrollTop = textFlow.scrollTop;
+            var scrollHeight = textFlow.scrollHeight - textFlow.clientHeight;
+            var scrollPercent = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+
+            // 更新进度条
+            if (progressWater) progressWater.style.width = scrollPercent + '%';
+
+            // 更新进度标签
+            if (progressLabel) {
+              var stateIndex = Math.min(Math.floor(scrollPercent / 25), scrollStates.length - 1);
+              progressLabel.textContent = scrollStates[stateIndex];
+            }
+
+            // 检测当前章节
+            var currentChapter = 0;
+            chapters.forEach(function(ch, idx) {
+              var rect = ch.getBoundingClientRect();
+              var containerRect = textFlow.getBoundingClientRect();
+              var relativeTop = rect.top - containerRect.top;
+              if (relativeTop < containerRect.height * 0.5) {
+                currentChapter = idx;
+              }
+            });
+
+            // 更新导航点
+            chapterDots.forEach(function(dot, idx) {
+              dot.classList.toggle('active', idx === currentChapter);
+            });
+
+            // 更新右侧图片
+            var activeChapter = chapters[currentChapter];
+            if (activeChapter && visualImage) {
+              var imgUrl = activeChapter.getAttribute('data-image');
+              if (imgUrl && visualImage.style.backgroundImage.indexOf(imgUrl) === -1) {
+                visualImage.style.opacity = '0.4';
+                setTimeout(function() {
+                  visualImage.style.backgroundImage = 'url(' + imgUrl + ')';
+                  visualImage.style.opacity = '0.85';
+                }, 300);
+              }
+            }
+          });
+
+          // IntersectionObserver 用于章节进入动画
+          var chapterObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+              }
+            });
+          }, { threshold: 0.15, root: textFlow });
+
+          chapters.forEach(function(ch) {
+            chapterObserver.observe(ch);
+          });
+        }
+
+        // 篇章导航点击
+        chapterDots.forEach(function(dot) {
+          dot.addEventListener('click', function() {
+            var idx = parseInt(dot.getAttribute('data-index'));
+            if (chapters[idx] && textFlow) {
+              chapters[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+
+        // 奉茶按钮
+        if (offerTeaBtn && teaOfferingOverlay) {
+          offerTeaBtn.addEventListener('click', function() {
+            teaOfferingOverlay.classList.add('active');
+            setTimeout(function() {
+              teaOfferingOverlay.classList.remove('active');
+            }, 4000);
+          });
+          teaOfferingOverlay.addEventListener('click', function() {
+            teaOfferingOverlay.classList.remove('active');
+          });
+        }
+
+        // 鼠标悬停视差效果
+        if (textFlow && visualImage) {
+          textFlow.addEventListener('mousemove', function(e) {
+            var rect = textFlow.getBoundingClientRect();
+            var x = (e.clientX - rect.left) / rect.width - 0.5;
+            var y = (e.clientY - rect.top) / rect.height - 0.5;
+            visualImage.style.transform = 'scale(1.05) translate(' + (x * -10) + 'px, ' + (y * -10) + 'px)';
+          });
+          textFlow.addEventListener('mouseleave', function() {
+            visualImage.style.transform = 'scale(1.05) translate(0, 0)';
+          });
+        }
+      })();
+
+      // ===== 第四页：茶艺大师访谈录 =====
+      var page4 = document.getElementById('page4');
+      var mastersSidebar = document.getElementById('mastersSidebar');
+      var mastersDetail = document.getElementById('mastersDetail');
+      var cursorGlow = document.getElementById('cursorGlow');
+
+      // 大师数据
+      var mastersData = [
+        {
+          id: 0,
+          name: '陈宗懋',
+          role: '中国工程院院士 · 茶学泰斗',
+          icon: 'fa-solid fa-user-tie',
+          desc: '中国茶叶研究领域唯一院士，从事茶树植保研究60余年，被誉为"中国茶学界泰斗"。',
+          tags: ['茶学泰斗', '院士', '植保专家'],
+          achievements: [
+            { icon: 'fa-solid fa-book', num: '300+', label: '学术论文' },
+            { icon: 'fa-solid fa-award', num: '12', label: '国家奖项' },
+            { icon: 'fa-solid fa-flask', num: '60', label: '研究年限' }
+          ],
+          chat: [
+            { type: 'question', text: '陈院士，您从事茶学研究超过60年，是什么让您对茶如此执着？' },
+            { type: 'answer', text: '茶是<strong>连接自然与人文</strong>的桥梁。我年轻时在茶园看到茶农因病虫害而颗粒无收，那种无助的眼神让我立志要解决茶树病虫害问题。60年来，我见证了从手工除虫到生物防治的跨越，每一片健康的茶叶背后都是无数科研人的心血。' },
+            { type: 'question', text: '您认为中国茶产业目前面临的最大挑战是什么？' },
+            { type: 'answer', text: '我认为是<strong>标准化与品牌化</strong>。中国茶叶品类繁多，但缺乏统一的质量标准和具有国际影响力的品牌。日本抹茶、英国红茶都有清晰的品类认知，而中国茶还停留在"产地+品类"的阶段。我们需要建立从茶园到茶杯的全链条标准体系。' },
+            { type: 'question', text: '对于年轻茶人，您有什么建议？' },
+            { type: 'answer', text: '茶学是一门<strong>需要沉下心来</strong>的学问。不要急于求成，要深入茶园、深入实验室、深入市场。同时要有<strong>跨学科思维</strong>，现代茶学需要融合生物学、化学、信息技术等多领域知识。最重要的是保持对茶的敬畏之心。' }
+          ]
+        },
+        {
+          id: 1,
+          name: '王旭烽',
+          role: '茅盾文学奖得主 · 茶文化作家',
+          icon: 'fa-solid fa-pen-nib',
+          desc: '著名作家，凭《茶人三部曲》获茅盾文学奖，用文字构建了一座茶文化的文学殿堂。',
+          tags: ['作家', '茅奖得主', '茶文化'],
+          achievements: [
+            { icon: 'fa-solid fa-book-open', num: '20+', label: '出版著作' },
+            { icon: 'fa-solid fa-trophy', num: '1', label: '茅盾文学奖' },
+            { icon: 'fa-solid fa-users', num: '500万', label: '读者影响' }
+          ],
+          chat: [
+            { type: 'question', text: '王老师，是什么启发了您创作《茶人三部曲》？' },
+            { type: 'answer', text: '我的家族与茶有着深厚的渊源。我想通过<strong>一个茶人家族的命运</strong>，折射中国近现代史的变迁。茶不仅是饮品，更是中国文人精神的载体——在动荡年代，一杯茶可以让人保持内心的宁静与尊严。' },
+            { type: 'question', text: '您认为文学对茶文化传播有何独特价值？' },
+            { type: 'answer', text: '文学能赋予茶<strong>情感与灵魂</strong>。当你读到一个人物在战火中仍坚持泡茶的情节，你会理解茶对中国人意味着什么。这种理解比任何科普都更深刻。我希望读者通过我的书，不仅了解茶，更能感受到茶背后的人性与温度。' },
+            { type: 'question', text: '您如何看待茶与写作的关系？' },
+            { type: 'answer', text: '写作与泡茶都需要<strong>专注与耐心</strong>。我写作时必有一杯茶相伴，茶的清香能帮我进入最佳状态。而且，茶的苦涩与回甘，恰如创作过程的艰辛与完成后的喜悦。茶教会我：好东西都需要时间沉淀。' }
+          ]
+        },
+        {
+          id: 2,
+          name: '林治',
+          role: '中国茶道协会会长 · 茶艺大师',
+          icon: 'fa-solid fa-mug-hot',
+          desc: '中国茶道协会会长，从事茶艺教学30余年，培养了数千名茶艺师，推动茶道标准化。',
+          tags: ['茶艺大师', '茶道协会', '教育家'],
+          achievements: [
+            { icon: 'fa-solid fa-graduation-cap', num: '5000+', label: '培养学生' },
+            { icon: 'fa-solid fa-certificate', num: '8', label: '行业标准' },
+            { icon: 'fa-solid fa-earth-asia', num: '30', label: '国家交流' }
+          ],
+          chat: [
+            { type: 'question', text: '林会长，您如何定义"茶道"？' },
+            { type: 'answer', text: '茶道是<strong>以茶为媒的生活艺术</strong>。它不仅是泡茶的技艺，更是一种生活态度——在喧嚣中寻找宁静，在平凡中发现美好。我常说："茶道即人道"，通过泡茶的过程修炼心性，达到人与自然的和谐。' },
+            { type: 'question', text: '中国茶道与日本茶道有何本质区别？' },
+            { type: 'answer', text: '日本茶道强调<strong>"和敬清寂"</strong>的仪式感，追求极致的规范；中国茶道则更注重<strong>"自然随性"</strong>，讲究因时、因地、因人制宜。日本茶道像一首严谨的古典乐，中国茶道则像一幅写意的山水画，各有其美。' },
+            { type: 'question', text: '您如何看待茶艺师这个职业的未来？' },
+            { type: 'answer', text: '茶艺师正在从<strong>"技能型"向"文化型"</strong>转变。未来的茶艺师不仅要会泡茶，更要懂茶史、茶文、茶美学，成为茶文化的传播者。随着国潮兴起，茶艺师的社会认可度越来越高，这是一个充满机遇的领域。' }
+          ]
+        },
+        {
+          id: 3,
+          name: '刘仲华',
+          role: '湖南农业大学教授 · 茶叶功能研究专家',
+          icon: 'fa-solid fa-microscope',
+          desc: '国家植物功能成分利用工程技术研究中心主任，在茶叶健康功能研究领域享有国际声誉。',
+          tags: ['科研专家', '健康功能', '教授'],
+          achievements: [
+            { icon: 'fa-solid fa-file-lines', num: '400+', label: 'SCI论文' },
+            { icon: 'fa-solid fa-prescription-bottle-medical', num: '15', label: '专利成果' },
+            { icon: 'fa-solid fa-ranking-star', num: 'H-62', label: '学术影响' }
+          ],
+          chat: [
+            { type: 'question', text: '刘教授，茶叶中的哪些成分对健康最有益？' },
+            { type: 'answer', text: '茶叶含有<strong>500多种化学成分</strong>，其中最具健康价值的是茶多酚（尤其是儿茶素）、茶氨酸和咖啡碱。我们的研究发现，茶多酚的抗氧化能力是维生素E的18倍，对预防心血管疾病、调节代谢有显著作用。' },
+            { type: 'question', text: '您团队的研究有哪些突破性发现？' },
+            { type: 'answer', text: '我们首次系统揭示了<strong>黑茶降脂减肥</strong>的分子机制，发现茯砖茶中的"金花菌"（冠突散囊菌）能产生多种活性代谢物。此外，我们还证实了茶氨酸穿越血脑屏障改善认知功能的机制，为茶的健康功能提供了科学依据。' },
+            { type: 'question', text: '科学饮茶有什么建议？' },
+            { type: 'answer', text: '首先，<strong>适量饮用</strong>，每天3-5克茶叶为宜；其次，<strong>避免空腹饮浓茶</strong>，以免刺激胃黏膜；第三，<strong>根据体质选茶</strong>，胃寒者宜红茶、熟普，胃热者宜绿茶。记住：茶是健康饮品，但不是药物。' }
+          ]
+        },
+        {
+          id: 4,
+          name: '周渝',
+          role: '紫藤庐创始人 · 茶文化空间设计师',
+          icon: 'fa-solid fa-palette',
+          desc: '台湾紫藤庐茶馆创始人，将茶空间美学推向新高度，被誉为"东方茶空间设计第一人"。',
+          tags: ['空间设计', '紫藤庐', '美学'],
+          achievements: [
+            { icon: 'fa-solid fa-shop', num: '1', label: '紫藤庐' },
+            { icon: 'fa-solid fa-wand-magic-sparkles', num: '50+', label: '空间设计' },
+            { icon: 'fa-solid fa-star', num: '40', label: '从业年限' }
+          ],
+          chat: [
+            { type: 'question', text: '周老师，紫藤庐的设计理念是什么？' },
+            { type: 'answer', text: '紫藤庐追求的是<strong>"茶与空间的对话"</strong>。我们相信，一个好的茶空间能让人的心自然静下来。设计时我注重光线、材质、声音、气味的综合体验——阳光透过紫藤花洒下的斑驳光影，老木头的温润触感，这些都是茶空间不可或缺的元素。' },
+            { type: 'question', text: '您认为理想的茶空间应该具备哪些特质？' },
+            { type: 'answer', text: '第一是<strong>"留白"</strong>，给茶和人心留出空间；第二是<strong>"自然"</strong>，使用天然材质，引入自然光线；第三是<strong>"时间感"</strong>，老物件、旧木头承载的岁月痕迹，能让空间有温度。好的茶空间不是设计出来的，是"养"出来的。' },
+            { type: 'question', text: '茶空间设计如何体现东方美学？' },
+            { type: 'answer', text: '东方美学的核心是<strong>"意境"</strong>而非形式。我不主张堆砌传统元素，而是追求"此时此地"的氛围营造。一把老壶、一枝枯花、一方素布，简单却意味深长。东方美学讲究"少即是多"，在茶空间中，减法比加法更重要。' }
+          ]
+        }
+      ];
+
+      var currentMaster = 0;
+
+
+      // 头像图片映射
+      function getMasterImage(id) {
+        var images = ['image/czm.jpg', 'image/wxf.jpg', 'image/lz.jpg', 'image/lzh.jpg', 'image/zy.jpg'];
+        return images[id] || 'image/czm.jpg';
+      }
+
+      // 渲染大师列表
+      function renderMastersList() {
+        mastersSidebar.innerHTML = '';
+        mastersData.forEach(function(master, index) {
+          var card = document.createElement('div');
+          card.className = 'master-card' + (index === currentMaster ? ' active' : '');
+          card.setAttribute('data-index', index);
+          card.innerHTML =
+            '<div class="master-avatar"><img src="' + getMasterImage(master.id) + '" alt="' + master.name + '" class="master-avatar-img"></div>' +
+            '<div class="master-info">' +
+              '<h4>' + master.name + '</h4>' +
+              '<div class="master-title">' + master.role + '</div>' +
+              '<div class="master-tags">' +
+                master.tags.map(function(t) { return '<span>' + t + '</span>'; }).join('') +
+              '</div>' +
+            '</div>' +
+            '<div class="play-icon"><i class="fa-solid fa-play"></i></div>';
+          card.addEventListener('click', function() {
+            currentMaster = index;
+            renderMastersList();
+            renderMasterDetail();
+          });
+          mastersSidebar.appendChild(card);
+        });
+      }
+
+      // 渲染大师详情
+      function renderMasterDetail() {
+        var master = mastersData[currentMaster];
+        if (!master) return;
+
+        // 更新指示器
+        var indicators = document.querySelectorAll('#pageIndicator span');
+        indicators.forEach(function(ind, i) {
+          ind.classList.toggle('active', i === currentMaster);
+        });
+
+        var chatHTML = master.chat.map(function(c) {
+          return '<div class="chat-bubble ' + c.type + '">' + c.text + '</div>';
+        }).join('');
+
+        var achievementsHTML = master.achievements.map(function(a) {
+          return '<div class="achievement-item">' +
+            '<i class="' + a.icon + '"></i>' +
+            '<div class="ach-num">' + a.num + '</div>' +
+            '<div class="ach-label">' + a.label + '</div>' +
+          '</div>';
+        }).join('');
+
+        mastersDetail.innerHTML =
+          '<div class="detail-header">' +
+            '<div class="detail-avatar"><img src="' + getMasterImage(master.id) + '" alt="' + master.name + '" class="detail-avatar-img"></div>' +
+            '<div class="detail-meta">' +
+              '<h3>' + master.name + '</h3>' +
+              '<div class="detail-role">' + master.role + '</div>' +
+              '<div class="detail-desc">' + master.desc + '</div>' +
+            '</div>' +
+            '<div class="audio-wave">' +
+              '<span></span><span></span><span></span><span></span><span></span><span></span><span></span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="achievement-panel">' + achievementsHTML + '</div>' +
+          '<div class="detail-chat">' + chatHTML + '</div>' +
+          '<div class="detail-actions">' +
+            '<button onclick="toggleLike(this)"><i class="fa-regular fa-heart"></i> 收藏</button>' +
+            '<button onclick="toggleLike(this)"><i class="fa-regular fa-thumbs-up"></i> 赞同</button>' +
+            '<button><i class="fa-solid fa-share-nodes"></i> 分享</button>' +
+            '<button><i class="fa-solid fa-download"></i> 下载</button>' +
+          '</div>';
+      }
+
+      // 点赞交互
+      window.toggleLike = function(btn) {
+        btn.classList.toggle('liked');
+        var icon = btn.querySelector('i');
+        if (btn.classList.contains('liked')) {
+          icon.classList.remove('fa-regular');
+          icon.classList.add('fa-solid');
+        } else {
+          icon.classList.remove('fa-solid');
+          icon.classList.add('fa-regular');
+        }
+      };
+
+      // Toast 提示
+      function showToast(msg) {
+        var toast = document.createElement('div');
+        toast.textContent = msg;
+        toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.7);color:#fff;padding:10px 20px;border-radius:20px;font-size:14px;z-index:9999;transition:opacity 0.3s;';
+        document.body.appendChild(toast);
+        setTimeout(function() { toast.style.opacity = '0'; }, 1500);
+        setTimeout(function() { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 1800);
+      }
+
+      // 预约品茶表单提交 — 同步到茶会预约
+      var contactsForm = document.getElementById('contactsForm');
+      if (contactsForm) {
+        contactsForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          var name = document.getElementById('contactName').value.trim();
+          var email = document.getElementById('contactEmail').value.trim();
+          var date = document.getElementById('contactDate').value;
+          var tea = document.getElementById('contactTea').value;
+          var teaMap = { green: '绿茶', black: '红茶', oolong: '乌龙茶', white: '白茶', puer: '普洱' };
+          var teaName = teaMap[tea] || tea;
+          var message = document.getElementById('contactMessage').value.trim();
+
+          // 获取当前登录用户（兼容 tea-space 的 loginUser）
+          var loginUser = null;
+          try {
+            var raw = localStorage.getItem('loginUser');
+            if (raw) loginUser = JSON.parse(raw);
+          } catch(err) {}
+
+          var userId = loginUser ? (loginUser.id || loginUser.phone || loginUser.email || loginUser.username) : ('guest_' + Date.now());
+          var userName = loginUser ? (loginUser.username || loginUser.nickname || name) : name;
+
+          var booking = {
+            id: 'tasting_' + Date.now(),
+            userId: userId,
+            userName: userName,
+            roomName: '品茶预约 · ' + teaName,
+            date: date,
+            price: 0,
+            status: 'confirmed',
+            createdAt: Date.now(),
+            type: 'teaTasting',
+            contactEmail: email,
+            contactName: name,
+            teaPreference: teaName,
+            message: message
+          };
+
+          var bookings = JSON.parse(localStorage.getItem('bookings_mccy') || '[]');
+          bookings.push(booking);
+          localStorage.setItem('bookings_mccy', JSON.stringify(bookings));
+
+          showToast('预约成功！已同步到茶会预约');
+          contactsForm.reset();
+        });
+      }
+
+      // 第一页 → 第四页
+      document.getElementById('toMastersBtn').addEventListener('click', function() {
+        page4.classList.add('active');
+        renderMastersList();
+        renderMasterDetail();
+      });
+
+      // 第四页返回
+      document.getElementById('mastersBackBtn').addEventListener('click', function() {
+        page4.classList.remove('active');
+        document.querySelectorAll('.nav-items').forEach(function(n) {
+          n.classList.remove('active');
+        });
+        document.querySelector('[data-page="home"]').classList.add('active');
+      });
+
+      // 导航点击也关闭第四页
+      document.querySelectorAll('.nav-items').forEach(function(item) {
+        item.addEventListener('click', function() {
+          page4.classList.remove('active');
+        });
+      });
+
+      // 鼠标跟随光晕
+      if (cursorGlow) {
+        page4.addEventListener('mousemove', function(e) {
+          cursorGlow.style.left = e.clientX + 'px';
+          cursorGlow.style.top = e.clientY + 'px';
+        });
+      }
+
+      // 默认渲染
+      renderMastersList();
+
+    })();
+  </script>
+<script>
+(function(){
+  var el=document.getElementById('navAvatar');
+  if(!el)return;
+  var loginUser=localStorage.getItem('loginUser');
+  if(loginUser){
+    try{
+      var user=JSON.parse(loginUser);
+      var username=user.username||'用户';
+      var firstChar=username.charAt(0);
+      var avatarData=localStorage.getItem('teaSpace_avatar');
+      if(avatarData){
+        el.innerHTML='<img src="'+avatarData+'" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.3);" alt="头像"><span style="white-space:nowrap;">'+username+'</span>';
+      }else{
+        el.innerHTML='<div style="width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7a8a7a,#4a5f4a);display:flex;align-items:center;justify-content:center;font-size:14px;color:#f0e8d8;border:2px solid rgba(255,255,255,0.2);">'+firstChar+'</div><span style="white-space:nowrap;">'+username+'</span>';
+      }
+    }catch(e){el.innerHTML='';}
+  }else{
+    el.innerHTML='<a href="login_mccy.html" style="color:inherit;text-decoration:none;white-space:nowrap;font-size:13px;">登录</a>';
+  }
+})();
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>六大茶系 · 东方茶韵图鉴</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ========== 全局重置 & 青城山色基础 ========== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --gold: #b8c8a0;
+            --gold-light: #c8d8b0;
+            --gold-dark: #7a8a68;
+            --ivory: #c8d4c0;
+            --bg-deep: #0a120e;
+            --bg-card: rgba(14, 26, 20, 0.92);
+            --text-main: #d8e4d0;
+            --text-sub: #a0b098;
+            --text-muted: #6a7a62;
+            --green: #6ecf72;
+            --white-tea: #d0d8d0;
+            --yellow: #c8c070;
+            --qing: #5aa8a0;
+            --red: #b87070;
+            --black-tea: #988070;
+            --mountain: #2a3e32;
+            --mist: rgba(120, 160, 130, 0.06);
+            --bamboo: rgba(100, 160, 100, 0.08);
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: "Noto Serif SC", "思源宋体", serif;
+            background: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ========== Canvas 粒子背景 ========== */
+        #particleCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ========== 青城山色水墨晕染背景层 ========== */
+        .ink-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                /* 远山层叠 */
+                radial-gradient(ellipse 800px 500px at 10% 30%, rgba(42, 62, 50, 0.5) 0%, transparent 70%),
+                radial-gradient(ellipse 600px 400px at 85% 20%, rgba(50, 70, 55, 0.4) 0%, transparent 70%),
+                radial-gradient(ellipse 900px 400px at 50% 70%, rgba(38, 58, 45, 0.45) 0%, transparent 70%),
+                radial-gradient(ellipse 500px 600px at 20% 80%, rgba(45, 65, 52, 0.35) 0%, transparent 70%),
+                radial-gradient(ellipse 700px 500px at 80% 75%, rgba(40, 60, 48, 0.4) 0%, transparent 70%),
+                /* 雾气 */
+                radial-gradient(ellipse 1000px 300px at 30% 50%, rgba(120, 160, 130, 0.04) 0%, transparent 70%),
+                radial-gradient(ellipse 800px 250px at 70% 60%, rgba(130, 170, 140, 0.03) 0%, transparent 70%),
+                /* 竹林光影 */
+                radial-gradient(ellipse 400px 800px at 5% 50%, rgba(80, 130, 80, 0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 300px 700px at 95% 40%, rgba(70, 120, 70, 0.05) 0%, transparent 70%);
+        }
+
+        /* 远山轮廓SVG装饰 */
+        .mountain-silhouette {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.15;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400'%3E%3Cpath d='M0 400 L0 280 Q100 200 200 250 Q350 150 450 220 Q600 100 750 180 Q900 80 1050 160 Q1200 60 1350 140 L1440 100 L1440 400 Z' fill='%232a3e32'/%3E%3Cpath d='M0 400 L0 320 Q150 260 300 300 Q450 220 600 280 Q750 200 900 260 Q1050 180 1200 240 L1440 200 L1440 400 Z' fill='%23304a38' opacity='0.6'/%3E%3Cpath d='M0 400 L0 360 Q200 320 400 350 Q600 300 800 340 Q1000 290 1200 330 L1440 310 L1440 400 Z' fill='%23385440' opacity='0.4'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: bottom center;
+            background-size: cover;
+        }
+
+        /* ========== 容器 ========== */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        /* ========== 顶部标题 ========== */
+        .main-title-wrap {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(-30px);
+            animation: titleFadeIn 1.2s cubic-bezier(0.23, 1, 0.32, 1) 0.3s forwards;
+        }
+        @keyframes titleFadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .title-decor-top, .title-decor-bottom {
+            width: 120px; height: 60px;
+            margin: 0 auto 16px;
+            background-image: url("data:image/svg+xml,%3Csvg width='120' height='60' viewBox='0 0 120 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 50 L30 20 L60 5 L90 20 L110 50 L90 40 L60 55 L30 40 Z' stroke='%23b8c8a0' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0;
+            animation: decorFadeIn 1s ease 0.6s forwards;
+        }
+        .title-decor-bottom {
+            transform: rotate(180deg);
+            margin: 16px auto 0;
+            animation-delay: 0.8s;
+        }
+        @keyframes decorFadeIn { to { opacity: 1; } }
+
+        .item-title {
+            position: relative;
+            width: fit-content;
+            margin: 0 auto;
+            padding: 30px 40px;
+        }
+        .item-title::before, .item-title::after {
+            content: "";
+            position: absolute;
+            left: 50%; transform: translateX(-50%);
+            width: 0; height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+        }
+        .item-title::before { top: 0; border-bottom: 10px solid var(--ivory); }
+        .item-title::after { bottom: 0; border-top: 10px solid var(--ivory); }
+
+        .main-title {
+            font-size: 52px;
+            font-weight: 700;
+            letter-spacing: 0.6em;
+            background: linear-gradient(135deg, var(--ivory), var(--gold), var(--ivory));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 4s ease-in-out infinite;
+        }
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .main-sub {
+            margin-top: 14px;
+            font-size: 16px;
+            color: var(--text-sub);
+            letter-spacing: 0.4em;
+            font-weight: 200;
+        }
+
+        /* ========== 总览数据面板 ========== */
+        .overview-panel {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: panelFadeIn 1s ease 1s forwards;
+        }
+        @keyframes panelFadeIn { to { opacity: 1; transform: translateY(0); } }
+
+        .overview-item {
+            text-align: center;
+            padding: 24px 12px;
+            background: var(--bg-card);
+            border: 1px solid rgba(184, 200, 160, 0.1);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .overview-item:hover {
+            transform: translateY(-6px);
+            border-color: rgba(184, 200, 160, 0.3);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3), 0 0 20px rgba(184, 200, 160, 0.08);
+        }
+        .overview-item .ov-icon {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            transition: transform 0.4s ease;
+        }
+        .overview-item:hover .ov-icon { transform: scale(1.15) rotate(5deg); }
+        .ov-icon.green { background: rgba(110,207,114,0.15); color: var(--green); border: 1px solid rgba(110,207,114,0.3); }
+        .ov-icon.white { background: rgba(208,216,208,0.15); color: var(--white-tea); border: 1px solid rgba(208,216,208,0.3); }
+        .ov-icon.yellow { background: rgba(200,192,112,0.15); color: var(--yellow); border: 1px solid rgba(200,192,112,0.3); }
+        .ov-icon.qing { background: rgba(90,168,160,0.15); color: var(--qing); border: 1px solid rgba(90,168,160,0.3); }
+        .ov-icon.red { background: rgba(184,112,112,0.15); color: var(--red); border: 1px solid rgba(184,112,112,0.3); }
+        .ov-icon.black { background: rgba(152,128,112,0.15); color: var(--black-tea); border: 1px solid rgba(152,128,112,0.3); }
+
+        .overview-item .ov-name {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            margin-bottom: 6px;
+        }
+        .overview-item .ov-ferment {
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+        .overview-item .ov-bar-wrap {
+            margin-top: 12px;
+            height: 4px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .overview-item .ov-bar {
+            height: 100%;
+            border-radius: 2px;
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .ov-bar.green { background: linear-gradient(90deg, var(--green), #a8e6a0); }
+        .ov-bar.white { background: linear-gradient(90deg, var(--white-tea), #e0e8e0); }
+        .ov-bar.yellow { background: linear-gradient(90deg, var(--yellow), #e0d8a0); }
+        .ov-bar.qing { background: linear-gradient(90deg, var(--qing), #90c8c0); }
+        .ov-bar.red { background: linear-gradient(90deg, var(--red), #d0a0a0); }
+        .ov-bar.black { background: linear-gradient(90deg, var(--black-tea), #c8b8a8); }
+
+        /* ========== 对比雷达图区域 ========== */
+        .radar-section {
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .radar-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .section-title h2 {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            color: var(--gold);
+        }
+        .section-title p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            letter-spacing: 0.2em;
+        }
+        .radar-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        #radarCanvas {
+            max-width: 100%;
+            border-radius: 20px;
+        }
+        .radar-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: var(--bg-card);
+            border: 1px solid rgba(184, 200, 160, 0.08);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        .legend-item:hover, .legend-item.active {
+            border-color: rgba(184, 200, 160, 0.3);
+            background: rgba(184, 200, 160, 0.06);
+        }
+        .legend-dot {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ========== 分割线 ========== */
+        .divider-decor {
+            width: 100%; height: 24px;
+            margin: 50px 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='180' height='24' viewBox='0 0 180 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 12 L15 4 L30 20 L45 4 L60 20 L75 4 L90 20 L105 4 L120 20 L135 4 L150 20 L165 4 L180 12' stroke='rgba(184,200,160,0.2)' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-position: center;
+        }
+
+        /* ========== 六大茶网格布局 ========== */
+        .tea-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 50px 40px;
+        }
+
+        /* ========== 茶卡片 ========== */
+        .tea-card {
+            background: linear-gradient(160deg, rgba(18, 32, 24, 0.92), rgba(12, 22, 16, 0.96));
+            border: 1px solid rgba(184, 200, 160, 0.1);
+            border-radius: 24px;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        .tea-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* 鎏金光晕 */
+        .tea-card::before {
+            content: "";
+            position: absolute;
+            top: -100%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(184, 200, 160, 0.1) 0%, transparent 55%);
+            transition: top 0.8s ease;
+            z-index: 0;
+        }
+        .tea-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(184, 200, 160, 0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(184, 200, 160, 0.08);
+        }
+        .tea-card:hover::before { top: -30%; }
+
+        .card-inner {
+            position: relative;
+            z-index: 1;
+            padding: 36px;
+        }
+
+        /* 卡片顶部色带 */
+        .card-accent {
+            height: 4px;
+            width: 100%;
+            border-radius: 24px 24px 0 0;
+        }
+        .card-accent.green { background: linear-gradient(90deg, var(--green), transparent); }
+        .card-accent.white { background: linear-gradient(90deg, var(--white-tea), transparent); }
+        .card-accent.yellow { background: linear-gradient(90deg, var(--yellow), transparent); }
+        .card-accent.qing { background: linear-gradient(90deg, var(--qing), transparent); }
+        .card-accent.red { background: linear-gradient(90deg, var(--red), transparent); }
+        .card-accent.black { background: linear-gradient(90deg, var(--black-tea), transparent); }
+
+        /* 圆形茶图 */
+        .tea-circle-box {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .tea-circle {
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid transparent;
+            background: linear-gradient(#141e18, #141e18) padding-box,
+                        linear-gradient(135deg, var(--ivory), var(--gold), var(--gold-dark)) border-box;
+            box-shadow: 0 0 30px rgba(184, 200, 160, 0.15), inset 0 0 20px rgba(0,0,0,0.4);
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s ease;
+        }
+        .tea-card:hover .tea-circle {
+            transform: scale(1.06) rotate(2deg);
+            box-shadow: 0 0 50px rgba(184, 200, 160, 0.25), inset 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        /* 茶标题行 */
+        .tea-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(184, 200, 160, 0.1);
+            padding-bottom: 14px;
+        }
+        .tea-name h2 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+        }
+        .tea-name p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            letter-spacing: 0.1em;
+        }
+        .tag-ferment {
+            padding: 5px 12px;
+            font-size: 12px;
+            border-radius: 6px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            font-weight: 400;
+        }
+        .tag-green { background: rgba(110,207,114,0.12); color: var(--green); border: 1px solid rgba(110,207,114,0.25); }
+        .tag-white { background: rgba(208,216,208,0.12); color: var(--white-tea); border: 1px solid rgba(208,216,208,0.25); }
+        .tag-yellow { background: rgba(200,192,112,0.12); color: var(--yellow); border: 1px solid rgba(200,192,112,0.25); }
+        .tag-qing { background: rgba(90,168,160,0.12); color: var(--qing); border: 1px solid rgba(90,168,160,0.25); }
+        .tag-red { background: rgba(184,112,112,0.12); color: var(--red); border: 1px solid rgba(184,112,112,0.25); }
+        .tag-black { background: rgba(152,128,112,0.12); color: var(--black-tea); border: 1px solid rgba(152,128,112,0.25); }
+
+        /* 描述 */
+        .tea-desc {
+            line-height: 1.9;
+            color: var(--text-sub);
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        /* ========== 发酵度可视化进度条 ========== */
+        .ferment-visual {
+            margin-bottom: 22px;
+        }
+        .ferment-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .ferment-track {
+            height: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        .ferment-fill {
+            height: 100%;
+            border-radius: 4px;
+            width: 0;
+            transition: width 2s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+        }
+        .ferment-fill::after {
+            content: "";
+            position: absolute;
+            right: 0; top: 0;
+            width: 20px; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4));
+            border-radius: 0 4px 4px 0;
+        }
+        .ferment-fill.green { background: linear-gradient(90deg, rgba(110,207,114,0.3), var(--green)); }
+        .ferment-fill.white { background: linear-gradient(90deg, rgba(208,216,208,0.3), var(--white-tea)); }
+        .ferment-fill.yellow { background: linear-gradient(90deg, rgba(200,192,112,0.3), var(--yellow)); }
+        .ferment-fill.qing { background: linear-gradient(90deg, rgba(90,168,160,0.3), var(--qing)); }
+        .ferment-fill.red { background: linear-gradient(90deg, rgba(184,112,112,0.3), var(--red)); }
+        .ferment-fill.black { background: linear-gradient(90deg, rgba(152,128,112,0.3), var(--black-tea)); }
+
+        /* ========== 属性雷达小图 ========== */
+        .mini-radar-wrap {
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: center;
+        }
+        .mini-radar-canvas {
+            width: 160px; height: 160px;
+        }
+
+        /* ========== 信息网格 ========== */
+        .info-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .info-item {
+            background: rgba(255,255,255,0.03);
+            padding: 14px;
+            border-radius: 12px;
+            border-left: 3px solid var(--gold-dark);
+            transition: all 0.3s ease;
+        }
+        .info-item:hover {
+            background: rgba(255,255,255,0.06);
+            border-left-color: var(--gold);
+        }
+        .info-item h4 {
+            font-size: 12px;
+            color: var(--gold);
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        .info-item p {
+            font-size: 13px;
+            color: var(--ivory);
+            line-height: 1.6;
+        }
+
+        /* ========== 典故 ========== */
+        .tea-story {
+            margin-top: 20px;
+            padding: 18px;
+            background: rgba(184, 200, 160, 0.04);
+            border-radius: 14px;
+            position: relative;
+            border: 1px solid rgba(184, 200, 160, 0.08);
+        }
+        .tea-story::before {
+            content: "茶典";
+            position: absolute;
+            top: 12px; right: 14px;
+            writing-mode: vertical-rl;
+            font-size: 11px;
+            color: #7a8a68;
+            border: 1px solid rgba(122, 138, 104, 0.5);
+            padding: 6px 4px;
+            border-radius: 4px;
+            opacity: 0.6;
+        }
+        .tea-story h4 {
+            font-size: 13px;
+            color: var(--gold);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .tea-story p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--text-sub);
+        }
+
+        /* ========== 温度计可视化 ========== */
+        .temp-visual {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+        }
+        .temp-bar-wrap {
+            flex: 1;
+            position: relative;
+        }
+        .temp-bar-bg {
+            height: 6px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .temp-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            width: 0;
+            transition: width 2s cubic-bezier(0.23, 1, 0.32, 1);
+            background: linear-gradient(90deg, #4a90a0, #b87070);
+        }
+        .temp-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        .temp-value {
+            font-size: 14px;
+            color: var(--gold);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* ========== 底部页脚 ========== */
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            color: var(--text-muted);
+            font-size: 13px;
+            letter-spacing: 0.2em;
+            padding-bottom: 40px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+        footer.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 900px) {
+            .tea-grid { grid-template-columns: 1fr; }
+            .tea-circle { width: 180px; height: 180px; }
+            .main-title { font-size: 36px; letter-spacing: 0.3em; }
+            .overview-panel { grid-template-columns: repeat(3, 1fr); }
+            .radar-container { flex-direction: column; }
+        }
+        @media (max-width: 600px) {
+            .overview-panel { grid-template-columns: repeat(2, 1fr); }
+            .container { padding: 30px 16px; }
+            .card-inner { padding: 24px; }
+        }
+
+        /* ========== 滚动条美化 ========== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+        /* ========== 数字计数动画 ========== */
+        .count-up {
+            display: inline-block;
+            font-variant-numeric: tabular-nums;
+        }
+        a,
+        a:hover {
+            text-decoration: none;
+            color: inherit;
+    </style>
+</head>
+<body>
+    <canvas id="particleCanvas"></canvas>
+    <div class="ink-bg"></div>
+    <div class="mountain-silhouette"></div>
+
+    <div class="container">
+        <!-- 顶部标题 -->
+        <div class="main-title-wrap">
+            <div class="title-decor-top"></div>
+            <div class="item-title">
+                <h1 class="main-title">六大茶系图鉴</h1>
+                <p class="main-sub">一叶藏山海 · 百味溯千年</p>
+            </div>
+            <a href="index_mccy.html"><div class="title-decor-bottom">◎</div></a>
+        </div>
+
+        <!-- 总览面板 -->
+        <div class="overview-panel" id="overviewPanel">
+            <div class="overview-item" data-tea="green">
+                <div class="ov-icon green">绿</div>
+                <div class="ov-name">绿茶</div>
+                <div class="ov-ferment">0% 发酵</div>
+                <div class="ov-bar-wrap"><div class="ov-bar green" data-width="2"></div></div>
+            </div>
+            <div class="overview-item" data-tea="white">
+                <div class="ov-icon white">白</div>
+                <div class="ov-name">白茶</div>
+                <div class="ov-ferment">5-10% 发酵</div>
+                <div class="ov-bar-wrap"><div class="ov-bar white" data-width="8"></div></div>
+            </div>
+            <div class="overview-item" data-tea="yellow">
+                <div class="ov-icon yellow">黄</div>
+                <div class="ov-name">黄茶</div>
+                <div class="ov-ferment">10-20% 发酵</div>
+                <div class="ov-bar-wrap"><div class="ov-bar yellow" data-width="15"></div></div>
+            </div>
+            <div class="overview-item" data-tea="qing">
+                <div class="ov-icon qing">青</div>
+                <div class="ov-name">青茶</div>
+                <div class="ov-ferment">30-70% 发酵</div>
+                <div class="ov-bar-wrap"><div class="ov-bar qing" data-width="50"></div></div>
+            </div>
+            <div class="overview-item" data-tea="red">
+                <div class="ov-icon red">红</div>
+                <div class="ov-name">红茶</div>
+                <div class="ov-ferment">80-100% 发酵</div>
+                <div class="ov-bar-wrap"><div class="ov-bar red" data-width="90"></div></div>
+            </div>
+            <div class="overview-item" data-tea="black">
+                <div class="ov-icon black">黑</div>
+                <div class="ov-name">黑茶</div>
+                <div class="ov-ferment">后发酵</div>
+                <div class="ov-bar-wrap"><div class="ov-bar black" data-width="95"></div></div>
+            </div>
+        </div>
+
+        <div class="divider-decor"></div>
+
+        <!-- 雷达图对比 -->
+        <div class="radar-section" id="radarSection">
+            <div class="section-title">
+                <h2>六大茶系风味对比</h2>
+                <p>鲜爽 · 甘甜 · 醇厚 · 香气 · 回甘 · 陈化潜力</p>
+            </div>
+            <div class="radar-container">
+                <canvas id="radarCanvas" width="500" height="500"></canvas>
+                <div class="radar-legend" id="radarLegend"></div>
+            </div>
+        </div>
+
+        <div class="divider-decor"></div>
+
+        <!-- 六大茶卡片 -->
+        <div class="tea-grid" id="teaGrid">
+
+            <!-- 1. 绿茶 -->
+            <div class="tea-card" data-tea="green">
+                <div class="card-accent green"></div>
+                <div class="card-inner">
+                    <div class="tea-circle-box">
+                        <img class="tea-circle" src="image/lvcha.png" alt="绿茶">
+                    </div>
+                    <div class="tea-head">
+                        <div class="tea-name">
+                            <h2>绿茶</h2>
+                            <p>不发酵茶 · GREEN TEA</p>
+                        </div>
+                        <span class="tag-ferment tag-green">0% 发酵</span>
+                    </div>
+                    <p class="tea-desc">绿茶是中国历史最悠久的茶类，采摘鲜叶后经杀青、揉捻、干燥工艺锁住鲜爽，最大程度保留茶叶天然物质，汤色清透嫩绿，口感鲜醇回甘。</p>
+                    <div class="ferment-visual">
+                        <div class="ferment-label"><span>发酵度</span><span>0%</span></div>
+                        <div class="ferment-track"><div class="ferment-fill green" data-width="2"></div></div>
+                    </div>
+                    <div class="mini-radar-wrap"><canvas class="mini-radar-canvas" data-tea="green" width="160" height="160"></canvas></div>
+                    <div class="info-row">
+                        <div class="info-item"><h4>代表名茶</h4><p>西湖龙井、碧螺春、黄山毛峰、信阳毛尖</p></div>
+                        <div class="info-item"><h4>核心工艺</h4><p>杀青 → 揉捻 → 干燥</p></div>
+                        <div class="info-item"><h4>茶汤色泽</h4><p>浅黄绿、清澈透亮</p></div>
+                        <div class="info-item"><h4>最佳冲泡</h4><p>80~85℃温水，3分钟内出汤</p></div>
+                    </div>
+                    <div class="temp-visual">
+                        <span class="temp-label">冲泡温度</span>
+                        <div class="temp-bar-wrap">
+                            <div class="temp-bar-bg"><div class="temp-bar-fill" data-width="68"></div></div>
+                        </div>
+                        <span class="temp-value">80-85℃</span>
+                    </div>
+                    <div class="tea-story">
+                        <h4>茶史典故</h4>
+                        <p>绿茶起源于先秦，唐代蒸青绿茶盛行，陆羽《茶经》通篇记载绿茶制法。古时文人春日踏青采茶，以鲜茶入诗，是文人雅事代表。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 白茶 -->
+            <div class="tea-card" data-tea="white">
+                <div class="card-accent white"></div>
+                <div class="card-inner">
+                    <div class="tea-circle-box">
+                        <img class="tea-circle" src="image/baicha.png" alt="白茶">
+                    </div>
+                    <div class="tea-head">
+                        <div class="tea-name">
+                            <h2>白茶</h2>
+                            <p>微发酵茶 · WHITE TEA</p>
+                        </div>
+                        <span class="tag-ferment tag-white">5-10% 发酵</span>
+                    </div>
+                    <p class="tea-desc">白茶工序极简，仅萎凋、干燥，不炒不揉，自然缓慢轻微发酵，茶芽满披白毫，汤色浅杏黄，滋味清甜柔和，久存可转化出药香。</p>
+                    <div class="ferment-visual">
+                        <div class="ferment-label"><span>发酵度</span><span>5-10%</span></div>
+                        <div class="ferment-track"><div class="ferment-fill white" data-width="8"></div></div>
+                    </div>
+                    <div class="mini-radar-wrap"><canvas class="mini-radar-canvas" data-tea="white" width="160" height="160"></canvas></div>
+                    <div class="info-row">
+                        <div class="info-item"><h4>代表名茶</h4><p>白毫银针、白牡丹、寿眉、贡眉</p></div>
+                        <div class="info-item"><h4>核心工艺</h4><p>自然萎凋 → 文火干燥</p></div>
+                        <div class="info-item"><h4>茶汤色泽</h4><p>浅杏黄、通透温润</p></div>
+                        <div class="info-item"><h4>最佳冲泡</h4><p>90℃温水，可闷泡，老白茶可煮饮</p></div>
+                    </div>
+                    <div class="temp-visual">
+                        <span class="temp-label">冲泡温度</span>
+                        <div class="temp-bar-wrap">
+                            <div class="temp-bar-bg"><div class="temp-bar-fill" data-width="76"></div></div>
+                        </div>
+                        <span class="temp-value">90℃</span>
+                    </div>
+                    <div class="tea-story">
+                        <h4>茶史典故</h4>
+                        <p>白茶产自福建福鼎、政和，明代已有记载，古时被视为降火良药，民间素有"一年茶，三年药，七年宝"之说，老白茶收藏价值极高。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 黄茶 -->
+            <div class="tea-card" data-tea="yellow">
+                <div class="card-accent yellow"></div>
+                <div class="card-inner">
+                    <div class="tea-circle-box">
+                        <img class="tea-circle" src="image/huangcha.png" alt="黄茶">
+                    </div>
+                    <div class="tea-head">
+                        <div class="tea-name">
+                            <h2>黄茶</h2>
+                            <p>微发酵茶 · YELLOW TEA</p>
+                        </div>
+                        <span class="tag-ferment tag-yellow">10-20% 发酵</span>
+                    </div>
+                    <p class="tea-desc">黄茶独有"闷黄"工序，杀青后湿热闷制，茶叶变黄，去除绿茶清苦，形成独特蜜香，茶汤金黄透亮，口感醇和鲜爽。</p>
+                    <div class="ferment-visual">
+                        <div class="ferment-label"><span>发酵度</span><span>10-20%</span></div>
+                        <div class="ferment-track"><div class="ferment-fill yellow" data-width="15"></div></div>
+                    </div>
+                    <div class="mini-radar-wrap"><canvas class="mini-radar-canvas" data-tea="yellow" width="160" height="160"></canvas></div>
+                    <div class="info-row">
+                        <div class="info-item"><h4>代表名茶</h4><p>君山银针、霍山黄芽、蒙顶黄芽</p></div>
+                        <div class="info-item"><h4>核心工艺</h4><p>杀青 → 揉捻 → 闷黄 → 干燥</p></div>
+                        <div class="info-item"><h4>茶汤色泽</h4><p>金黄明亮，蜜色通透</p></div>
+                        <div class="info-item"><h4>最佳冲泡</h4><p>85~90℃水温，快出汤保留蜜香</p></div>
+                    </div>
+                    <div class="temp-visual">
+                        <span class="temp-label">冲泡温度</span>
+                        <div class="temp-bar-wrap">
+                            <div class="temp-bar-bg"><div class="temp-bar-fill" data-width="72"></div></div>
+                        </div>
+                        <span class="temp-value">85-90℃</span>
+                    </div>
+                    <div class="tea-story">
+                        <h4>茶史典故</h4>
+                        <p>君山银针自唐代即为皇室贡茶，专供宫廷饮用，产量稀少，制作繁琐，如今是六大茶系中产量最低、最为小众珍贵的茶类。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. 青茶 -->
+            <div class="tea-card" data-tea="qing">
+                <div class="card-accent qing"></div>
+                <div class="card-inner">
+                    <div class="tea-circle-box">
+                        <img class="tea-circle" src="image/qingcha.png" alt="青茶">
+                    </div>
+                    <div class="tea-head">
+                        <div class="tea-name">
+                            <h2>青茶（乌龙茶）</h2>
+                            <p>半发酵茶 · OOLONG TEA</p>
+                        </div>
+                        <span class="tag-ferment tag-qing">30-70% 发酵</span>
+                    </div>
+                    <p class="tea-desc">青茶介于绿茶红茶之间，摇青做青激发花果香气，半发酵工艺兼具鲜爽与醇厚，香气层次丰富，有"七泡有余香"的美誉。</p>
+                    <div class="ferment-visual">
+                        <div class="ferment-label"><span>发酵度</span><span>30-70%</span></div>
+                        <div class="ferment-track"><div class="ferment-fill qing" data-width="50"></div></div>
+                    </div>
+                    <div class="mini-radar-wrap"><canvas class="mini-radar-canvas" data-tea="qing" width="160" height="160"></canvas></div>
+                    <div class="info-row">
+                        <div class="info-item"><h4>代表名茶</h4><p>铁观音、大红袍、凤凰单丛、冻顶乌龙</p></div>
+                        <div class="info-item"><h4>核心工艺</h4><p>晒青 → 摇青 → 杀青 → 揉捻 → 烘焙</p></div>
+                        <div class="info-item"><h4>茶汤色泽</h4><p>橙黄、琥珀色，透亮油润</p></div>
+                        <div class="info-item"><h4>最佳冲泡</h4><p>95~100℃沸水，功夫茶高冲快沥</p></div>
+                    </div>
+                    <div class="temp-visual">
+                        <span class="temp-label">冲泡温度</span>
+                        <div class="temp-bar-wrap">
+                            <div class="temp-bar-bg"><div class="temp-bar-fill" data-width="92"></div></div>
+                        </div>
+                        <span class="temp-value">95-100℃</span>
+                    </div>
+                    <div class="tea-story">
+                        <h4>茶史典故</h4>
+                        <p>乌龙茶起源于福建武夷，清代兴盛，潮汕功夫茶文化由此而生。单丛一丛一味，千丛千香，是东方香气美学的极致代表。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. 红茶 -->
+            <div class="tea-card" data-tea="red">
+                <div class="card-accent red"></div>
+                <div class="card-inner">
+                    <div class="tea-circle-box">
+                        <img class="tea-circle" src="image/hongcha.png" alt="红茶">
+                    </div>
+                    <div class="tea-head">
+                        <div class="tea-name">
+                            <h2>红茶</h2>
+                            <p>全发酵茶 · BLACK TEA</p>
+                        </div>
+                        <span class="tag-ferment tag-red">80-100% 发酵</span>
+                    </div>
+                    <p class="tea-desc">鲜叶完全萎凋发酵，茶多酚氧化转化为茶红素，干茶乌黑油润，茶汤红艳甜润，温和不刺激，适配清饮、调饮多种喝法。</p>
+                    <div class="ferment-visual">
+                        <div class="ferment-label"><span>发酵度</span><span>80-100%</span></div>
+                        <div class="ferment-track"><div class="ferment-fill red" data-width="90"></div></div>
+                    </div>
+                    <div class="mini-radar-wrap"><canvas class="mini-radar-canvas" data-tea="red" width="160" height="160"></canvas></div>
+                    <div class="info-row">
+                        <div class="info-item"><h4>代表名茶</h4><p>正山小种、祁门红茶、滇红、金骏眉</p></div>
+                        <div class="info-item"><h4>核心工艺</h4><p>萎凋 → 揉捻 → 发酵 → 烘干</p></div>
+                        <div class="info-item"><h4>茶汤色泽</h4><p>琥珀红、浓艳透亮</p></div>
+                        <div class="info-item"><h4>最佳冲泡</h4><p>90~95℃沸水，可加奶蜂蜜调饮</p></div>
+                    </div>
+                    <div class="temp-visual">
+                        <span class="temp-label">冲泡温度</span>
+                        <div class="temp-bar-wrap">
+                            <div class="temp-bar-bg"><div class="temp-bar-fill" data-width="84"></div></div>
+                        </div>
+                        <span class="temp-value">90-95℃</span>
+                    </div>
+                    <div class="tea-story">
+                        <h4>茶史典故</h4>
+                        <p>正山小种是世界第一款红茶，明末诞生于福建桐木关，海上丝绸之路远销欧洲，成为西方皇室喜爱的下午茶核心原料。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. 黑茶 -->
+            <div class="tea-card" data-tea="black">
+                <div class="card-accent black"></div>
+                <div class="card-inner">
+                    <div class="tea-circle-box">
+                        <img class="tea-circle" src="image/heicha.png" alt="黑茶">
+                    </div>
+                    <div class="tea-head">
+                        <div class="tea-name">
+                            <h2>黑茶</h2>
+                            <p>后发酵茶 · DARK TEA</p>
+                        </div>
+                        <span class="tag-ferment tag-black">深度后发酵</span>
+                    </div>
+                    <p class="tea-desc">黑茶独有的渥堆后发酵工艺，微生物持续转化茶叶内含物质，多压制成砖、饼、沱，存放越久口感越醇厚顺滑，陈香浓郁。</p>
+                    <div class="ferment-visual">
+                        <div class="ferment-label"><span>发酵度</span><span>深度后发酵</span></div>
+                        <div class="ferment-track"><div class="ferment-fill black" data-width="95"></div></div>
+                    </div>
+                    <div class="mini-radar-wrap"><canvas class="mini-radar-canvas" data-tea="black" width="160" height="160"></canvas></div>
+                    <div class="info-row">
+                        <div class="info-item"><h4>代表名茶</h4><p>普洱熟茶、安化黑茶、六堡茶、藏茶</p></div>
+                        <div class="info-item"><h4>核心工艺</h4><p>杀青 → 揉捻 → 渥堆发酵 → 蒸压成型</p></div>
+                        <div class="info-item"><h4>茶汤色泽</h4><p>酒红、深栗色，浓稠油亮</p></div>
+                        <div class="info-item"><h4>最佳冲泡</h4><p>100℃沸水，可长时间闷泡、煮饮</p></div>
+                    </div>
+                    <div class="temp-visual">
+                        <span class="temp-label">冲泡温度</span>
+                        <div class="temp-bar-wrap">
+                            <div class="temp-bar-bg"><div class="temp-bar-fill" data-width="100"></div></div>
+                        </div>
+                        <span class="temp-value">100℃</span>
+                    </div>
+                    <div class="tea-story">
+                        <h4>茶史典故</h4>
+                        <p>古时茶马古道核心流通茶品，边疆牧民以黑茶解肉食油腻，可长期储存方便长途运输，如今普洱熟茶成为收藏级陈年茶代表。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider-decor"></div>
+
+        <footer id="pageFooter">
+            <p>一叶知四季 · 六茶阅千年 | 东方传统茶文化图鉴</p>
+        </footer>
+    </div>
+
+    <script>
+    /* ============================================================
+       数据定义
+    ============================================================ */
+    const TEA_DATA = {
+        green:  { name: '绿茶', color: '#6ecf72', rgba: 'rgba(110,207,114,', scores: [95, 60, 40, 70, 80, 20] },
+        white:  { name: '白茶', color: '#d0d8d0', rgba: 'rgba(208,216,208,', scores: [70, 85, 50, 55, 75, 90] },
+        yellow: { name: '黄茶', color: '#c8c070', rgba: 'rgba(200,192,112,', scores: [80, 80, 55, 75, 70, 50] },
+        qing:   { name: '青茶', color: '#5aa8a0', rgba: 'rgba(90,168,160,', scores: [60, 70, 85, 95, 85, 60] },
+        red:    { name: '红茶', color: '#b87070', rgba: 'rgba(184,112,112,', scores: [30, 90, 80, 85, 70, 40] },
+        black:  { name: '黑茶', color: '#988070', rgba: 'rgba(152,128,112,', scores: [15, 65, 95, 60, 50, 100] }
+    };
+    const RADAR_LABELS = ['鲜爽', '甘甜', '醇厚', '香气', '回甘', '陈化潜力'];
+    const RADAR_KEYS = ['green', 'white', 'yellow', 'qing', 'red', 'black'];
+
+    /* ============================================================
+       1. 粒子背景 (Canvas) - 青城山竹叶
+    ============================================================ */
+    (function initParticles() {
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let W, H, particles = [];
+
+        function resize() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        // 竹叶粒子
+        class Particle {
+            constructor() { this.reset(true); }
+            reset(init) {
+                this.x = Math.random() * W;
+                this.y = init ? Math.random() * H : -20;
+                this.size = Math.random() * 2.5 + 0.8;
+                this.speedY = Math.random() * 0.3 + 0.05;
+                this.speedX = (Math.random() - 0.5) * 0.2;
+                this.opacity = Math.random() * 0.25 + 0.03;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotSpeed = (Math.random() - 0.5) * 0.015;
+                // 青城山色系 - 竹叶绿、雾气灰、山石褐
+                const colors = ['120,160,120', '140,170,130', '160,180,150', '130,150,130', '110,140,110'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.y * 0.004) * 0.2;
+                this.rotation += this.rotSpeed;
+                if (this.y > H + 20) this.reset(false);
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.globalAlpha = this.opacity;
+                // 竹叶形状 - 细长
+                ctx.beginPath();
+                ctx.moveTo(0, -this.size * 2);
+                ctx.quadraticCurveTo(this.size * 0.5, -this.size * 0.5, 0, this.size * 2);
+                ctx.quadraticCurveTo(-this.size * 0.5, -this.size * 0.5, 0, -this.size * 2);
+                ctx.closePath();
+                ctx.fillStyle = `rgba(${this.color},1)`;
+                ctx.fill();
+                // 叶脉
+                ctx.beginPath();
+                ctx.moveTo(0, -this.size * 1.5);
+                ctx.lineTo(0, this.size * 1.5);
+                ctx.strokeStyle = `rgba(${this.color},0.5)`;
+                ctx.lineWidth = 0.3;
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        const count = Math.min(60, Math.floor(W * H / 18000));
+        for (let i = 0; i < count; i++) particles.push(new Particle());
+
+        // 鼠标互动 - 粒子散开
+        let mouseX = -1000, mouseY = -1000;
+        document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+
+        function animate() {
+            ctx.clearRect(0, 0, W, H);
+            particles.forEach(p => {
+                const dx = p.x - mouseX, dy = p.y - mouseY;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 120) {
+                    p.x += dx / dist * 1.2;
+                    p.y += dy / dist * 1.2;
+                }
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    })();
+
+    /* ============================================================
+       2. 滚动渐入 + 进度条动画
+    ============================================================ */
+    const scrollObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                // 触发进度条
+                entry.target.querySelectorAll('.ferment-fill, .temp-bar-fill').forEach(bar => {
+                    setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 300);
+                });
+                // 触发迷你雷达
+                entry.target.querySelectorAll('.mini-radar-canvas').forEach(c => {
+                    const key = c.dataset.tea;
+                    if (key && !c.dataset.drawn) {
+                        c.dataset.drawn = '1';
+                        drawMiniRadar(c, TEA_DATA[key]);
+                    }
+                });
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.tea-card').forEach(card => scrollObserver.observe(card));
+
+    // 雷达区域
+    const radarObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                if (!entry.target.dataset.drawn) {
+                    entry.target.dataset.drawn = '1';
+                    animateMainRadar();
+                }
+            }
+        });
+    }, { threshold: 0.2 });
+    radarObserver.observe(document.getElementById('radarSection'));
+
+    // 页脚
+    const footerObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.5 });
+    footerObserver.observe(document.getElementById('pageFooter'));
+
+    /* ============================================================
+       3. 总览面板进度条动画
+    ============================================================ */
+    setTimeout(() => {
+        document.querySelectorAll('.ov-bar').forEach(bar => {
+            bar.style.width = bar.dataset.width + '%';
+        });
+    }, 1200);
+
+    // 总览面板点击跳转
+    document.querySelectorAll('.overview-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const tea = item.dataset.tea;
+            const card = document.querySelector(`.tea-card[data-tea="${tea}"]`);
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    });
+
+    /* ============================================================
+       4. 主雷达图绘制
+    ============================================================ */
+    function drawMainRadar(progress) {
+        const canvas = document.getElementById('radarCanvas');
+        const ctx = canvas.getContext('2d');
+        const dpr = window.devicePixelRatio || 1;
+        const size = 500;
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+        canvas.style.width = size + 'px';
+        canvas.style.height = size + 'px';
+        ctx.scale(dpr, dpr);
+
+        const cx = size / 2, cy = size / 2, R = 180;
+        const n = RADAR_LABELS.length;
+        const angleStep = (Math.PI * 2) / n;
+        const startAngle = -Math.PI / 2;
+
+        ctx.clearRect(0, 0, size, size);
+
+        // 网格
+        for (let ring = 1; ring <= 5; ring++) {
+            const r = (R / 5) * ring;
+            ctx.beginPath();
+            for (let i = 0; i <= n; i++) {
+                const a = startAngle + angleStep * (i % n);
+                const x = cx + Math.cos(a) * r;
+                const y = cy + Math.sin(a) * r;
+                i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.strokeStyle = `rgba(184,200,160,${ring === 5 ? 0.15 : 0.06})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+        }
+
+        // 轴线
+        for (let i = 0; i < n; i++) {
+            const a = startAngle + angleStep * i;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+            ctx.strokeStyle = 'rgba(184,200,160,0.08)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+        }
+
+        // 标签
+        ctx.font = '13px "Noto Serif SC", serif';
+        ctx.fillStyle = 'rgba(184,200,160,0.7)';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (let i = 0; i < n; i++) {
+            const a = startAngle + angleStep * i;
+            const lx = cx + Math.cos(a) * (R + 28);
+            const ly = cy + Math.sin(a) * (R + 28);
+            ctx.fillText(RADAR_LABELS[i], lx, ly);
+        }
+
+        // 数据多边形
+        RADAR_KEYS.forEach((key, idx) => {
+            const data = TEA_DATA[key];
+            ctx.beginPath();
+            for (let i = 0; i <= n; i++) {
+                const a = startAngle + angleStep * (i % n);
+                const val = (data.scores[i % n] / 100) * R * progress;
+                const x = cx + Math.cos(a) * val;
+                const y = cy + Math.sin(a) * val;
+                i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.fillStyle = data.rgba + '0.08)';
+            ctx.strokeStyle = data.rgba + '0.6)';
+            ctx.lineWidth = 1.5;
+            ctx.fill();
+            ctx.stroke();
+
+            // 顶点
+            for (let i = 0; i < n; i++) {
+                const a = startAngle + angleStep * i;
+                const val = (data.scores[i] / 100) * R * progress;
+                const x = cx + Math.cos(a) * val;
+                const y = cy + Math.sin(a) * val;
+                ctx.beginPath();
+                ctx.arc(x, y, 3, 0, Math.PI * 2);
+                ctx.fillStyle = data.color;
+                ctx.fill();
+            }
+        });
+    }
+
+    function animateMainRadar() {
+        let start = null;
+        const duration = 1500;
+        function step(ts) {
+            if (!start) start = ts;
+            const elapsed = ts - start;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            drawMainRadar(eased);
+            if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    }
+
+    // 雷达图图例
+    const legendEl = document.getElementById('radarLegend');
+    RADAR_KEYS.forEach((key, i) => {
+        const d = TEA_DATA[key];
+        const item = document.createElement('div');
+        item.className = 'legend-item' + (i === 0 ? ' active' : '');
+        item.innerHTML = `<span class="legend-dot" style="background:${d.color}"></span><span>${d.name}</span>`;
+        item.addEventListener('click', () => {
+            document.querySelectorAll('.legend-item').forEach(l => l.classList.remove('active'));
+            item.classList.add('active');
+        });
+        legendEl.appendChild(item);
+    });
+
+    /* ============================================================
+       5. 迷你雷达图
+    ============================================================ */
+    function drawMiniRadar(canvas, data) {
+        const ctx = canvas.getContext('2d');
+        const dpr = window.devicePixelRatio || 1;
+        const size = 160;
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+        canvas.style.width = size + 'px';
+        canvas.style.height = size + 'px';
+        ctx.scale(dpr, dpr);
+
+        const cx = size / 2, cy = size / 2, R = 60;
+        const n = 6;
+        const angleStep = (Math.PI * 2) / n;
+        const startAngle = -Math.PI / 2;
+
+        let start = null;
+        const duration = 1200;
+        function step(ts) {
+            if (!start) start = ts;
+            const progress = Math.min((ts - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            ctx.clearRect(0, 0, size, size);
+            // 网格
+            for (let ring = 1; ring <= 3; ring++) {
+                const r = (R / 3) * ring;
+                ctx.beginPath();
+                for (let i = 0; i <= n; i++) {
+                    const a = startAngle + angleStep * (i % n);
+                    ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+                }
+                ctx.closePath();
+                ctx.strokeStyle = 'rgba(184,200,160,0.08)';
+                ctx.lineWidth = 0.5;
+                ctx.stroke();
+            }
+
+            ctx.beginPath();
+            for (let i = 0; i <= n; i++) {
+                const a = startAngle + angleStep * (i % n);
+                const val = (data.scores[i % n] / 100) * R * eased;
+                ctx.lineTo(cx + Math.cos(a) * val, cy + Math.sin(a) * val);
+            }
+            ctx.closePath();
+            ctx.fillStyle = data.rgba + '0.15)';
+            ctx.strokeStyle = data.rgba + '0.7)';
+            ctx.lineWidth = 1.5;
+            ctx.fill();
+            ctx.stroke();
+
+            // 顶点
+            for (let i = 0; i < n; i++) {
+                const a = startAngle + angleStep * i;
+                const val = (data.scores[i] / 100) * R * eased;
+                ctx.beginPath();
+                ctx.arc(cx + Math.cos(a) * val, cy + Math.sin(a) * val, 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = data.color;
+                ctx.fill();
+            }
+
+            if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    }
+
+    /* ============================================================
+       6. 卡片鼠标光效跟随
+    ============================================================ */
+    document.querySelectorAll('.tea-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mx', x + 'px');
+            card.style.setProperty('--my', y + 'px');
+        });
+    });
+
+    /* ============================================================
+       7. 初始化
+    ============================================================ */
+    window.addEventListener('load', () => {
+        document.body.style.opacity = '1';
+    });
+    </script>
+<!-- 浮动用户头像 -->
+<div id="floatAvatar" style="position:fixed;bottom:24px;right:24px;z-index:9999;cursor:pointer;transition:transform 0.3s ease,box-shadow 0.3s ease;display:flex;align-items:center;gap:8px;" onclick="location.href='tea-space.html'" title="我的茶空间"></div>
+<style>
+#floatAvatar:hover{transform:scale(1.08);box-shadow:0 4px 16px rgba(0,0,0,0.25);}
+</style>
+<script>
+(function(){
+  var el=document.getElementById('floatAvatar');
+  if(!el)return;
+  var loginUser=localStorage.getItem('loginUser');
+  if(loginUser){
+    try{
+      var user=JSON.parse(loginUser);
+      var username=user.username||'用户';
+      var firstChar=username.charAt(0);
+      var avatarData=localStorage.getItem('teaSpace_avatar');
+      if(avatarData){
+        el.innerHTML='<img src="'+avatarData+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.4);box-shadow:0 2px 8px rgba(0,0,0,0.2);" alt="头像"><span style="background:rgba(58,79,95,0.9);color:#f0e8d8;padding:4px 12px;border-radius:12px;font-size:12px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.15);">'+username+'</span>';
+      }else{
+        el.innerHTML='<div style="width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7a8a7a,#4a5f4a);display:flex;align-items:center;justify-content:center;font-size:18px;color:#f0e8d8;border:2px solid rgba(255,255,255,0.3);box-shadow:0 2px 8px rgba(0,0,0,0.2);">'+firstChar+'</div><span style="background:rgba(58,79,95,0.9);color:#f0e8d8;padding:4px 12px;border-radius:12px;font-size:12px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.15);">'+username+'</span>';
+      }
+    }catch(e){el.style.display='none';}
+  }else{
+    el.innerHTML='<a href="login_mccy.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;background:rgba(58,79,95,0.9);color:#f0e8d8;padding:8px 16px;border-radius:20px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,0.2);white-space:nowrap;">登录</a>';
+  }
+})();
+</script>
+</body>
+</html>

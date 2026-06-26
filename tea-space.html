@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>茶空间 - 个人专属</title>
+<style>
+  /* ========== CSS Variables ========== */
+  :root {
+    --daiqing: #3a4f5f;
+    --yabai: #f5f0e8;
+    --shiqing: #5a7a8a;
+    --zheshi: #8b5a3c;
+    --bg: var(--yabai);
+    --text: #2c2c2c;
+    --card-bg: rgba(255,255,255,0.72);
+    --nav-bg: var(--daiqing);
+    --nav-text: #e8e0d4;
+    --accent: var(--zheshi);
+    --border: rgba(58,79,95,0.15);
+    --shadow: rgba(58,79,95,0.12);
+    --ink-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' opacity='0.04'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  [data-theme="spring"] { --accent: #6b8e6b; --nav-bg: #4a6b4a; --daiqing: #4a6b4a; --shiqing: #6b8e6b; }
+  [data-theme="autumn"] { --accent: #a06a4a; --nav-bg: #7a5a3a; --daiqing: #7a5a3a; --shiqing: #a06a4a; }
+  [data-theme="winter"] { --accent: #4a5a6a; --nav-bg: #2a3a4a; --daiqing: #2a3a4a; --shiqing: #4a5a6a; }
+
+  /* ========== Reset & Base ========== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Noto Serif SC", "Microsoft YaHei", "SimSun", serif;
+    background: var(--bg) var(--ink-texture);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--shiqing); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--daiqing); }
+
+  /* ========== Layout ========== */
+  .app { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: 220px;
+    background: var(--nav-bg);
+    color: var(--nav-text);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    z-index: 100;
+    transition: transform 0.3s ease;
+  }
+  .main-content {
+    margin-left: 220px;
+    flex: 1;
+    padding: 28px 32px;
+    min-height: 100vh;
+    position: relative;
+  }
+  .mobile-bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--nav-bg);
+    z-index: 100;
+    justify-content: space-around;
+    padding: 6px 0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
+  }
+
+  /* ========== Sidebar ========== */
+  .user-profile {
+    padding: 28px 16px 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--shiqing), var(--daiqing));
+    margin: 0 auto 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; color: var(--yabai);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    border: 2px solid rgba(255,255,255,0.2);
+  }
+  .user-name { font-size: 16px; font-weight: 600; letter-spacing: 2px; }
+  .user-level {
+    font-size: 12px; opacity: 0.8; margin-top: 4px;
+    background: rgba(255,255,255,0.1); display: inline-block;
+    padding: 2px 12px; border-radius: 12px;
+  }
+  .nav-menu { flex: 1; padding: 16px 0; }
+  .nav-item {
+    display: flex; align-items: center;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    font-size: 14px;
+    letter-spacing: 1px;
+    border-left: 3px solid transparent;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.08); }
+  .nav-item.active {
+    background: rgba(255,255,255,0.1);
+    border-left-color: var(--accent);
+  }
+  .nav-item .icon {
+    width: 22px; height: 22px; margin-right: 12px;
+    opacity: 0.85;
+  }
+  .nav-bottom {
+    padding: 12px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* ========== Bottom Mobile Nav ========== */
+  .mobile-bottom-nav .tab-item {
+    flex: 1; text-align: center; color: var(--nav-text);
+    opacity: 0.7; cursor: pointer; padding: 4px 0;
+    font-size: 11px;
+  }
+  .mobile-bottom-nav .tab-item.active { opacity: 1; color: var(--yabai); }
+  .mobile-bottom-nav .tab-item .icon {
+    width: 22px; height: 22px; margin: 0 auto 2px;
+    display: block;
+  }
+
+  /* ========== Cards & Components ========== */
+  .card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 8px var(--shadow);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px var(--shadow);
+  }
+  .section-title {
+    font-size: 18px; font-weight: 600;
+    color: var(--daiqing);
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 18px;
+    border: none; border-radius: 6px;
+    background: var(--daiqing); color: #fff;
+    font-family: inherit; font-size: 13px;
+    cursor: pointer; letter-spacing: 1px;
+    transition: all 0.2s ease;
+    position: relative; overflow: hidden;
+  }
+  .btn:hover { background: var(--shiqing); }
+  .btn-secondary {
+    background: transparent; color: var(--daiqing);
+    border: 1px solid var(--daiqing);
+  }
+  .btn-secondary:hover { background: var(--daiqing); color: #fff; }
+  .btn-danger { background: #b04a3a; }
+  .btn-danger:hover { background: #c85a4a; }
+  .btn-sm { padding: 5px 12px; font-size: 12px; }
+
+  /* Ripple effect */
+  .btn::after {
+    content: ''; position: absolute;
+    top: 50%; left: 50%;
+    width: 0; height: 0;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+  }
+  .btn:active::after { width: 200px; height: 200px; }
+
+  input, textarea, select {
+    font-family: inherit;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--shiqing); }
+  textarea { resize: vertical; min-height: 60px; }
+
+  /* ========== Sub Tabs ========== */
+  .sub-tabs {
+    display: flex; gap: 4px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .sub-tab {
+    padding: 6px 16px;
+    cursor: pointer;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--shiqing);
+    border-radius: 4px 4px 0 0;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .sub-tab:hover { color: var(--daiqing); }
+  .sub-tab.active {
+    color: var(--daiqing);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ========== Toast ========== */
+  .toast {
+    position: fixed;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--daiqing);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    z-index: 2000;
+    transition: top 0.35s ease;
+  }
+  .toast.show { top: 20px; }
+
+  /* ========== Module Transition ========== */
+  .module {
+    animation: fadeIn 0.4s ease;
+    display: none;
+  }
+  .module.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== Seal Stamp ========== */
+  .seal {
+    display: inline-block;
+    border: 2px solid var(--zheshi);
+    color: var(--zheshi);
+    padding: 4px 10px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    border-radius: 2px;
+    transform: rotate(-3deg);
+    opacity: 0.85;
+    box-shadow: inset 0 0 0 1px rgba(139,90,60,0.3);
+  }
+
+  /* ========== Avatar Upload ========== */
+  .avatar-wrap {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 10px;
+  }
+  .avatar-wrap .avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--shiqing), var(--daiqing));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: var(--yabai);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    border: 2px solid rgba(255,255,255,0.2);
+    transition: transform 0.3s ease;
+    overflow: hidden;
+  }
+  .avatar-wrap .avatar:hover {
+    transform: scale(1.05);
+  }
+  .avatar-wrap .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  .avatar-upload-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--daiqing);
+    border: 2px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 2;
+  }
+  .avatar-upload-btn:hover {
+    background: var(--shiqing);
+    transform: scale(1.1);
+  }
+  .avatar-upload-btn svg {
+    width: 14px;
+    height: 14px;
+    color: #fff;
+  }
+
+  /* ========== Tags ========== */
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    background: rgba(90,122,138,0.12);
+    color: var(--shiqing);
+    margin-right: 6px;
+  }
+  .tag-green { background: rgba(107,142,107,0.15); color: #5a8a5a; }
+  .tag-red { background: rgba(160,106,74,0.15); color: #a06a4a; }
+  .tag-blue { background: rgba(58,79,95,0.15); color: var(--daiqing); }
+  .tag-gray { background: rgba(150,150,150,0.15); color: #888; }
+
+  /* ========== Grid ========== */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  /* ========== Switch ========== */
+  .switch-wrap {
+    display: flex; align-items: center; gap: 10px;
+    margin: 8px 0;
+  }
+  .switch {
+    width: 40px; height: 22px;
+    background: #ccc;
+    border-radius: 11px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .switch.on { background: var(--shiqing); }
+  .switch::after {
+    content: ''; position: absolute;
+    width: 18px; height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    top: 2px; left: 2px;
+    transition: left 0.3s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .switch.on::after { left: 20px; }
+
+  /* ========== Responsive ========== */
+  @media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); }
+    .main-content { margin-left: 0; padding: 16px; padding-bottom: 70px; }
+    .mobile-bottom-nav { display: flex; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  /* ========== Icons (inline SVG) ========== */
+  .icon { display: inline-block; vertical-align: middle; }
+
+  /* ========== Inscription (题跋竖排) ========== */
+  .inscription {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 8px 12px;
+    border-right: 2px solid var(--zheshi);
+    height: auto;
+    min-height: 100px;
+  }
+  .inscription > div {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: var(--zheshi);
+    line-height: 1.8;
+  }
+
+  /* ========== Scroll Wrap (卷轴) ========== */
+  .scroll-wrap {
+    position: relative;
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 30px 20px 20px;
+    background-image:
+      radial-gradient(ellipse at 20% 80%, rgba(58,79,95,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(58,79,95,0.04) 0%, transparent 40%),
+      radial-gradient(ellipse at 50% 50%, rgba(139,90,60,0.03) 0%, transparent 60%);
+  }
+  .scroll-wrap::before,
+  .scroll-wrap::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 12px;
+    background: linear-gradient(180deg, #c8b898, #a89878, #c8b898);
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  }
+  .scroll-wrap::before { top: -6px; }
+  .scroll-wrap::after { bottom: -6px; }
+
+  /* ========== Tea Card (茶仓卡片微交互) ========== */
+  .tea-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.35s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+  .tea-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: #E76F51;
+    transform: scaleX(0);
+    transition: transform 0.35s ease;
+  }
+  .tea-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(38,70,83,0.15);
+  }
+  .tea-card:hover::after {
+    transform: scaleX(1);
+  }
+  .tea-card-detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.25,0.46,0.45,0.94), padding 0.3s ease;
+    padding: 0 16px;
+  }
+  .tea-card-detail.open {
+    max-height: 300px;
+    padding: 12px 16px;
+  }
+
+  /* ========== Tea Timeline (品茗时间轴) ========== */
+  .tea-timeline {
+    position: relative;
+    padding-left: 40px;
+    max-height: 500px;
+    overflow-y: auto;
+  }
+  .tea-timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--shiqing), transparent);
+  }
+  .tea-timeline-item {
+    position: relative;
+    padding: 8px 0 8px 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-radius: 4px;
+  }
+  .tea-timeline-item:hover {
+    background: rgba(58,79,95,0.05);
+  }
+  .tea-timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -29px; top: 14px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+  .tea-timeline-item.has-tea::before {
+    width: 12px; height: 12px;
+    border-radius: 0 50% 50% 50%;
+    transform: rotate(45deg);
+  }
+  .tea-timeline-tooltip {
+    display: none;
+    position: absolute;
+    left: 60px; top: 4px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    box-shadow: 0 4px 12px var(--shadow);
+    white-space: nowrap;
+    z-index: 10;
+  }
+  .tea-timeline-item:hover .tea-timeline-tooltip {
+    display: block;
+  }
+
+  /* ========== Jade Badge (玉佩徽章) ========== */
+  .jade-badge {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #a8d8b8, #6b9e7b, #4a7a5a);
+    border: 2px solid #8bc49a;
+    box-shadow: 0 2px 8px rgba(107,158,123,0.3), inset 0 1px 3px rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    color: #fff;
+    transition: all 0.3s;
+  }
+  .jade-badge.unlocked {
+    box-shadow: 0 2px 12px rgba(107,158,123,0.5), inset 0 1px 3px rgba(255,255,255,0.5);
+    animation: jadeGlow 2s ease-in-out infinite;
+  }
+  @keyframes jadeGlow {
+    0%, 100% { box-shadow: 0 2px 12px rgba(107,158,123,0.5), inset 0 1px 3px rgba(255,255,255,0.5); }
+    50% { box-shadow: 0 2px 20px rgba(107,158,123,0.7), inset 0 1px 5px rgba(255,255,255,0.6); }
+  }
+
+  /* ========== Custom Cursor ========== */
+  .custom-cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--daiqing);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    transition: transform 0.15s ease, width 0.2s, height 0.2s, border-radius 0.2s;
+    mix-blend-mode: difference;
+  }
+  .custom-cursor-ring {
+    position: fixed;
+    width: 32px; height: 32px;
+    border: 1.5px solid var(--daiqing);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    transition: transform 0.25s ease, width 0.3s, height 0.3s, opacity 0.3s;
+    opacity: 0.5;
+  }
+  .custom-cursor-ring.hover {
+    width: 48px; height: 48px;
+    border-color: var(--zheshi);
+    opacity: 0.8;
+  }
+  .custom-cursor.hover {
+    width: 6px; height: 6px;
+    border-radius: 0 50% 50% 50%;
+    transform: rotate(45deg);
+  }
+  @media (min-width: 769px) {
+    body { cursor: none; }
+    body * { cursor: none; }
+  }
+
+  /* ========== Scroll Reveal ========== */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ========== Light Orbs (背景光斑) ========== */
+  .light-orb {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,190,170,0.08) 0%, transparent 70%);
+    animation: orbFloat linear infinite;
+  }
+  @keyframes orbFloat {
+    0% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(30px, -20px) scale(1.1); }
+    50% { transform: translate(-10px, 20px) scale(0.95); }
+    75% { transform: translate(20px, 10px) scale(1.05); }
+    100% { transform: translate(0, 0) scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background Light Orbs -->
+<div id="lightOrbs" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;"></div>
+
+<!-- Custom Cursor -->
+<div class="custom-cursor" id="cursor"></div>
+<div class="custom-cursor-ring" id="cursorRing"></div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+<!-- Hidden file input for avatar upload -->
+<input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(this)">
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="user-profile">
+      <div class="avatar-wrap" style="width:72px;height:72px;">
+        <div class="avatar" id="sidebarAvatar"></div>
+        <div class="avatar-upload-btn" onclick="triggerAvatarUpload()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+      </div>
+      <div class="user-name" id="sidebarName">茶人</div>
+      <div class="user-level" id="sidebarLevel">寻茶客</div>
+    </div>
+    <nav class="nav-menu">
+      <div class="nav-item active" data-module="home" onclick="switchModule('home')">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        茗境首页
+      </div>
+      <div class="nav-item" data-module="teaNotes" onclick="switchModule('teaNotes')">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        我的茶笺
+      </div>
+      <div class="nav-item" data-module="warehouse" onclick="switchModule('warehouse')">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><path d="M12 12v4"/></svg>
+        我的茶仓
+      </div>
+      <div class="nav-item" data-module="growth" onclick="switchModule('growth')">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        茶修成长
+      </div>
+      <div class="nav-item" data-module="friends" onclick="switchModule('friends')">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        茶友雅集
+      </div>
+      <div class="nav-item" data-module="orders" onclick="switchModule('orders')">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        订单预约
+      </div>
+      <div class="nav-item" data-module="settings" onclick="switchModule('settings')">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.68 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        偏好设置
+      </div>
+    </nav>
+    <div class="nav-bottom">
+      <div class="nav-item" onclick="location.href='index_mccy.html'">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l-6-6 6-6"/><path d="M15 12H3"/></svg>
+        返回首页
+      </div>
+      <div class="nav-item" onclick="logout()">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        退出登录
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- MODULES -->
+    <!-- 模块1: 茗境首页 -->
+    <div class="module active" id="mod-home">
+      <div class="card" style="text-align:center; padding:28px;">
+        <!-- 头像居中 -->
+        <div style="display:flex; justify-content:center; margin-bottom:16px;">
+          <div class="avatar-wrap" style="width:80px;height:80px;">
+            <div class="avatar" style="font-size:36px;" id="homeAvatar"></div>
+            <div class="avatar-upload-btn" onclick="triggerAvatarUpload()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+          </div>
+        </div>
+        <!-- 用户名 + 印章 -->
+        <div style="margin-bottom:12px;">
+          <div style="font-size:22px; font-weight:600; letter-spacing:3px; color:var(--daiqing); margin-bottom:6px;" id="homeName">茶人</div>
+          <div class="seal" id="homeSeal">茶人印章</div>
+        </div>
+        <!-- 题跋竖排信息 -->
+        <div style="display:flex; justify-content:center; gap:20px; margin-top:8px;">
+          <div class="inscription">
+            <div>入茶<br><span id="teaAge">0</span>天</div>
+            <div>等级<br><span id="homeLevel">寻茶客</span></div>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(4,1fr); gap:12px; margin-top:24px; max-width:720px; margin-left:auto; margin-right:auto;">
+          <div class="card" style="padding:12px 8px; cursor:pointer;" onclick="switchModule('teaNotes')">
+            <div style="font-size:20px; font-weight:600; color:var(--accent);" id="statTeaNote">0</div>
+            <div style="font-size:11px; color:var(--shiqing); margin-top:4px;">收藏茶笺</div>
+          </div>
+          <div class="card" style="padding:12px 8px;">
+            <div style="font-size:20px; font-weight:600; color:var(--accent);" id="statTea">0</div>
+            <div style="font-size:11px; color:var(--shiqing); margin-top:4px;">藏茶数量</div>
+          </div>
+          <div class="card" style="padding:12px 8px;">
+            <div style="font-size:20px; font-weight:600; color:var(--accent);" id="statWare">0</div>
+            <div style="font-size:11px; color:var(--shiqing); margin-top:4px;">茶具数量</div>
+          </div>
+          <div class="card" style="padding:12px 8px;">
+            <div style="font-size:20px; font-weight:600; color:var(--accent);" id="statBook">0</div>
+            <div style="font-size:11px; color:var(--shiqing); margin-top:4px;">已读茶书</div>
+          </div>
+          <div class="card" style="padding:12px 8px;">
+            <div style="font-size:20px; font-weight:600; color:var(--accent);" id="statGathering">0</div>
+            <div style="font-size:11px; color:var(--shiqing); margin-top:4px;">参加茶会</div>
+          </div>
+          <div class="card" style="padding:12px 8px; cursor:pointer;" onclick="switchModule('orders'); switchSubTab('orders','donations');">
+            <div style="font-size:20px; font-weight:600; color:var(--accent);" id="statDonation">0</div>
+            <div style="font-size:11px; color:var(--shiqing); margin-top:4px;">爱心捐赠</div>
+          </div>
+          <div class="card" style="padding:12px 8px; cursor:pointer;" onclick="switchModule('orders'); switchSubTab('orders','adoptions');">
+            <div style="font-size:20px; font-weight:600; color:var(--accent);" id="statAdoption">0</div>
+            <div style="font-size:11px; color:var(--shiqing); margin-top:4px;">古茶树认养</div>
+          </div>
+          <div class="card" style="padding:12px 8px; cursor:pointer;" onclick="switchModule('orders'); switchSubTab('orders','community');">
+            <div style="font-size:20px; font-weight:600; color:var(--accent);" id="statCommunity">0</div>
+            <div style="font-size:11px; color:var(--shiqing); margin-top:4px;">社区参与</div>
+          </div>
+          <div class="card" style="padding:12px 8px; cursor:pointer;" onclick="switchModule('orders'); switchSubTab('orders','exhibitCollect');">
+            <div style="font-size:20px; font-weight:600; color:var(--accent);" id="statExhibit">0</div>
+            <div style="font-size:11px; color:var(--shiqing); margin-top:4px;">展厅收藏</div>
+          </div>
+          <div class="card" style="padding:12px 8px;">
+            <div style="font-size:20px; font-weight:600; color:var(--accent);" id="statFollows">0</div>
+            <div style="font-size:11px; color:var(--shiqing); margin-top:4px;">直播关注</div>
+          </div>
+          <div class="card" style="padding:12px 8px;">
+            <div style="font-size:20px; font-weight:600; color:var(--accent);" id="statPoints">0</div>
+            <div style="font-size:11px; color:var(--shiqing); margin-top:4px;">茶语积分</div>
+          </div>
+          <div class="card" style="padding:12px 8px; cursor:pointer;" onclick="switchModule('orders'); switchSubTab('orders','courses');">
+            <div style="font-size:20px; font-weight:600; color:var(--accent);" id="statCourseProgress">0</div>
+            <div style="font-size:11px; color:var(--shiqing); margin-top:4px;">已修课时</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-wrap card" style="margin-top:20px;">
+        <div class="section-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--daiqing)" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          今日心境
+        </div>
+        <textarea id="moodInput" placeholder="晴窗细乳戏分茶..." style="width:100%; min-height:80px; background: repeating-linear-gradient(transparent, transparent 29px, rgba(58,79,95,0.08) 30px); line-height:30px; font-size:14px; padding:8px 12px;"></textarea>
+        <div style="margin-top:10px; text-align:right;">
+          <button class="btn" onclick="saveMood()">记录心境</button>
+        </div>
+        <div style="margin-top:16px;">
+          <div style="font-size:12px; color:var(--shiqing); margin-bottom:8px;">历史心境</div>
+          <div id="moodHistory" style="max-height:200px; overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 模块1.5: 我的茶笺 -->
+    <div class="module" id="mod-teaNotes">
+      <div class="section-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--daiqing)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        我的茶笺
+      </div>
+      <div class="grid-2" id="teaNotesGrid"></div>
+    </div>
+
+    <!-- 模块2: 我的茶仓 -->
+    <div class="module" id="mod-warehouse">
+      <div class="sub-tabs">
+        <div class="sub-tab active" onclick="switchSubTab('warehouse','teaCollection')">藏茶图鉴</div>
+        <div class="sub-tab" onclick="switchSubTab('warehouse','teaWare')">茶具百宝箱</div>
+        <div class="sub-tab" onclick="switchSubTab('warehouse','teaCalendar')">品茗日历</div>
+      </div>
+      <!-- 藏茶图鉴 -->
+      <div class="sub-content active" id="sub-teaCollection">
+        <div style="margin-bottom:16px;">
+          <button class="btn" onclick="openTeaModal()">+ 新增藏茶</button>
+        </div>
+        <div class="grid-3" id="teaCollectionGrid"></div>
+      </div>
+      <!-- 茶具百宝箱 -->
+      <div class="sub-content" id="sub-teaWare" style="display:none;">
+        <div style="margin-bottom:16px;">
+          <button class="btn" onclick="openWareModal()">+ 新增茶具</button>
+        </div>
+        <div class="grid-3" id="teaWareGrid"></div>
+      </div>
+      <!-- 品茗日历 -->
+      <div class="sub-content" id="sub-teaCalendar" style="display:none;">
+        <div class="scroll-wrap card" style="padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <button class="btn btn-sm" onclick="changeMonth(-1)">&lt;</button>
+            <div style="font-size:16px; font-weight:600; letter-spacing:2px;" id="calendarTitle"></div>
+            <button class="btn btn-sm" onclick="changeMonth(1)">&gt;</button>
+          </div>
+          <div class="tea-timeline" id="calendarTimeline"></div>
+          <div style="margin-top:12px; display:flex; gap:12px; flex-wrap:wrap; font-size:11px;">
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:0 50% 50% 50%;transform:rotate(45deg);background:#81B29A;margin-right:4px;"></span>绿茶</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:0 50% 50% 50%;transform:rotate(45deg);background:#E76F51;margin-right:4px;"></span>红茶</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:0 50% 50% 50%;transform:rotate(45deg);background:#3a4f5f;margin-right:4px;"></span>乌龙</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:0 50% 50% 50%;transform:rotate(45deg);background:#999;margin-right:4px;"></span>白茶</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:0 50% 50% 50%;transform:rotate(45deg);background:#5a4a3a;margin-right:4px;"></span>普洱</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:0 50% 50% 50%;transform:rotate(45deg);background:#c48aaa;margin-right:4px;"></span>花茶</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 模块3: 茶修成长 -->
+    <div class="module" id="mod-growth">
+      <div class="sub-tabs">
+        <div class="sub-tab active" onclick="switchSubTab('growth','progress')">茶道进阶</div>
+        <div class="sub-tab" onclick="switchSubTab('growth','bookList')">我的书单</div>
+        <div class="sub-tab" onclick="switchSubTab('growth','videos')">视频雅集</div>
+      </div>
+      <!-- 茶道进阶 -->
+      <div class="sub-content active" id="sub-progress">
+        <div class="card">
+          <div class="section-title">茶道进阶之路</div>
+          <div id="progressTimeline" style="position:relative; padding-left:30px;"></div>
+        </div>
+      </div>
+      <!-- 我的书单 -->
+      <div class="sub-content" id="sub-bookList" style="display:none;">
+        <div style="margin-bottom:16px;">
+          <button class="btn" onclick="openBookModal()">+ 新增书目</button>
+        </div>
+        <div class="grid-2" id="bookListGrid"></div>
+      </div>
+      <!-- 视频雅集 -->
+      <div class="sub-content" id="sub-videos" style="display:none;">
+        <div style="margin-bottom:16px;">
+          <button class="btn" onclick="openVideoModal()">+ 添加视频</button>
+        </div>
+        <div class="grid-3" id="videosGrid"></div>
+      </div>
+    </div>
+
+    <!-- 模块4: 茶友雅集 -->
+    <div class="module" id="mod-friends">
+      <div class="sub-tabs">
+        <div class="sub-tab active" onclick="switchSubTab('friends','gatherings')">茶会邀约</div>
+        <div class="sub-tab" onclick="switchSubTab('friends','posts')">茶语社区</div>
+        <div class="sub-tab" onclick="switchSubTab('friends','friendList')">茶友名录</div>
+      </div>
+      <!-- 茶会邀约 -->
+      <div class="sub-content active" id="sub-gatherings">
+        <div style="margin-bottom:16px;">
+          <button class="btn" onclick="openGatheringModal()">+ 发起茶会</button>
+        </div>
+        <div class="grid-2" id="gatheringsGrid"></div>
+      </div>
+      <!-- 茶语社区 -->
+      <div class="sub-content" id="sub-posts" style="display:none;">
+        <div style="margin-bottom:16px;">
+          <button class="btn" onclick="openPostModal()">+ 发布茶语</button>
+        </div>
+        <div id="postsList"></div>
+      </div>
+      <!-- 茶友名录 -->
+      <div class="sub-content" id="sub-friendList" style="display:none;">
+        <div class="grid-3" id="friendListGrid"></div>
+      </div>
+    </div>
+
+    <!-- 模块: 订单预约 -->
+    <div class="module" id="mod-orders">
+      <div class="sub-tabs">
+        <div class="sub-tab active" onclick="switchSubTab('orders','purchase')">购买记录</div>
+        <div class="sub-tab" onclick="switchSubTab('orders','teaBookings')">茶席预约</div>
+        <div class="sub-tab" onclick="switchSubTab('orders','travelPlans')">茶旅行程</div>
+        <div class="sub-tab" onclick="switchSubTab('orders','courses')">我的课程</div>
+        <div class="sub-tab" onclick="switchSubTab('orders','livestream')">直播预约</div>
+      <div class="sub-tab" onclick="switchSubTab('orders','donations')">捐赠记录</div>
+      <div class="sub-tab" onclick="switchSubTab('orders','adoptions')">认养记录</div>
+      <div class="sub-tab" onclick="switchSubTab('orders','community')">社区参与</div>
+      <div class="sub-tab" onclick="switchSubTab('orders','exhibitCollect')">展厅收藏</div>
+      </div>
+      <!-- 展厅收藏 -->
+      <div class="sub-content" id="sub-exhibitCollect" style="display:none;">
+        <div class="grid-2" id="exhibitCollectGrid"></div>
+      </div>
+      <!-- 茶席预约 -->
+      <div class="sub-content" id="sub-teaBookings" style="display:none;">
+        <div class="grid-2" id="teaBookingsGrid"></div>
+      </div>
+      <!-- 茶旅行程 -->
+      <div class="sub-content" id="sub-travelPlans" style="display:none;">
+        <div class="grid-2" id="travelPlansGrid"></div>
+        <div style="margin-top:12px; text-align:center;">
+          <a href="travel-planner_mccy.html" style="color:var(--accent); font-size:13px; text-decoration:underline;">前往茶旅规划页面浏览更多线路</a>
+        </div>
+      </div>
+      <!-- 购买记录 -->
+      <div class="sub-content active" id="sub-purchase">
+        <div style="margin-bottom:16px;">
+          <button class="btn" onclick="openPurchaseModal()">+ 新增记录</button>
+        </div>
+        <div class="grid-2" id="purchaseGrid"></div>
+      </div>
+      <!-- 我的课程 -->
+      <div class="sub-content" id="sub-courses" style="display:none;">
+        <div class="grid-2" id="coursesGrid"></div>
+      </div>
+      <!-- 直播预约 -->
+      <div class="sub-content" id="sub-livestream" style="display:none;">
+        <div style="margin-bottom:16px;">
+          <button class="btn" onclick="openLivestreamModal()">+ 新增预约</button>
+        </div>
+        <div class="grid-2" id="livestreamGrid"></div>
+      </div>
+      <!-- 捐赠记录 -->
+      <div class="sub-content" id="sub-donations" style="display:none;">
+        <div class="grid-2" id="donationsGrid"></div>
+      </div>
+      <!-- 认养记录 -->
+      <div class="sub-content" id="sub-adoptions" style="display:none;">
+        <div class="grid-2" id="adoptionsGrid"></div>
+      </div>
+      <!-- 社区参与 -->
+      <div class="sub-content" id="sub-community" style="display:none;">
+        <div class="grid-2" id="communityGrid"></div>
+      </div>
+    </div>
+
+    <!-- 模块5: 偏好设置 -->
+    <div class="module" id="mod-settings">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="section-title">口味偏好</div>
+        <div style="margin-bottom:12px;">
+          <div style="font-size:13px; color:var(--shiqing); margin-bottom:8px;">茶类偏好</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" id="tasteTeaType"></div>
+        </div>
+        <div>
+          <div style="font-size:13px; color:var(--shiqing); margin-bottom:8px;">口感偏好</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" id="tasteFlavor"></div>
+        </div>
+        <div style="margin-top:16px; text-align:right;">
+          <button class="btn" onclick="saveTaste()">保存偏好</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="section-title">主题切换</div>
+        <div style="display:flex; gap:16px;">
+          <div style="text-align:center; cursor:pointer;" onclick="setTheme('default')">
+            <div style="width:60px;height:60px;border-radius:8px;background:#3a4f5f;margin:0 auto 6px;"></div>
+            <div style="font-size:12px;">默认黛青</div>
+          </div>
+          <div style="text-align:center; cursor:pointer;" onclick="setTheme('spring')">
+            <div style="width:60px;height:60px;border-radius:8px;background:#6b8e6b;margin:0 auto 6px;"></div>
+            <div style="font-size:12px;">春日茶青</div>
+          </div>
+          <div style="text-align:center; cursor:pointer;" onclick="setTheme('autumn')">
+            <div style="width:60px;height:60px;border-radius:8px;background:#a06a4a;margin:0 auto 6px;"></div>
+            <div style="font-size:12px;">秋日赭石</div>
+          </div>
+          <div style="text-align:center; cursor:pointer;" onclick="setTheme('winter')">
+            <div style="width:60px;height:60px;border-radius:8px;background:#2a3a4a;margin:0 auto 6px;"></div>
+            <div style="font-size:12px;">冬夜黛青</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="section-title">账户信息</div>
+        <div style="font-size:13px; line-height:2; color:var(--shiqing);">
+          <div>用户名：<span id="settingName" style="color:var(--text);"></span></div>
+          <div>手机号：<span id="settingPhone" style="color:var(--text);"></span></div>
+          <div>注册时间：<span id="settingRegTime" style="color:var(--text);"></span></div>
+        </div>
+        <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input id="newUsername" placeholder="输入新用户名(4-16位字母数字)" style="flex:1; min-width:160px;">
+            <button class="btn btn-sm" onclick="changeUsername()">修改用户名</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="section-title">显示偏好</div>
+        <div style="margin-bottom:12px;">
+          <div style="font-size:13px; color:var(--shiqing); margin-bottom:8px;">字体大小</div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="btn btn-sm" onclick="setFontSize('small')">小</button>
+            <button class="btn btn-sm" id="fontSizeDefault" onclick="setFontSize('default')">默认</button>
+            <button class="btn btn-sm" onclick="setFontSize('large')">大</button>
+            <span id="fontSizeLabel" style="font-size:12px; color:var(--shiqing); margin-left:8px;">当前：默认</span>
+          </div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <div style="font-size:13px; color:var(--shiqing); margin-bottom:8px;">首页卡片列数</div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="btn btn-sm" onclick="setGridCols(3)">3列</button>
+            <button class="btn btn-sm" id="gridCols4" onclick="setGridCols(4)">4列</button>
+            <span id="gridColsLabel" style="font-size:12px; color:var(--shiqing); margin-left:8px;">当前：4列</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="section-title">快捷操作</div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-sm" onclick="clearMoodHistory()">清空心境记录</button>
+          <button class="btn btn-sm" onclick="clearClickData()">清空点击数据</button>
+          <button class="btn btn-sm" style="border-color:#c0392b; color:#c0392b;" onclick="clearAllMyData()">重置全部数据</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="section-title">隐私与通知</div>
+        <div class="switch-wrap">
+          <div class="switch" id="sw-public" onclick="toggleSwitch('public')"></div>
+          <span style="font-size:13px;">公开茶评</span>
+        </div>
+        <div class="switch-wrap">
+          <div class="switch" id="sw-gathering" onclick="toggleSwitch('gathering')"></div>
+          <span style="font-size:13px;">茶会提醒</span>
+        </div>
+        <div class="switch-wrap">
+          <div class="switch" id="sw-newtea" onclick="toggleSwitch('newtea')"></div>
+          <span style="font-size:13px;">新茶通知</span>
+        </div>
+        <div style="margin-top:12px; text-align:right;">
+          <button class="btn" onclick="savePrivacy()">保存设置</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">数据管理</div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn" onclick="exportData()">导出数据 (JSON)</button>
+          <label class="btn" style="cursor:pointer;">
+            导入数据
+            <input type="file" id="importFile" style="display:none;" accept=".json" onchange="importData(this)">
+          </label>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Mobile Bottom Nav -->
+<div class="mobile-bottom-nav" id="mobileNav">
+  <div class="tab-item active" data-module="home" onclick="switchModule('home')">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    首页
+  </div>
+  <div class="tab-item" data-module="teaNotes" onclick="switchModule('teaNotes')">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+    茶笺
+  </div>
+  <div class="tab-item" data-module="warehouse" onclick="switchModule('warehouse')">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><path d="M12 12v4"/></svg>
+    茶仓
+  </div>
+  <div class="tab-item" data-module="growth" onclick="switchModule('growth')">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+    成长
+  </div>
+  <div class="tab-item" data-module="friends" onclick="switchModule('friends')">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+    雅集
+  </div>
+  <div class="tab-item" data-module="orders" onclick="switchModule('orders')">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+    订单
+  </div>
+  <div class="tab-item" data-module="settings" onclick="switchModule('settings')">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.68 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    设置
+  </div>
+</div>
+
+<!-- Modals Overlay -->
+<div id="modalOverlay" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:1500; align-items:center; justify-content:center;">
+  <div id="modalContent" style="background:var(--card-bg); border-radius:12px; padding:24px; max-width:500px; width:90%; max-height:80vh; overflow-y:auto; box-shadow:0 8px 32px rgba(0,0,0,0.3);"></div>
+</div>
+
+<!-- SCRIPTS -->
+<script>
+/* ============================
+   Custom Cursor
+   ============================ */
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX - 4 + 'px';
+  cursor.style.top = mouseY - 4 + 'px';
+});
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.15;
+  ringY += (mouseY - ringY) * 0.15;
+  cursorRing.style.left = ringX - 16 + 'px';
+  cursorRing.style.top = ringY - 16 + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+document.querySelectorAll('.tea-card, .card, .btn, .nav-item, .sub-tab, .avatar-wrap, a, button, [onclick]').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); cursorRing.classList.add('hover'); });
+  el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); cursorRing.classList.remove('hover'); });
+});
+
+/* ============================
+   Auth & Init
+   ============================ */
+function checkLogin() {
+  const loginUser = localStorage.getItem('loginUser');
+  if (!loginUser) {
+    location.href = 'login_mccy.html';
+    return null;
+  }
+  try { return JSON.parse(loginUser); } catch(e) { return null; }
+}
+const currentUser = checkLogin();
+
+function logout() {
+  localStorage.removeItem('loginUser');
+  location.href = 'login_mccy.html';
+}
+
+/* ============================
+   Data Helpers
+   ============================ */
+function getData(key, def) {
+  try {
+    const v = localStorage.getItem('teaSpace_' + key);
+    return v ? JSON.parse(v) : def;
+  } catch(e) { return def; }
+}
+function setData(key, val) {
+  localStorage.setItem('teaSpace_' + key, JSON.stringify(val));
+}
+
+/* ============================
+   UI Helpers
+   ============================ */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function switchModule(mod) {
+  document.querySelectorAll('.module').forEach(el => el.classList.remove('active'));
+  document.getElementById('mod-' + mod).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.module === mod));
+  document.querySelectorAll('.tab-item').forEach(el => el.classList.toggle('active', el.dataset.module === mod));
+  if (mod === 'home') renderHome();
+  if (mod === 'teaNotes') renderTeaNotes();
+  if (mod === 'warehouse') { renderTeaCollection(); renderTeaWare(); renderCalendar(); }
+  if (mod === 'growth') { renderProgress(); renderBookList(); renderVideos(); }
+  if (mod === 'friends') { renderGatherings(); renderPosts(); renderFriendList(); }
+  if (mod === 'orders') { renderPurchaseRecords(); renderTeaBookings(); renderTravelPlans(); renderCourses(); renderLivestreamBookings(); renderDonationRecords(); renderAdoptionRecords(); renderCommunityJoins(); renderExhibitCollect(); }
+  if (mod === 'settings') renderSettings();
+  setTimeout(observeElements, 100);
+}
+
+function switchSubTab(module, sub) {
+  const modEl = document.getElementById('mod-' + module);
+  modEl.querySelectorAll('.sub-tab').forEach(el => el.classList.remove('active'));
+  modEl.querySelectorAll('.sub-content').forEach(el => { el.style.display = 'none'; el.classList.remove('active'); });
+  event.target.classList.add('active');
+  const subEl = document.getElementById('sub-' + sub);
+  subEl.style.display = 'block';
+  subEl.classList.add('active');
+}
+
+function openModal(html) {
+  document.getElementById('modalContent').innerHTML = html + '<div style="text-align:right;margin-top:16px;"><button class="btn btn-secondary" onclick="closeModal()">取消</button></div>';
+  document.getElementById('modalOverlay').style.display = 'flex';
+}
+function closeModal() {
+  document.getElementById('modalOverlay').style.display = 'none';
+}
+document.getElementById('modalOverlay').addEventListener('click', e => { if(e.target.id === 'modalOverlay') closeModal(); });
+
+/* ============================
+   Module 1: Home
+   ============================ */
+function getLevel(days) {
+  if (days < 30) return '寻茶客';
+  if (days < 180) return '品茗家';
+  return '茶道师';
+}
+
+function renderHome() {
+  if (!currentUser) return;
+  const reg = currentUser.regTime ? new Date(currentUser.regTime) : new Date();
+  const days = Math.floor((Date.now() - reg.getTime()) / 86400000);
+  const level = getLevel(days);
+  const firstChar = (currentUser.username || '茶').charAt(0);
+  const userId = currentUser.id || currentUser.phone || currentUser.email || currentUser.username;
+  document.getElementById('sidebarName').textContent = currentUser.username || '茶人';
+  document.getElementById('sidebarLevel').textContent = level;
+  document.getElementById('homeName').textContent = currentUser.username || '茶人';
+  document.getElementById('teaAge').textContent = days;
+  document.getElementById('homeLevel').textContent = level;
+  document.getElementById('homeSeal').textContent = currentUser.username + '之印';
+  document.getElementById('statTeaNote').textContent = (getData('teaNotes', [])).length;
+  document.getElementById('statTea').textContent = (getData('teaCollection', [])).length;
+  document.getElementById('statWare').textContent = (getData('teaWare', [])).length;
+  document.getElementById('statBook').textContent = (getData('bookList', [])).length;
+  document.getElementById('statGathering').textContent = (getData('gatherings', [])).length;
+  // donation & adoption stats
+  let donations = [], adoptions = [];
+  try { donations = JSON.parse(localStorage.getItem('donations_mccy') || '[]'); } catch(e) {}
+  try { adoptions = JSON.parse(localStorage.getItem('adoptions_mccy') || '[]'); } catch(e) {}
+  document.getElementById('statDonation').textContent = donations.filter(r => r.userId === userId).length;
+  document.getElementById('statAdoption').textContent = adoptions.filter(r => r.userId === userId).length;
+  let communityJoins = [];
+  try { communityJoins = JSON.parse(localStorage.getItem('teaSpace_communityJoins') || '[]'); } catch(e) {}
+  document.getElementById('statCommunity').textContent = communityJoins.length;
+  let exhibitCollect = [];
+  try { exhibitCollect = JSON.parse(localStorage.getItem('exhibition_collected_mccy') || '[]'); } catch(e) {}
+  document.getElementById('statExhibit').textContent = exhibitCollect.length;
+  let follows = [];
+  try { follows = JSON.parse(localStorage.getItem('teaSpace_follows') || '[]'); } catch(e) {}
+  document.getElementById('statFollows').textContent = follows.length;
+  let points = 0;
+  try { points = Number(JSON.parse(localStorage.getItem('chayushe_points_v5') || '0')); } catch(e) {}
+  document.getElementById('statPoints').textContent = points;
+  let courseProgress = {};
+  try { courseProgress = JSON.parse(localStorage.getItem('courseProgress_mccy') || '{}'); } catch(e) {}
+  document.getElementById('statCourseProgress').textContent = Object.values(courseProgress).filter(v => v === true).length;
+  loadAvatar(firstChar);
+  renderMoodHistory();
+}
+
+function saveMood() {
+  const input = document.getElementById('moodInput');
+  const text = input.value.trim();
+  if (!text) return showToast('请输入心境内容');
+  const moods = getData('mood', []);
+  moods.unshift({ text, time: new Date().toLocaleString('zh-CN') });
+  if (moods.length > 20) moods.pop();
+  setData('mood', moods);
+  input.value = '';
+  renderMoodHistory();
+  showToast('心境已记录');
+}
+
+function renderMoodHistory() {
+  const moods = getData('mood', []);
+  const container = document.getElementById('moodHistory');
+  if (!moods.length) { container.innerHTML = '<div style="color:#999;font-size:12px;">暂无记录</div>'; return; }
+  container.innerHTML = moods.map(m => `
+    <div style="padding:10px 0; border-bottom:1px dashed var(--border); font-size:13px; color:var(--text);">
+      <div style="color:var(--shiqing); font-size:11px; margin-bottom:4px;">${m.time}</div>
+      ${m.text}
+    </div>
+  `).join('');
+}
+
+/* ============================
+   Module: Tea Notes (茶笺收藏)
+   ============================ */
+function renderTeaNotes() {
+  const notes = getData('teaNotes', []);
+  const grid = document.getElementById('teaNotesGrid');
+  if (!notes.length) {
+    grid.innerHTML = '<div style="color:#999;font-size:13px; grid-column:1/-1;">暂无收藏茶笺，前往<a href="solar-terms_mccy.html" style="color:var(--daiqing);text-decoration:underline;">节气茶笺</a>页面获取今日茶笺并收藏。</div>';
+    return;
+  }
+  grid.innerHTML = notes.map((n, i) => `
+    <div class="card" style="border-left:4px solid ${n.color||'var(--daiqing)'};">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+        <div style="font-size:16px; font-weight:600; color:var(--daiqing);">${n.termName}茶笺</div>
+        <span style="font-size:11px; color:#999;">${n.date}</span>
+      </div>
+      <div style="font-size:12px; color:var(--shiqing); margin-bottom:6px;">${n.season}季 · ${n.weather}</div>
+      <div style="font-size:13px; color:var(--text); line-height:1.6; margin-bottom:10px;">${n.desc ? n.desc.substring(0, 60) + '...' : ''}</div>
+      <div style="margin-bottom:10px;">
+        <span style="font-size:11px; color:var(--shiqing);">推荐茶品：</span>
+        ${(n.teas||[]).map(t => `<span class="tag">${t.name}</span>`).join('')}
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-sm" onclick="viewTeaNoteDetail(${i})">查看详情</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteTeaNote(${i})">删除</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function viewTeaNoteDetail(idx) {
+  const notes = getData('teaNotes', []);
+  const n = notes[idx];
+  if (!n) return;
+  openModal(`
+    <div style="font-size:17px; font-weight:600; color:var(--daiqing); margin-bottom:12px;">${n.termName}茶笺</div>
+    <div style="font-size:13px; color:var(--shiqing); line-height:1.8;">
+      <div>日期：${n.date}</div>
+      <div>季节：${n.season}</div>
+      <div>气候：${n.weather}</div>
+      <div style="margin-top:8px; padding:10px; background:rgba(0,0,0,0.03); border-radius:6px;">${n.desc}</div>
+      <div style="margin-top:10px;">
+        <div style="font-weight:600; margin-bottom:6px;">推荐茶品：</div>
+        ${(n.teas||[]).map(t => `
+          <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+            <span style="font-size:16px;">${t.icon||'🍵'}</span>
+            <span>${t.name} · ${t.type||''}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `);
+}
+
+function deleteTeaNote(idx) {
+  if (!confirm('确定删除此茶笺？')) return;
+  const notes = getData('teaNotes', []);
+  notes.splice(idx, 1);
+  setData('teaNotes', notes);
+  renderTeaNotes();
+  showToast('茶笺已删除');
+}
+
+/* ============================
+   Module 2: Warehouse - Tea Collection
+   ============================ */
+let teaEditId = null;
+function renderTeaCollection() {
+  const teas = getData('teaCollection', []);
+  const grid = document.getElementById('teaCollectionGrid');
+  if (!teas.length) { grid.innerHTML = '<div style="color:#999;font-size:13px;">暂无藏茶，点击上方按钮添加。</div>'; return; }
+  grid.innerHTML = teas.map((t,i) => `
+    <div class="card tea-card" onclick="toggleTeaDetail(this, ${i})">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--shiqing)" stroke-width="1.5"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75"/></svg>
+        <div style="font-size:15px; font-weight:600; color:var(--daiqing);">${t.name}</div>
+      </div>
+      <div style="font-size:12px; color:var(--shiqing); margin-top:4px;">${t.year} · ${t.origin}</div>
+      <div style="margin-top:6px;">${(t.tags||[]).map(tag => `<span class="tag">${tag}</span>`).join('')}</div>
+      <div class="tea-card-detail" id="teaDetail-${i}">
+        <div style="border-top:1px dashed var(--border); padding-top:10px; font-size:13px; color:var(--shiqing); line-height:1.8;">
+          <div>品鉴笔记：${t.note || '暂无笔记'}</div>
+          ${t.color ? `<div style="margin-top:6px;">茶汤色泽：<span style="display:inline-block;width:40px;height:16px;border-radius:4px;background:${t.color};vertical-align:middle;box-shadow:inset 0 0 3px rgba(0,0,0,0.1);"></span></div>` : ''}
+          <div style="margin-top:8px; display:flex; gap:8px;">
+            <button class="btn btn-sm" onclick="event.stopPropagation(); editTea(${i})">编辑</button>
+            <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteTea(${i})">删除</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleTeaDetail(el, idx) {
+  const detail = document.getElementById('teaDetail-' + idx);
+  const wasOpen = detail.classList.contains('open');
+  document.querySelectorAll('.tea-card-detail.open').forEach(d => d.classList.remove('open'));
+  if (!wasOpen) detail.classList.add('open');
+}
+
+function showTeaDetail(idx) {
+  const teas = getData('teaCollection', []);
+  const t = teas[idx];
+  if (!t) return;
+  openModal(`
+    <div style="font-size:17px; font-weight:600; color:var(--daiqing); margin-bottom:12px;">${t.name}</div>
+    <div style="font-size:13px; color:var(--shiqing); line-height:1.8;">
+      <div>年份：${t.year}</div>
+      <div>产地：${t.origin}</div>
+      <div>品类：${(t.tags||[]).join('、')}</div>
+      <div style="margin-top:10px;">品鉴笔记：</div>
+      <div style="background:rgba(255,255,255,0.5); padding:10px; border-radius:6px; margin-top:4px;">${t.note || '暂无笔记'}</div>
+      <div style="margin-top:10px;">茶汤色泽：</div>
+      <div style="width:60px; height:60px; border-radius:8px; background:${t.color || '#ccc'}; margin-top:4px; box-shadow:inset 0 0 4px rgba(0,0,0,0.1);"></div>
+    </div>
+    <div style="margin-top:16px; display:flex; gap:8px;">
+      <button class="btn btn-sm" onclick="editTea(${idx})">编辑</button>
+      <button class="btn btn-sm btn-danger" onclick="deleteTea(${idx})">删除</button>
+    </div>
+  `);
+}
+
+function openTeaModal() { teaEditId = null; showTeaForm(); }
+function editTea(idx) { teaEditId = idx; closeModal(); setTimeout(() => showTeaForm(idx), 200); }
+
+function showTeaForm(idx) {
+  const teas = getData('teaCollection', []);
+  const t = idx !== undefined && idx !== null ? teas[idx] : {};
+  openModal(`
+    <div style="font-size:16px; font-weight:600; color:var(--daiqing); margin-bottom:16px;">${idx !== null && idx !== undefined ? '编辑' : '新增'}藏茶</div>
+    <input id="teaName" placeholder="茶品名称" value="${t.name||''}" style="width:100%; margin-bottom:10px;">
+    <input id="teaYear" placeholder="年份" value="${t.year||''}" style="width:100%; margin-bottom:10px;">
+    <input id="teaOrigin" placeholder="产地" value="${t.origin||''}" style="width:100%; margin-bottom:10px;">
+    <input id="teaTags" placeholder="品类标签，用空格分隔" value="${(t.tags||[]).join(' ')}" style="width:100%; margin-bottom:10px;">
+    <input id="teaColor" placeholder="茶汤颜色 (如 #d4a574)" value="${t.color||''}" style="width:100%; margin-bottom:10px;">
+    <textarea id="teaNote" placeholder="品鉴笔记" style="width:100%;">${t.note||''}</textarea>
+    <div style="margin-top:12px; text-align:right;">
+      <button class="btn" onclick="saveTea()">保存</button>
+    </div>
+  `);
+}
+
+function saveTea() {
+  const name = document.getElementById('teaName').value.trim();
+  const year = document.getElementById('teaYear').value.trim();
+  const origin = document.getElementById('teaOrigin').value.trim();
+  if (!name || !year || !origin) return showToast('请填写完整信息');
+  const teas = getData('teaCollection', []);
+  const obj = {
+    name, year, origin,
+    tags: document.getElementById('teaTags').value.trim().split(/\s+/).filter(Boolean),
+    color: document.getElementById('teaColor').value.trim(),
+    note: document.getElementById('teaNote').value.trim()
+  };
+  if (teaEditId !== null) teas[teaEditId] = obj;
+  else teas.push(obj);
+  setData('teaCollection', teas);
+  closeModal();
+  renderTeaCollection();
+  showToast('藏茶已保存');
+}
+
+function deleteTea(idx) {
+  if (!confirm('确定删除此茶品？')) return;
+  const teas = getData('teaCollection', []);
+  teas.splice(idx, 1);
+  setData('teaCollection', teas);
+  closeModal();
+  renderTeaCollection();
+  showToast('已删除');
+}
+
+/* ============================
+   Module 2: Warehouse - Tea Ware
+   ============================ */
+let wareEditId = null;
+function renderTeaWare() {
+  const wares = getData('teaWare', []);
+  const grid = document.getElementById('teaWareGrid');
+  if (!wares.length) { grid.innerHTML = '<div style="color:#999;font-size:13px;">暂无茶具，点击上方按钮添加。</div>'; return; }
+  grid.innerHTML = wares.map((w,i) => `
+    <div class="card" style="cursor:pointer;" onclick="showWareDetail(${i})">
+      ${w.image ? `<div style="width:100%; height:120px; margin-bottom:10px; border-radius:6px; overflow:hidden;"><img src="${w.image}" style="width:100%; height:100%; object-fit:cover;" alt="${w.name}"></div>` : ''}
+      <div style="font-size:15px; font-weight:600; color:var(--daiqing); margin-bottom:6px;">${w.name}</div>
+      <div style="font-size:12px; color:var(--shiqing); margin-bottom:4px;">${w.type}</div>
+      <div style="font-size:11px; color:#999;">购入：${w.buyDate}</div>
+    </div>
+  `).join('');
+}
+
+function showWareDetail(idx) {
+  const wares = getData('teaWare', []);
+  const w = wares[idx];
+  openModal(`
+    <div style="font-size:17px; font-weight:600; color:var(--daiqing); margin-bottom:12px;">${w.name}</div>
+    ${w.image ? `<div style="width:100%; height:160px; border-radius:8px; overflow:hidden; margin-bottom:12px;"><img src="${w.image}" style="width:100%; height:100%; object-fit:cover;" alt="${w.name}"></div>` : `<div style="width:100%; height:140px; background:linear-gradient(135deg, #e8e0d4, #d4c8b8); border-radius:8px; margin-bottom:12px; display:flex; align-items:center; justify-content:center; color:var(--shiqing); font-size:13px;">茶具高清图占位</div>`}
+    <div style="font-size:13px; color:var(--shiqing); line-height:1.8;">
+      <div>类型：${w.type}</div>
+      <div>购入时间：${w.buyDate}</div>
+      ${w.source ? `<div>来源：${w.source === 'teaware' ? '茶器美学馆' : w.source}</div>` : ''}
+    </div>
+    <div style="margin-top:12px;">
+      <div style="font-size:13px; color:var(--daiqing); margin-bottom:6px;">开壶/养壶记录</div>
+      <div id="wareRecordList">
+        ${(w.records||[]).map(r => `<div style="font-size:12px; padding:4px 0; border-bottom:1px dashed var(--border);">${r}</div>`).join('') || '<div style="color:#999;font-size:12px;">暂无记录</div>'}
+      </div>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <input id="newRecord" placeholder="新增记录" style="flex:1;">
+        <button class="btn btn-sm" onclick="addWareRecord(${idx})">添加</button>
+      </div>
+    </div>
+    <div style="margin-top:16px; display:flex; gap:8px;">
+      <button class="btn btn-sm" onclick="editWare(${idx})">编辑</button>
+      <button class="btn btn-sm btn-danger" onclick="deleteWare(${idx})">删除</button>
+    </div>
+  `);
+}
+
+function addWareRecord(idx) {
+  const input = document.getElementById('newRecord');
+  const val = input.value.trim();
+  if (!val) return;
+  const wares = getData('teaWare', []);
+  if (!wares[idx].records) wares[idx].records = [];
+  wares[idx].records.push(new Date().toLocaleDateString('zh-CN') + ' ' + val);
+  setData('teaWare', wares);
+  showWareDetail(idx);
+  showToast('记录已添加');
+}
+
+function openWareModal() { wareEditId = null; showWareForm(); }
+function editWare(idx) { wareEditId = idx; closeModal(); setTimeout(() => showWareForm(idx), 200); }
+
+function showWareForm(idx) {
+  const wares = getData('teaWare', []);
+  const w = idx !== undefined && idx !== null ? wares[idx] : {};
+  openModal(`
+    <div style="font-size:16px; font-weight:600; color:var(--daiqing); margin-bottom:16px;">${idx !== null && idx !== undefined ? '编辑' : '新增'}茶具</div>
+    <input id="wareName" placeholder="茶具名称" value="${w.name||''}" style="width:100%; margin-bottom:10px;">
+    <input id="wareType" placeholder="类型（如紫砂壶、盖碗）" value="${w.type||''}" style="width:100%; margin-bottom:10px;">
+    <input id="wareBuyDate" placeholder="购入时间" value="${w.buyDate||''}" style="width:100%; margin-bottom:10px;">
+    <div style="margin-top:12px; text-align:right;">
+      <button class="btn" onclick="saveWare()">保存</button>
+    </div>
+  `);
+}
+
+function saveWare() {
+  const name = document.getElementById('wareName').value.trim();
+  const type = document.getElementById('wareType').value.trim();
+  const buyDate = document.getElementById('wareBuyDate').value.trim();
+  if (!name || !type) return showToast('请填写完整信息');
+  const wares = getData('teaWare', []);
+  const obj = { name, type, buyDate: buyDate || new Date().toLocaleDateString('zh-CN'), records: wares[wareEditId]?.records || [] };
+  if (wareEditId !== null) wares[wareEditId] = obj;
+  else wares.push(obj);
+  setData('teaWare', wares);
+  closeModal();
+  renderTeaWare();
+  showToast('茶具已保存');
+}
+
+function deleteWare(idx) {
+  if (!confirm('确定删除此茶具？')) return;
+  const wares = getData('teaWare', []);
+  wares.splice(idx, 1);
+  setData('teaWare', wares);
+  closeModal();
+  renderTeaWare();
+  showToast('已删除');
+}
+
+/* ============================
+   Module 2: Warehouse - Calendar
+   ============================ */
+let calYear = new Date().getFullYear(), calMonth = new Date().getMonth();
+const teaColors = { '绿茶':'#81B29A', '红茶':'#E76F51', '乌龙':'#3a4f5f', '白茶':'#999999', '普洱':'#5a4a3a', '花茶':'#c48aaa' };
+
+function renderCalendar() {
+  document.getElementById('calendarTitle').textContent = `${calYear}年${calMonth+1}月`;
+  const container = document.getElementById('calendarTimeline');
+  const daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
+  const records = getData('teaCalendar', {});
+  let html = '';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const key = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const recs = records[key] || [];
+    const hasTea = recs.length > 0;
+    const isToday = (calYear === new Date().getFullYear() && calMonth === new Date().getMonth() && d === new Date().getDate());
+    const dayNames = ['日','一','二','三','四','五','六'];
+    const dayOfWeek = new Date(calYear, calMonth, d).getDay();
+    const teaInfo = hasTea ? recs.map(r => `<span style="color:${teaColors[r.type]||'#ccc'};">${r.type}${r.note ? ' '+r.note : ''}</span>`).join('，') : '';
+    const dotColor = hasTea ? teaColors[recs[0].type] || '#ccc' : '';
+    html += `<div class="tea-timeline-item ${hasTea?'has-tea':''}" style="${hasTea?'--dot-color:'+dotColor+';':''}" ${hasTea?`onclick="openCalendarDay('${key}')"`:''}>
+      <span style="color:${isToday?'var(--accent)':'var(--daiqing)'}; font-weight:${isToday?'600':'400'};">${calMonth+1}月${d}日 周${dayNames[dayOfWeek]}</span>
+      ${hasTea ? `<span style="margin-left:8px; font-size:11px; color:var(--shiqing);">${recs.map(r=>`<span style="display:inline-block;width:6px;height:6px;border-radius:0 50% 50% 50%;transform:rotate(45deg);background:${teaColors[r.type]||'#ccc'};margin:0 1px;"></span>`).join('')}</span>` : ''}
+      ${hasTea ? `<div class="tea-timeline-tooltip">${teaInfo}</div>` : ''}
+    </div>`;
+  }
+  container.innerHTML = html;
+}
+
+function changeMonth(delta) {
+  calMonth += delta;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCalendar();
+}
+
+function openCalendarDay(key) {
+  const records = getData('teaCalendar', {});
+  const recs = records[key] || [];
+  openModal(`
+    <div style="font-size:16px; font-weight:600; color:var(--daiqing); margin-bottom:12px;">${key} 饮茶记录</div>
+    <div id="dayRecords">
+      ${recs.length ? recs.map((r,i) => `
+        <div style="padding:8px 0; border-bottom:1px dashed var(--border); font-size:13px;">
+          <span class="tag" style="background:${teaColors[r.type]||'#ccc'}; color:#fff;">${r.type}</span>
+          ${r.note || ''}
+          <span style="color:#999; font-size:11px; cursor:pointer; margin-left:8px;" onclick="deleteCalendarRecord('${key}',${i})">删除</span>
+        </div>
+      `).join('') : '<div style="color:#999;font-size:12px;">当日无记录</div>'}
+    </div>
+    <div style="margin-top:12px; display:flex; gap:8px;">
+      <select id="calTeaType" style="flex:1;">
+        <option>绿茶</option><option>红茶</option><option>乌龙</option><option>白茶</option><option>普洱</option><option>花茶</option>
+      </select>
+      <input id="calNote" placeholder="备注" style="flex:2;">
+      <button class="btn btn-sm" onclick="addCalendarRecord('${key}')">添加</button>
+    </div>
+  `);
+}
+
+function addCalendarRecord(key) {
+  const type = document.getElementById('calTeaType').value;
+  const note = document.getElementById('calNote').value.trim();
+  const records = getData('teaCalendar', {});
+  if (!records[key]) records[key] = [];
+  records[key].push({ type, note });
+  setData('teaCalendar', records);
+  openCalendarDay(key);
+  renderCalendar();
+  showToast('记录已添加');
+}
+
+function deleteCalendarRecord(key, idx) {
+  const records = getData('teaCalendar', {});
+  if (records[key]) { records[key].splice(idx, 1); if (!records[key].length) delete records[key]; }
+  setData('teaCalendar', records);
+  openCalendarDay(key);
+  renderCalendar();
+  showToast('已删除');
+}
+
+/* ============================
+   Module 3: Growth - Progress
+   ============================ */
+const defaultProgress = [
+  { id:'tang', title:'唐代煎茶', desc:'陆羽《茶经》，炙茶、碾茶、罗茶、煮水、投茶、分茶', done:false },
+  { id:'song', title:'宋代点茶', desc:'蔡襄《茶录》，炙茶、碾茶、罗茶、候汤、熁盏、点茶', done:false },
+  { id:'ming', title:'明代泡茶', desc:'朱权《茶谱》，废团茶兴散茶，紫砂壶泡法', done:false },
+  { id:'modern', title:'现代茶艺', desc:'功夫茶、盖碗泡法、茶道表演与品茗礼仪', done:false }
+];
+
+function renderProgress() {
+  let prog = getData('progress', null);
+  if (!prog) { prog = defaultProgress; setData('progress', prog); }
+  const container = document.getElementById('progressTimeline');
+  const doneCount = prog.filter(p => p.done).length;
+  const totalCount = prog.length;
+  const waterPercent = totalCount > 0 ? doneCount / totalCount : 0;
+  const waterHeight = Math.round(waterPercent * 48);
+  const waterY = 85 - waterHeight;
+
+  const stageIcons = ['唐','宋','明','今'];
+
+  container.innerHTML = `
+    <div style="text-align:center; margin-bottom:24px;">
+      <svg viewBox="0 0 100 100" width="120" height="120">
+        <path d="M25 35 Q20 70 35 85 L65 85 Q80 70 75 35 Z" fill="none" stroke="var(--daiqing)" stroke-width="2"/>
+        <path d="M30 35 Q50 25 70 35" fill="none" stroke="var(--daiqing)" stroke-width="2"/>
+        <circle cx="50" cy="28" r="4" fill="var(--daiqing)"/>
+        <path d="M25 50 Q10 45 8 55 Q10 65 25 60" fill="none" stroke="var(--daiqing)" stroke-width="2"/>
+        <path d="M75 45 Q90 50 90 60 Q90 70 75 65" fill="none" stroke="var(--daiqing)" stroke-width="2"/>
+        <clipPath id="potClip"><path d="M26 36 Q21 70 36 84 L64 84 Q79 70 74 36 Z"/></clipPath>
+        <rect id="waterLevel" x="20" y="${waterY}" width="60" height="${waterHeight}" fill="rgba(129,178,154,0.4)" clip-path="url(#potClip)">
+          <animate attributeName="y" values="${waterY};${waterY-2};${waterY}" dur="3s" repeatCount="indefinite"/>
+        </rect>
+      </svg>
+      <div style="font-size:13px; color:var(--shiqing); margin-top:8px;">茶道进阶 ${doneCount}/${totalCount}</div>
+    </div>
+    <div style="display:flex; justify-content:center; gap:24px; flex-wrap:wrap;">
+      ${prog.map((p,i) => `
+        <div style="text-align:center; cursor:pointer;" onclick="toggleProgress(${i})">
+          <div class="jade-badge ${p.done?'unlocked':''}" style="${!p.done?'opacity:0.4;filter:grayscale(0.8);':''}">
+            ${stageIcons[i]}
+          </div>
+          <div style="font-size:12px; color:${p.done?'var(--daiqing)':'#999'}; margin-top:6px; font-weight:${p.done?'600':'400'};">${p.title}</div>
+          <div style="font-size:11px; color:${p.done?'#5a8a5a':'#bbb'}; margin-top:2px;">${p.done?'已完成':'未开始'}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div style="margin-top:20px;">
+      ${prog.map((p,i) => `
+        <div style="padding:10px 0; border-bottom:1px dashed var(--border); font-size:12px; color:var(--shiqing); line-height:1.6;">
+          <span style="font-weight:600; color:var(--daiqing);">${p.title}</span>：${p.desc}
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function toggleProgress(idx) {
+  const prog = getData('progress', defaultProgress);
+  prog[idx].done = !prog[idx].done;
+  setData('progress', prog);
+  renderProgress();
+  showToast(prog[idx].done ? '恭喜完成此阶段！' : '已重置状态');
+}
+
+/* ============================
+   Module 3: Growth - Book List
+   ============================ */
+let bookEditId = null;
+function renderBookList() {
+  const books = getData('bookList', []);
+  const grid = document.getElementById('bookListGrid');
+  if (!books.length) { grid.innerHTML = '<div style="color:#999;font-size:13px;">暂无书目，点击上方按钮添加。</div>'; return; }
+  grid.innerHTML = books.map((b,i) => `
+    <div class="card">
+      <div style="width:100%; height:100px; background:linear-gradient(135deg, #e8e0d4, #d4c8b8); border-radius:6px; margin-bottom:10px; display:flex; align-items:center; justify-content:center; color:var(--shiqing); font-size:13px;">封面占位</div>
+      <div style="font-size:14px; font-weight:600; color:var(--daiqing);">${b.title}</div>
+      <div style="font-size:12px; color:var(--shiqing); margin-bottom:8px;">${b.author}</div>
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <input type="range" min="0" max="100" value="${b.progress||0}" style="flex:1;" onchange="updateBookProgress(${i},this.value)">
+        <span style="font-size:12px; color:var(--shiqing); min-width:36px;">${b.progress||0}%</span>
+      </div>
+      <textarea placeholder="读书笔记" style="width:100%; font-size:12px; min-height:50px;" onblur="saveBookNote(${i},this.value)">${b.note||''}</textarea>
+      <div style="text-align:right; margin-top:8px;">
+        <button class="btn btn-sm btn-danger" onclick="deleteBook(${i})">删除</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openBookModal() {
+  openModal(`
+    <div style="font-size:16px; font-weight:600; color:var(--daiqing); margin-bottom:16px;">新增书目</div>
+    <input id="bookTitle" placeholder="书名" style="width:100%; margin-bottom:10px;">
+    <input id="bookAuthor" placeholder="作者" style="width:100%; margin-bottom:10px;">
+    <div style="margin-top:12px; text-align:right;">
+      <button class="btn" onclick="saveBook()">保存</button>
+    </div>
+  `);
+}
+
+function saveBook() {
+  const title = document.getElementById('bookTitle').value.trim();
+  const author = document.getElementById('bookAuthor').value.trim();
+  if (!title) return showToast('请输入书名');
+  const books = getData('bookList', []);
+  books.push({ title, author, progress: 0, note: '' });
+  setData('bookList', books);
+  closeModal();
+  renderBookList();
+  showToast('书目已添加');
+}
+
+function updateBookProgress(idx, val) {
+  const books = getData('bookList', []);
+  books[idx].progress = parseInt(val);
+  setData('bookList', books);
+  renderBookList();
+}
+
+function saveBookNote(idx, val) {
+  const books = getData('bookList', []);
+  books[idx].note = val;
+  setData('bookList', books);
+}
+
+function deleteBook(idx) {
+  if (!confirm('确定删除此书目？')) return;
+  const books = getData('bookList', []);
+  books.splice(idx, 1);
+  setData('bookList', books);
+  renderBookList();
+  showToast('已删除');
+}
+
+/* ============================
+   Module 3: Growth - Videos
+   ============================ */
+function renderVideos() {
+  const videos = getData('videos', []);
+  const grid = document.getElementById('videosGrid');
+  if (!videos.length) { grid.innerHTML = '<div style="color:#999;font-size:13px;">暂无视频，点击上方按钮添加。</div>'; return; }
+  grid.innerHTML = videos.map((v,i) => `
+    <div class="card">
+      <div style="width:100%; height:110px; background:linear-gradient(135deg, #3a4f5f, #5a7a8a); border-radius:6px; margin-bottom:10px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px;">视频缩略图</div>
+      <div style="font-size:14px; font-weight:600; color:var(--daiqing);">${v.title}</div>
+      <div style="font-size:12px; color:var(--shiqing); margin-bottom:8px;">${v.duration || '未知时长'}</div>
+      <div style="font-size:11px; color:#999; word-break:break-all; margin-bottom:8px;">${v.url}</div>
+      <button class="btn btn-sm btn-danger" onclick="deleteVideo(${i})">删除</button>
+    </div>
+  `).join('');
+}
+
+function openVideoModal() {
+  openModal(`
+    <div style="font-size:16px; font-weight:600; color:var(--daiqing); margin-bottom:16px;">添加视频</div>
+    <input id="videoTitle" placeholder="视频标题" style="width:100%; margin-bottom:10px;">
+    <input id="videoUrl" placeholder="视频链接" style="width:100%; margin-bottom:10px;">
+    <input id="videoDuration" placeholder="时长（如 12:34）" style="width:100%; margin-bottom:10px;">
+    <div style="margin-top:12px; text-align:right;">
+      <button class="btn" onclick="saveVideo()">保存</button>
+    </div>
+  `);
+}
+
+function saveVideo() {
+  const title = document.getElementById('videoTitle').value.trim();
+  const url = document.getElementById('videoUrl').value.trim();
+  if (!title || !url) return showToast('请填写完整信息');
+  const videos = getData('videos', []);
+  videos.push({ title, url, duration: document.getElementById('videoDuration').value.trim() });
+  setData('videos', videos);
+  closeModal();
+  renderVideos();
+  showToast('视频已添加');
+}
+
+function deleteVideo(idx) {
+  if (!confirm('确定删除此视频？')) return;
+  const videos = getData('videos', []);
+  videos.splice(idx, 1);
+  setData('videos', videos);
+  renderVideos();
+  showToast('已删除');
+}
+
+/* ============================
+   Module 4: Friends - Gatherings
+   ============================ */
+let gatheringEditId = null;
+function renderGatherings() {
+  const list = getData('gatherings', []);
+  const grid = document.getElementById('gatheringsGrid');
+  if (!list.length) { grid.innerHTML = '<div style="color:#999;font-size:13px;">暂无茶会记录，点击上方按钮添加。</div>'; return; }
+  grid.innerHTML = list.map((g,i) => `
+    <div class="card">
+      <div style="font-size:15px; font-weight:600; color:var(--daiqing); margin-bottom:6px;">${g.title}</div>
+      <div style="font-size:12px; color:var(--shiqing); margin-bottom:4px;">${g.time} · ${g.location}</div>
+      <div style="font-size:12px; color:var(--text); margin-bottom:6px;">参与人数：${g.people || 0}人</div>
+      <div style="font-size:11px; color:#999; margin-bottom:10px;">茶单：${(g.menu||[]).join('、')}</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-sm" onclick="editGathering(${i})">编辑</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteGathering(${i})">删除</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openGatheringModal() { gatheringEditId = null; showGatheringForm(); }
+function editGathering(idx) { gatheringEditId = idx; showGatheringForm(idx); }
+
+function showGatheringForm(idx) {
+  const list = getData('gatherings', []);
+  const g = idx !== undefined && idx !== null ? list[idx] : {};
+  openModal(`
+    <div style="font-size:16px; font-weight:600; color:var(--daiqing); margin-bottom:16px;">${idx !== null && idx !== undefined ? '编辑' : '发起'}茶会</div>
+    <input id="gTitle" placeholder="主题" value="${g.title||''}" style="width:100%; margin-bottom:10px;">
+    <input id="gTime" placeholder="时间" value="${g.time||''}" style="width:100%; margin-bottom:10px;">
+    <input id="gLocation" placeholder="地点" value="${g.location||''}" style="width:100%; margin-bottom:10px;">
+    <input id="gPeople" placeholder="参与人数" value="${g.people||''}" style="width:100%; margin-bottom:10px;">
+    <input id="gMenu" placeholder="茶单（用空格分隔）" value="${(g.menu||[]).join(' ')}" style="width:100%; margin-bottom:10px;">
+    <div style="margin-top:12px; text-align:right;">
+      <button class="btn" onclick="saveGathering()">保存</button>
+    </div>
+  `);
+}
+
+function saveGathering() {
+  const title = document.getElementById('gTitle').value.trim();
+  if (!title) return showToast('请输入主题');
+  const list = getData('gatherings', []);
+  const obj = {
+    title, time: document.getElementById('gTime').value.trim(),
+    location: document.getElementById('gLocation').value.trim(),
+    people: parseInt(document.getElementById('gPeople').value) || 0,
+    menu: document.getElementById('gMenu').value.trim().split(/\s+/).filter(Boolean)
+  };
+  if (gatheringEditId !== null) list[gatheringEditId] = obj;
+  else list.push(obj);
+  setData('gatherings', list);
+  closeModal();
+  renderGatherings();
+  showToast('茶会已保存');
+}
+
+function deleteGathering(idx) {
+  if (!confirm('确定删除此茶会？')) return;
+  const list = getData('gatherings', []);
+  list.splice(idx, 1);
+  setData('gatherings', list);
+  renderGatherings();
+  showToast('已删除');
+}
+
+/* ============================
+   Module 4: Friends - Posts
+   ============================ */
+function renderPosts() {
+  const posts = getData('posts', []);
+  const container = document.getElementById('postsList');
+  if (!posts.length) { container.innerHTML = '<div style="color:#999;font-size:13px;">暂无茶语，点击上方按钮发布。</div>'; return; }
+  container.innerHTML = posts.map((p,i) => `
+    <div class="card" style="margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div style="font-size:15px; font-weight:600; color:var(--daiqing);">${p.title}</div>
+        <span style="font-size:11px; color:#999;">${p.time}</span>
+      </div>
+      <div style="font-size:13px; color:var(--shiqing); margin:8px 0; line-height:1.6;">${p.summary}</div>
+      <div style="display:flex; gap:12px; font-size:12px; color:#999;">
+        <span style="cursor:pointer;" onclick="likePost(${i})">点赞 ${p.likes||0}</span>
+        <span style="cursor:pointer; color:#b04a3a;" onclick="deletePost(${i})">删除</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openPostModal() {
+  openModal(`
+    <div style="font-size:16px; font-weight:600; color:var(--daiqing); margin-bottom:16px;">发布茶语</div>
+    <input id="postTitle" placeholder="标题" style="width:100%; margin-bottom:10px;">
+    <textarea id="postSummary" placeholder="内容摘要" style="width:100%; min-height:80px;"></textarea>
+    <div style="margin-top:12px; text-align:right;">
+      <button class="btn" onclick="savePost()">发布</button>
+    </div>
+  `);
+}
+
+function savePost() {
+  const title = document.getElementById('postTitle').value.trim();
+  const summary = document.getElementById('postSummary').value.trim();
+  if (!title || !summary) return showToast('请填写完整信息');
+  const posts = getData('posts', []);
+  posts.unshift({ title, summary, time: new Date().toLocaleString('zh-CN'), likes: 0 });
+  setData('posts', posts);
+  closeModal();
+  renderPosts();
+  showToast('茶语已发布');
+}
+
+function likePost(idx) {
+  const posts = getData('posts', []);
+  posts[idx].likes = (posts[idx].likes || 0) + 1;
+  setData('posts', posts);
+  renderPosts();
+}
+
+function deletePost(idx) {
+  if (!confirm('确定删除此茶语？')) return;
+  const posts = getData('posts', []);
+  posts.splice(idx, 1);
+  setData('posts', posts);
+  renderPosts();
+  showToast('已删除');
+}
+
+/* ============================
+   Module 4: Friends - Friend List
+   ============================ */
+function renderFriendList() {
+  const friends = getData('friends', [
+    { name:'林茶客', teaAge:365, followed:false },
+    { name:'张茗人', teaAge:720, followed:true },
+    { name:'王雅士', teaAge:90, followed:false },
+    { name:'赵清友', teaAge:180, followed:true },
+  ]);
+  setData('friends', friends);
+  const grid = document.getElementById('friendListGrid');
+  grid.innerHTML = friends.map((f,i) => `
+    <div class="card" style="text-align:center;">
+      <div class="avatar" style="width:56px;height:56px;font-size:26px;margin:0 auto 10px;">${f.name.charAt(0)}</div>
+      <div style="font-size:14px; font-weight:600; color:var(--daiqing);">${f.name}</div>
+      <div style="font-size:12px; color:var(--shiqing); margin-bottom:10px;">茶龄 ${f.teaAge} 天</div>
+      <button class="btn btn-sm ${f.followed?'btn-secondary':''}" onclick="toggleFollow(${i})">${f.followed?'已关注':'关注'}</button>
+    </div>
+  `).join('');
+}
+
+function toggleFollow(idx) {
+  const friends = getData('friends', []);
+  friends[idx].followed = !friends[idx].followed;
+  setData('friends', friends);
+  renderFriendList();
+  showToast(friends[idx].followed ? '已关注' : '已取消关注');
+}
+
+/* ============================
+   Module 5: Settings
+   ============================ */
+const teaTypes = ['绿茶','红茶','乌龙','白茶','普洱','花茶'];
+const flavors = ['回甘','醇厚','清香','浓烈','顺滑'];
+
+function renderSettings() {
+  if (!currentUser) return;
+  document.getElementById('settingName').textContent = currentUser.username || '';
+  document.getElementById('settingPhone').textContent = currentUser.phone || '';
+  document.getElementById('settingRegTime').textContent = currentUser.regTime || '';
+  const taste = getData('taste', { teaTypes:[], flavors:[] });
+  document.getElementById('tasteTeaType').innerHTML = teaTypes.map(t => `
+    <label style="display:flex; align-items:center; gap:4px; font-size:13px; cursor:pointer; padding:4px 10px; border-radius:4px; background:${taste.teaTypes.includes(t)?'rgba(90,122,138,0.15)':'rgba(0,0,0,0.03)'}; color:${taste.teaTypes.includes(t)?'var(--daiqing)':'#666'};">
+      <input type="checkbox" value="${t}" ${taste.teaTypes.includes(t)?'checked':''} onchange="updateTasteTeaType(this)" style="width:auto;"> ${t}
+    </label>
+  `).join('');
+  document.getElementById('tasteFlavor').innerHTML = flavors.map(f => `
+    <label style="display:flex; align-items:center; gap:4px; font-size:13px; cursor:pointer; padding:4px 10px; border-radius:4px; background:${taste.flavors.includes(f)?'rgba(90,122,138,0.15)':'rgba(0,0,0,0.03)'}; color:${taste.flavors.includes(f)?'var(--daiqing)':'#666'};">
+      <input type="checkbox" value="${f}" ${taste.flavors.includes(f)?'checked':''} onchange="updateTasteFlavor(this)" style="width:auto;"> ${f}
+    </label>
+  `).join('');
+  const priv = getData('privacy', { public:false, gathering:true, newtea:false });
+  document.getElementById('sw-public').classList.toggle('on', priv.public);
+  document.getElementById('sw-gathering').classList.toggle('on', priv.gathering);
+  document.getElementById('sw-newtea').classList.toggle('on', priv.newtea);
+  const theme = getData('theme', 'default');
+  document.body.setAttribute('data-theme', theme === 'default' ? '' : theme);
+}
+
+let tempTaste = getData('taste', { teaTypes:[], flavors:[] });
+function updateTasteTeaType(cb) {
+  if (cb.checked) tempTaste.teaTypes.push(cb.value);
+  else tempTaste.teaTypes = tempTaste.teaTypes.filter(t => t !== cb.value);
+}
+function updateTasteFlavor(cb) {
+  if (cb.checked) tempTaste.flavors.push(cb.value);
+  else tempTaste.flavors = tempTaste.flavors.filter(f => f !== cb.value);
+}
+function saveTaste() {
+  setData('taste', tempTaste);
+  showToast('偏好已保存');
+}
+
+function setTheme(theme) {
+  document.body.setAttribute('data-theme', theme === 'default' ? '' : theme);
+  setData('theme', theme);
+  showToast('主题已切换');
+}
+
+let tempPrivacy = getData('privacy', { public:false, gathering:true, newtea:false });
+function toggleSwitch(key) {
+  tempPrivacy[key] = !tempPrivacy[key];
+  document.getElementById('sw-' + key).classList.toggle('on', tempPrivacy[key]);
+}
+function savePrivacy() {
+  setData('privacy', tempPrivacy);
+  showToast('隐私设置已保存');
+}
+
+function changeUsername() {
+  const newName = document.getElementById('newUsername').value.trim();
+  if (!newName) return showToast('请输入新用户名');
+  if (!/^[a-zA-Z0-9]{4,16}$/.test(newName)) return showToast('用户名需为4-16位字母或数字');
+
+  const loginUserRaw = localStorage.getItem('loginUser');
+  if (!loginUserRaw) return showToast('未找到登录用户');
+  let loginUser;
+  try { loginUser = JSON.parse(loginUserRaw); } catch(e) { return showToast('用户数据异常'); }
+  const oldName = loginUser.username;
+  if (oldName === newName) return showToast('新用户名与当前相同');
+
+  // 检查新用户名是否已被其他用户占用
+  let userList = JSON.parse(localStorage.getItem('userList') || '[]');
+  const exists = userList.some(u => u.username === newName && u.username !== oldName);
+  if (exists) return showToast('该用户名已被占用');
+
+  // 更新登录用户
+  loginUser.username = newName;
+  localStorage.setItem('loginUser', JSON.stringify(loginUser));
+  localStorage.setItem('currentUser_mccy', JSON.stringify(loginUser));
+
+  // 更新用户列表
+  const userIdx = userList.findIndex(u => u.username === oldName);
+  if (userIdx !== -1) {
+    userList[userIdx].username = newName;
+    localStorage.setItem('userList', JSON.stringify(userList));
+  }
+
+  // 更新 saveUser（记住密码）
+  const saveUser = localStorage.getItem('saveUser');
+  if (saveUser) {
+    try {
+      const su = JSON.parse(saveUser);
+      if (su.name === oldName) {
+        su.name = newName;
+        localStorage.setItem('saveUser', JSON.stringify(su));
+      }
+    } catch(e) {}
+  }
+
+  // 更新 tea-space 当前用户对象
+  if (currentUser) currentUser.username = newName;
+
+  // 更新页面显示
+  const firstChar = newName.charAt(0);
+  document.getElementById('sidebarName').textContent = newName;
+  document.getElementById('sidebarLevel').textContent = getLevel(document.getElementById('teaAge').textContent);
+  document.getElementById('homeName').textContent = newName;
+  document.getElementById('homeSeal').textContent = newName + '之印';
+  document.getElementById('settingName').textContent = newName;
+  document.getElementById('newUsername').value = '';
+  loadAvatar(firstChar);
+
+  // 触发跨页面同步
+  localStorage.setItem('teaSpace_usernameChanged', JSON.stringify({ username: newName, oldName, time: Date.now() }));
+  showToast('用户名已更新，所有页面将同步');
+}
+
+/* --- 显示偏好 --- */
+function setFontSize(size) {
+  const sizeMap = { small: '12px', default: '14px', large: '16px' };
+  const labelMap = { small: '小', default: '默认', large: '大' };
+  document.documentElement.style.fontSize = sizeMap[size] || '14px';
+  localStorage.setItem('teaSpace_fontSize', size);
+  document.getElementById('fontSizeLabel').textContent = '当前：' + labelMap[size];
+  showToast('字体大小已切换');
+}
+
+function setGridCols(n) {
+  const grid = document.querySelector('#mod-home .card [style*="grid-template-columns"]');
+  if (grid) grid.style.gridTemplateColumns = 'repeat(' + n + ',1fr)';
+  localStorage.setItem('teaSpace_gridCols', n);
+  document.getElementById('gridColsLabel').textContent = '当前：' + n + '列';
+  showToast('卡片列数已切换');
+}
+
+function clearMoodHistory() {
+  if (!confirm('确定清空所有心境记录？此操作不可撤销。')) return;
+  setData('mood', []);
+  renderMoodHistory();
+  showToast('心境记录已清空');
+}
+
+function clearClickData() {
+  if (!confirm('确定清空所有点击行为数据？')) return;
+  try {
+    localStorage.removeItem('teaSpace_clicks');
+    localStorage.setItem('teaSpace_clickData', '[]');
+  } catch(e) {}
+  showToast('点击数据已清空');
+}
+
+function clearAllMyData() {
+  if (!confirm('确定重置全部个人数据？\n\n包括：藏茶、茶具、茶笺、茶会、茶语、好友、心境、口味偏好、购买记录、预约等。\n\n此操作不可撤销！')) return;
+  if (!confirm('再次确认：真的要清空吗？')) return;
+  const keys = ['teaCollection','teaWare','teaCalendar','progress','bookList','videos','gatherings','posts','friends','mood','taste','theme','privacy','purchaseRecords','livestreamBookings','teaNotes','teaTravelPlans_mccy','teaSpace_teaWare'];
+  keys.forEach(k => localStorage.removeItem('teaSpace_' + k));
+  keys.forEach(k => localStorage.removeItem(k));
+  localStorage.removeItem('teaSpace_avatar');
+  localStorage.removeItem('teaSpace_clicks');
+  localStorage.removeItem('teaSpace_clickData');
+  localStorage.removeItem('teaSpace_fontSize');
+  localStorage.removeItem('teaSpace_gridCols');
+  showToast('全部数据已重置，即将刷新');
+  setTimeout(() => location.reload(), 1500);
+}
+
+function exportData() {
+  const keys = ['teaCollection','teaWare','teaCalendar','progress','bookList','videos','gatherings','posts','friends','mood','taste','theme','privacy','purchaseRecords','livestreamBookings','teaNotes'];
+  const data = {};
+  keys.forEach(k => { data[k] = getData(k, null); });
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'tea-space-data.json';
+  a.click();
+  showToast('数据已导出');
+}
+
+function importData(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      Object.keys(data).forEach(k => { if (data[k] !== null) setData(k, data[k]); });
+      showToast('数据已导入，刷新页面生效');
+      setTimeout(() => location.reload(), 1200);
+    } catch(err) { showToast('导入失败，文件格式错误'); }
+  };
+  reader.readAsText(file);
+  input.value = '';
+}
+
+/* ============================
+   Avatar Upload
+   ============================ */
+function triggerAvatarUpload() {
+  document.getElementById('avatarInput').click();
+}
+function handleAvatarUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    localStorage.setItem('teaSpace_avatar', e.target.result);
+    const firstChar = (currentUser?.username || '茶').charAt(0);
+    loadAvatar(firstChar);
+    showToast('头像已更新');
+  };
+  reader.readAsDataURL(file);
+  input.value = '';
+}
+function loadAvatar(firstChar) {
+  const avatarData = localStorage.getItem('teaSpace_avatar');
+  const sidebarAvatar = document.getElementById('sidebarAvatar');
+  const homeAvatar = document.getElementById('homeAvatar');
+  if (avatarData) {
+    sidebarAvatar.innerHTML = `<img src="${avatarData}" alt="avatar">`;
+    homeAvatar.innerHTML = `<img src="${avatarData}" alt="avatar">`;
+  } else {
+    sidebarAvatar.textContent = firstChar;
+    homeAvatar.textContent = firstChar;
+  }
+}
+
+/* ============================
+   Module: Orders & Bookings
+   ============================ */
+function renderPurchaseRecords() {
+  const records = getData('purchaseRecords', []);
+  const grid = document.getElementById('purchaseGrid');
+  if (!records.length) { grid.innerHTML = '<div style="color:#999;font-size:13px;">暂无购买记录，点击上方按钮添加。</div>'; return; }
+  grid.innerHTML = records.map((r, i) => `
+    <div class="card">
+      <div style="font-size:15px; font-weight:600; color:var(--daiqing); margin-bottom:6px;">${r.name}</div>
+      <div style="font-size:13px; color:var(--shiqing); margin-bottom:4px;">金额：¥${r.price}</div>
+      <div style="font-size:12px; margin-bottom:6px;">
+        <span class="tag ${r.status==='已支付'?'tag-green':(r.status==='待支付'?'tag-red':'tag-blue')}">${r.status}</span>
+        <span class="tag tag-gray">${r.type}</span>
+      </div>
+      <div style="font-size:11px; color:#999; margin-bottom:10px;">购买时间：${r.time}</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-sm btn-danger" onclick="deletePurchaseRecord(${i})">删除</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+let purchaseEditId = null;
+function openPurchaseModal() {
+  purchaseEditId = null;
+  openModal(`
+    <div style="font-size:16px; font-weight:600; color:var(--daiqing); margin-bottom:16px;">新增购买记录</div>
+    <input id="pName" placeholder="产品名称" style="width:100%; margin-bottom:10px;">
+    <input id="pPrice" placeholder="金额（元）" style="width:100%; margin-bottom:10px;">
+    <select id="pStatus" style="width:100%; margin-bottom:10px;">
+      <option value="已支付">已支付</option>
+      <option value="待支付">待支付</option>
+      <option value="学习中">学习中</option>
+    </select>
+    <input id="pType" placeholder="类型（如 course / tea / ware）" style="width:100%; margin-bottom:10px;">
+    <div style="margin-top:12px; text-align:right;">
+      <button class="btn" onclick="savePurchaseRecord()">保存</button>
+    </div>
+  `);
+}
+function savePurchaseRecord() {
+  const name = document.getElementById('pName').value.trim();
+  const price = document.getElementById('pPrice').value.trim();
+  const status = document.getElementById('pStatus').value;
+  const type = document.getElementById('pType').value.trim() || '其他';
+  if (!name || !price) return showToast('请填写完整信息');
+  const records = getData('purchaseRecords', []);
+  records.unshift({ name, price, status, type, time: new Date().toLocaleString('zh-CN'), progress: 0 });
+  setData('purchaseRecords', records);
+  closeModal();
+  renderPurchaseRecords();
+  renderCourses();
+  showToast('记录已添加');
+}
+function deletePurchaseRecord(idx) {
+  if (!confirm('确定删除此记录？')) return;
+  const records = getData('purchaseRecords', []);
+  records.splice(idx, 1);
+  setData('purchaseRecords', records);
+  renderPurchaseRecords();
+  renderCourses();
+  showToast('已删除');
+}
+
+function renderCourses() {
+  const records = getData('purchaseRecords', []).filter(r => r.type === 'course');
+  const grid = document.getElementById('coursesGrid');
+  if (!records.length) { grid.innerHTML = '<div style="color:#999;font-size:13px;">暂无课程记录，请在"购买记录"中添加类型为 course 的记录。</div>'; return; }
+  grid.innerHTML = records.map((r, i) => `
+    <div class="card">
+      <div style="font-size:15px; font-weight:600; color:var(--daiqing); margin-bottom:6px;">${r.name}</div>
+      <div style="font-size:13px; color:var(--shiqing); margin-bottom:4px;">价格：¥${r.price}</div>
+      <div style="font-size:11px; color:#999; margin-bottom:8px;">购买时间：${r.time}</div>
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+        <span style="font-size:12px; white-space:nowrap;">学习进度</span>
+        <input type="range" min="0" max="100" value="${r.progress||0}" style="flex:1;" onchange="updateCourseProgress(${i},this.value)">
+        <span style="font-size:12px; color:var(--shiqing); min-width:36px;">${r.progress||0}%</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-sm btn-danger" onclick="deleteCourseRecord(${i})">删除</button>
+      </div>
+    </div>
+  `).join('');
+}
+function updateCourseProgress(idx, val) {
+  const records = getData('purchaseRecords', []);
+  const courseIndices = records.map((r, i) => r.type === 'course' ? i : -1).filter(i => i !== -1);
+  const realIdx = courseIndices[idx];
+  if (realIdx === undefined) return;
+  records[realIdx].progress = parseInt(val);
+  setData('purchaseRecords', records);
+  renderCourses();
+  showToast('进度已更新');
+}
+function deleteCourseRecord(idx) {
+  if (!confirm('确定删除此课程？')) return;
+  const records = getData('purchaseRecords', []);
+  const courseIndices = records.map((r, i) => r.type === 'course' ? i : -1).filter(i => i !== -1);
+  const realIdx = courseIndices[idx];
+  if (realIdx === undefined) return;
+  records.splice(realIdx, 1);
+  setData('purchaseRecords', records);
+  renderCourses();
+  renderPurchaseRecords();
+  showToast('已删除');
+}
+
+function renderLivestreamBookings() {
+  const bookings = getData('livestreamBookings', []);
+  const grid = document.getElementById('livestreamGrid');
+  if (!bookings.length) { grid.innerHTML = '<div style="color:#999;font-size:13px;">暂无直播预约，点击上方按钮添加。</div>'; return; }
+  grid.innerHTML = bookings.map((b, i) => `
+    <div class="card">
+      <div style="font-size:15px; font-weight:600; color:var(--daiqing); margin-bottom:6px;">${b.title}</div>
+      <div style="font-size:13px; color:var(--shiqing); margin-bottom:4px;">主播：${b.host}</div>
+      <div style="font-size:12px; color:var(--text); margin-bottom:4px;">直播时间：${b.time}</div>
+      <div style="font-size:11px; color:#999; margin-bottom:10px;">预约时间：${b.bookedAt}</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-sm btn-danger" onclick="cancelLivestreamBooking(${i})">取消预约</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderDonationRecords() {
+  const grid = document.getElementById('donationsGrid');
+  if (!grid) return;
+  let allRecords = [];
+  try {
+    allRecords = JSON.parse(localStorage.getItem('donations_mccy') || '[]');
+  } catch(e) { allRecords = []; }
+  const userId = currentUser ? (currentUser.id || currentUser.phone || currentUser.email || currentUser.username) : '';
+  const records = userId ? allRecords.filter(r => r.userId === userId) : allRecords;
+  if (!records.length) {
+    grid.innerHTML = '<div style="color:#999;font-size:13px;grid-column:1/-1;text-align:center;padding:32px 0;">暂无捐赠记录。<br><a href="fund_mccy.html" style="color:var(--accent);text-decoration:underline;">去捐赠</a></div>';
+    return;
+  }
+  const total = records.reduce((sum, r) => sum + (parseInt(r.amount) || 0), 0);
+  let html = '<div style="grid-column:1/-1; margin-bottom:12px; font-size:14px; color:var(--shiqing);">累计捐赠：<strong style="color:var(--accent); font-size:18px;">¥' + total.toLocaleString() + '</strong></div>';
+  html += records.map((r, i) => `
+    <div class="card" style="border-left:3px solid var(--accent);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div style="font-size:15px;font-weight:600;color:var(--daiqing);">爱心捐赠</div>
+        <span style="font-size:11px;padding:2px 8px;border-radius:10px;background:#3a7d5a22;color:#3a7d5a;border:1px solid #3a7d5a44;">${r.status || '已完成'}</span>
+      </div>
+      <div style="font-size:20px;font-weight:700;color:var(--accent);margin-bottom:8px;">¥${(parseInt(r.amount)||0).toLocaleString()}</div>
+      <div style="font-size:13px;color:var(--shiqing);margin-bottom:4px;">捐赠人：${r.donorName || r.name || '-'}</div>
+      ${r.message ? `<div style="font-size:12px;color:var(--text);margin-bottom:8px;background:rgba(0,0,0,0.03);padding:6px 10px;border-radius:4px;">留言：${r.message}</div>` : ''}
+      <div style="font-size:11px;color:#bbb;margin-top:6px;border-top:1px solid rgba(0,0,0,0.05);padding-top:6px;">捐赠时间：${r.createTime || '-'}</div>
+    </div>
+  `).join('');
+  grid.innerHTML = html;
+}
+
+function renderAdoptionRecords() {
+  const grid = document.getElementById('adoptionsGrid');
+  if (!grid) return;
+  let allRecords = [];
+  try {
+    allRecords = JSON.parse(localStorage.getItem('adoptions_mccy') || '[]');
+  } catch(e) { allRecords = []; }
+  const userId = currentUser ? (currentUser.id || currentUser.phone || currentUser.email || currentUser.username) : '';
+  const records = userId ? allRecords.filter(r => r.userId === userId) : allRecords;
+  if (!records.length) {
+    grid.innerHTML = '<div style="color:#999;font-size:13px;grid-column:1/-1;text-align:center;padding:32px 0;">暂无认养记录。<br><a href="adopt_mccy.html" style="color:var(--accent);text-decoration:underline;">去认养</a></div>';
+    return;
+  }
+  grid.innerHTML = records.map((r, i) => `
+    <div class="card" style="border-left:3px solid #5a7a9e;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div style="font-size:15px;font-weight:600;color:var(--daiqing);">${r.treeName || '古茶树认养'}</div>
+        <span style="font-size:11px;padding:2px 8px;border-radius:10px;background:#5a7a9e22;color:#5a7a9e;border:1px solid #5a7a9e44;">${r.status || '待确认'}</span>
+      </div>
+      <div style="font-size:13px;color:var(--shiqing);margin-bottom:4px;">认养人：${r.name || '-'}</div>
+      <div style="font-size:13px;color:var(--shiqing);margin-bottom:4px;">认养期限：${r.duration || '-'}</div>
+      <div style="font-size:13px;color:var(--shiqing);margin-bottom:4px;">联系电话：${r.phone || '-'}</div>
+      ${r.message ? `<div style="font-size:12px;color:var(--text);margin-bottom:8px;background:rgba(0,0,0,0.03);padding:6px 10px;border-radius:4px;">寄语：${r.message}</div>` : ''}
+      <div style="font-size:11px;color:#bbb;margin-top:6px;border-top:1px solid rgba(0,0,0,0.05);padding-top:6px;">申请时间：${r.createTime || '-'}</div>
+    </div>
+  `).join('');
+}
+
+function renderCommunityJoins() {
+  const grid = document.getElementById('communityGrid');
+  if (!grid) return;
+  let joins = [];
+  try {
+    joins = JSON.parse(localStorage.getItem('teaSpace_communityJoins') || '[]');
+  } catch(e) { joins = []; }
+  if (!joins.length) {
+    grid.innerHTML = '<div style="color:#999;font-size:13px;grid-column:1/-1;text-align:center;padding:32px 0;">暂无社区参与记录。<br><a href="tea-interview_mccy.html" style="color:var(--accent);text-decoration:underline;">去参与</a></div>';
+    return;
+  }
+  const typeMap = { friends: '茶友圈', create: '非遗共创', events: '雅集活动' };
+  const typeColorMap = { friends: '#6b8e6b', create: '#c8a96e', events: '#8b5a3c' };
+  const typeIconMap = { friends: 'fa-users', create: 'fa-paintbrush', events: 'fa-calendar-days' };
+  grid.innerHTML = joins.map((j, i) => `
+    <div class="card" style="border-left:3px solid ${typeColorMap[j.type] || '#999'};">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div style="font-size:15px;font-weight:600;color:var(--daiqing);">${j.title || typeMap[j.type] || '社区参与'}</div>
+        <span style="font-size:11px;padding:2px 8px;border-radius:10px;background:${typeColorMap[j.type] || '#999'}22;color:${typeColorMap[j.type] || '#999'};border:1px solid ${typeColorMap[j.type] || '#999'}44;">已加入</span>
+      </div>
+      <div style="font-size:13px;color:var(--shiqing);margin-bottom:4px;"><i class="fa-solid ${typeIconMap[j.type] || 'fa-circle'}" style="margin-right:6px;"></i>${typeMap[j.type] || j.type}</div>
+      <div style="font-size:11px;color:#bbb;margin-top:6px;border-top:1px solid rgba(0,0,0,0.05);padding-top:6px;">加入时间：${j.joinedAt || '-'}</div>
+    </div>
+  `).join('');
+}
+
+function renderTeaBookings() {
+  const grid = document.getElementById('teaBookingsGrid');
+  if (!grid) return;
+  let bookings = [];
+  try {
+    bookings = JSON.parse(localStorage.getItem('bookings_mccy') || '[]');
+  } catch(e) { bookings = []; }
+
+  // 筛选当前用户的预约
+  const userId = currentUser ? (currentUser.id || currentUser.phone || currentUser.email || currentUser.username) : '';
+  const myBookings = userId
+    ? bookings.filter(b => b.userId === userId || b.userName === currentUser.username || b.userName === currentUser.nickname)
+    : bookings;
+
+  if (!myBookings.length) {
+    grid.innerHTML = '<div style="color:#999;font-size:13px;grid-column:1/-1;text-align:center;padding:32px 0;">暂无茶席预约记录。<br><a href="booking_mccy.html" style="color:var(--accent);text-decoration:underline;">去预约</a></div>';
+    return;
+  }
+
+  const statusMap = { confirmed: '已确认', cancelled: '已取消', completed: '已完成' };
+  const statusColorMap = { confirmed: '#3a7d5a', cancelled: '#999', completed: '#5a7a9e' };
+  const locationMap = { room1: '东馆一楼 · 静心茶室', room2: '东馆二楼 · 听雨茶室', room3: '西馆三楼 · 观山茶室' };
+
+  grid.innerHTML = myBookings.sort((a, b) => b.createdAt - a.createdAt).map((b, i) => {
+    const status = statusMap[b.status] || b.status || '未知';
+    const statusColor = statusColorMap[b.status] || '#999';
+    const location = locationMap[b.roomId] || (b.roomName || '未知茶室');
+    const createdDate = b.createdAt ? new Date(b.createdAt).toLocaleString('zh-CN') : '';
+    return `
+    <div class="card" style="border-left:3px solid ${statusColor};">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div style="font-size:15px;font-weight:600;color:var(--daiqing);">${b.roomName || '茶席预约'}</div>
+        <span style="font-size:11px;padding:2px 8px;border-radius:10px;background:${statusColor}22;color:${statusColor};border:1px solid ${statusColor}44;">${status}</span>
+      </div>
+      <div style="font-size:13px;color:var(--shiqing);margin-bottom:6px;">
+        <span style="display:inline-block;width:16px;text-align:center;">&#128197;</span> 预约日期：<strong style="color:var(--daiqing);">${b.date || '未选择'}</strong>
+      </div>
+      <div style="font-size:13px;color:var(--shiqing);margin-bottom:6px;">
+        <span style="display:inline-block;width:16px;text-align:center;">&#128205;</span> 地点：${location}
+      </div>
+      <div style="font-size:13px;color:var(--shiqing);margin-bottom:6px;">
+        <span style="display:inline-block;width:16px;text-align:center;">&#128176;</span> 价格：${b.price || 0}元/时
+      </div>
+      ${createdDate ? `<div style="font-size:11px;color:#bbb;margin-top:8px;border-top:1px solid rgba(0,0,0,0.05);padding-top:6px;">预约时间：${createdDate}</div>` : ''}
+      ${b.status === 'confirmed' ? `<div style="margin-top:10px;"><button class="btn btn-sm btn-danger" onclick="cancelTeaBooking('${b.id}')">取消预约</button></div>` : ''}
+    </div>
+  `}).join('');
+}
+
+function cancelTeaBooking(bookingId) {
+  if (!confirm('确定取消此茶席预约？')) return;
+  try {
+    let bookings = JSON.parse(localStorage.getItem('bookings_mccy') || '[]');
+    const idx = bookings.findIndex(b => b.id === bookingId);
+    if (idx !== -1) {
+      bookings[idx].status = 'cancelled';
+      localStorage.setItem('bookings_mccy', JSON.stringify(bookings));
+      renderTeaBookings();
+      showToast('预约已取消');
+    }
+  } catch(e) {
+    showToast('操作失败');
+  }
+}
+
+/* ============================
+   茶旅行程
+   ============================ */
+function renderTravelPlans() {
+  const grid = document.getElementById('travelPlansGrid');
+  if (!grid) return;
+  let plans = [];
+  try {
+    plans = JSON.parse(localStorage.getItem('teaTravelPlans_mccy') || '[]');
+  } catch(e) { plans = []; }
+
+  if (!plans.length) {
+    grid.innerHTML = '<div style="color:#999;font-size:13px;grid-column:1/-1;text-align:center;padding:32px 0;">暂无保存的茶旅行程。<br><a href="travel-planner_mccy.html" style="color:var(--accent);text-decoration:underline;">去规划</a></div>';
+    return;
+  }
+
+  const keyColors = {
+    longjing: '#6b8e6b',
+    wuyi: '#8b5a3c',
+    puer: '#5a4a3a',
+    tieguanyin: '#5a7a8a',
+    fuding: '#7a8a6a',
+    qimen: '#9a5a4a'
+  };
+  const keyIcons = {
+    longjing: '&#127807;',
+    wuyi: '&#127798;',
+    puer: '&#127809;',
+    tieguanyin: '&#127861;',
+    fuding: '&#9729;&#65039;',
+    qimen: '&#127862;'
+  };
+
+  grid.innerHTML = plans.map((plan, i) => {
+    const color = keyColors[plan.key] || 'var(--accent)';
+    const icon = keyIcons[plan.key] || '&#128205;';
+    let daysHtml = '';
+    if (plan.days && plan.days.length) {
+      daysHtml = plan.days.map((day, di) => {
+        let blocksHtml = day.blocks ? day.blocks.map(b =>
+          `<div style="font-size:12px;color:var(--shiqing);margin-bottom:4px;padding-left:12px;border-left:2px solid ${color}33;">
+            <strong style="color:${color};font-size:11px;">${b.time}</strong> ${b.content}
+          </div>`
+        ).join('') : '';
+        return `<div style="margin-bottom:8px;">
+          <div style="font-size:13px;font-weight:600;color:${color};margin-bottom:4px;">D${di+1} · ${day.title}</div>
+          ${blocksHtml}
+        </div>`;
+      }).join('');
+    }
+    return `
+    <div class="card" style="border-left:3px solid ${color};">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div style="font-size:15px;font-weight:600;color:var(--daiqing);">${icon} ${plan.title}</div>
+      </div>
+      <div style="font-size:12px;color:var(--shiqing);margin-bottom:10px;font-style:italic;">${plan.intro || ''}</div>
+      <div style="max-height:300px;overflow-y:auto;margin-bottom:10px;">
+        ${daysHtml}
+      </div>
+      <div style="font-size:11px;color:#bbb;border-top:1px solid rgba(0,0,0,0.05);padding-top:8px;display:flex;justify-content:space-between;align-items:center;">
+        <span>保存于：${plan.savedAt || '未知'}</span>
+        <button class="btn btn-sm" style="background:#e74c3c;color:#fff;border:none;" onclick="removeTravelPlan(${i})">删除行程</button>
+      </div>
+    </div>
+  `}).join('');
+}
+
+function removeTravelPlan(index) {
+  if (!confirm('确定删除此茶旅行程？')) return;
+  try {
+    let plans = JSON.parse(localStorage.getItem('teaTravelPlans_mccy') || '[]');
+    plans.splice(index, 1);
+    localStorage.setItem('teaTravelPlans_mccy', JSON.stringify(plans));
+    renderTravelPlans();
+    showToast('行程已删除');
+  } catch(e) {
+    showToast('操作失败');
+  }
+}
+
+/* ============================
+   展厅收藏
+   ============================ */
+function renderExhibitCollect() {
+  const grid = document.getElementById('exhibitCollectGrid');
+  if (!grid) return;
+  let collected = [];
+  try { collected = JSON.parse(localStorage.getItem('exhibition_collected_mccy') || '[]'); } catch(e) {}
+  if (!collected.length) {
+    grid.innerHTML = '<div style="color:#999;font-size:13px;grid-column:1/-1;text-align:center;padding:32px 0;">暂无展厅收藏。<br><a href="exhibition_mccy.html" style="color:var(--accent);text-decoration:underline;">去展厅浏览</a></div>';
+    return;
+  }
+  const sceneNames = { 'tea-culture': '茶文化', 'tea-drama': '茶戏剧', 'tea-ritual': '茶礼仪' };
+  grid.innerHTML = collected.map((key, i) => {
+    const parts = key.split(':');
+    const scene = parts[0] || '未知展区';
+    const idx = parseInt(parts[1] || '0');
+    return `
+    <div class="card" style="border-left:3px solid var(--accent);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div style="font-size:15px;font-weight:600;color:var(--daiqing);">展厅藏品</div>
+        <span style="font-size:11px;padding:2px 8px;border-radius:10px;background:var(--accent)22;color:var(--accent);border:1px solid var(--accent)44;">已收藏</span>
+      </div>
+      <div style="font-size:13px;color:var(--shiqing);margin-bottom:4px;">展区：${sceneNames[scene] || scene}</div>
+      <div style="font-size:13px;color:var(--shiqing);margin-bottom:4px;">编号：第 ${idx + 1} 号展品</div>
+      <div style="margin-top:10px;"><button class="btn btn-sm btn-danger" onclick="deleteExhibitCollect(${i})">移除收藏</button></div>
+    </div>
+  `;
+  }).join('');
+}
+
+function deleteExhibitCollect(idx) {
+  if (!confirm('确定移除此展厅收藏？')) return;
+  let collected = [];
+  try { collected = JSON.parse(localStorage.getItem('exhibition_collected_mccy') || '[]'); } catch(e) {}
+  collected.splice(idx, 1);
+  localStorage.setItem('exhibition_collected_mccy', JSON.stringify(collected));
+  renderExhibitCollect();
+  document.getElementById('statExhibit').textContent = collected.length;
+  showToast('已移除');
+}
+
+function openLivestreamModal() {
+  openModal(`
+    <div style="font-size:16px; font-weight:600; color:var(--daiqing); margin-bottom:16px;">新增直播预约</div>
+    <input id="lsTitle" placeholder="直播标题" style="width:100%; margin-bottom:10px;">
+    <input id="lsTime" placeholder="直播时间" style="width:100%; margin-bottom:10px;">
+    <input id="lsHost" placeholder="主播名称" style="width:100%; margin-bottom:10px;">
+    <div style="margin-top:12px; text-align:right;">
+      <button class="btn" onclick="saveLivestreamBooking()">保存</button>
+    </div>
+  `);
+}
+function saveLivestreamBooking() {
+  const title = document.getElementById('lsTitle').value.trim();
+  const time = document.getElementById('lsTime').value.trim();
+  const host = document.getElementById('lsHost').value.trim();
+  if (!title || !time || !host) return showToast('请填写完整信息');
+  const bookings = getData('livestreamBookings', []);
+  bookings.unshift({ title, time, host, bookedAt: new Date().toLocaleString('zh-CN') });
+  setData('livestreamBookings', bookings);
+  closeModal();
+  renderLivestreamBookings();
+  showToast('预约已添加');
+}
+function cancelLivestreamBooking(idx) {
+  if (!confirm('确定取消此预约？')) return;
+  const bookings = getData('livestreamBookings', []);
+  bookings.splice(idx, 1);
+  setData('livestreamBookings', bookings);
+  renderLivestreamBookings();
+  showToast('已取消预约');
+}
+
+/* ============================
+   Intersection Observer for scroll animations
+   ============================ */
+const scrollObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('revealed');
+    }
+  });
+}, { threshold: 0.1 });
+
+function observeElements() {
+  document.querySelectorAll('.card, .tea-card, .scroll-reveal').forEach(el => {
+    if (!el.classList.contains('scroll-reveal')) {
+      el.classList.add('scroll-reveal');
+    }
+    scrollObserver.observe(el);
+  });
+}
+
+/* ============================
+   Init
+   ============================ */
+document.addEventListener('DOMContentLoaded', () => {
+  if (!currentUser) return;
+  renderHome();
+
+  // Background light orbs
+  (function() {
+    const container = document.getElementById('lightOrbs');
+    for (let i = 0; i < 5; i++) {
+      const orb = document.createElement('div');
+      orb.className = 'light-orb';
+      const size = 150 + Math.random() * 250;
+      orb.style.width = size + 'px';
+      orb.style.height = size + 'px';
+      orb.style.left = Math.random() * 100 + '%';
+      orb.style.top = Math.random() * 100 + '%';
+      orb.style.animationDuration = (15 + Math.random() * 20) + 's';
+      orb.style.animationDelay = (Math.random() * 10) + 's';
+      container.appendChild(orb);
+    }
+  })();
+
+  // Initial observe
+  setTimeout(observeElements, 300);
+});
+</script>
+</body>
+</html>

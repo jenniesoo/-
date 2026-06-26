@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>线上茶席预约 — 茶韵·非遗</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --primary: #5a9e7a;
+      --primary-light: #7bc4a0;
+      --primary-dark: #3d7a5a;
+      --accent: #8fbc8f;
+      --accent-light: #b8d8b8;
+      --amber: #6b9e6b;
+      --paper: #f0f7f2;
+      --paper-dark: #c8e0ce;
+      --muted: #6b8f72;
+      --rule: #c8ddd0;
+      --bg: #f5faf6;
+      --bg-alt: #eaf5ec;
+      --text: #2d4a35;
+      --text-light: #4a7a58;
+      --heading: #2d4a35;
+    }
+
+    body {
+      background-color: var(--bg) !important;
+      color: var(--text) !important;
+    }
+
+    .nav {
+      background: rgba(240, 247, 242, 0.95) !important;
+    }
+
+    .nav a, .nav-logo {
+      color: var(--text) !important;
+    }
+
+    .nav a.active,
+    .nav a:hover {
+      color: var(--primary) !important;
+    }
+
+    .page-header {
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9) !important;
+    }
+
+    .page-header h1 {
+      color: var(--heading) !important;
+    }
+
+    .page-header p {
+      color: var(--text-light) !important;
+    }
+
+    .section-title {
+      color: var(--heading) !important;
+    }
+
+    .section-subtitle {
+      color: var(--muted) !important;
+    }
+
+    .section-divider {
+      background: var(--accent) !important;
+    }
+
+    .card {
+      background: var(--card-bg, #ffffff) !important;
+      border-color: var(--card-border, #d4e8da) !important;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .card.selected {
+      border: 2px solid var(--primary) !important;
+      box-shadow: 0 0 0 3px rgba(90, 158, 122, 0.2);
+    }
+
+    .card-title {
+      color: var(--heading) !important;
+    }
+
+    .card-text {
+      color: var(--text-light) !important;
+    }
+
+    .btn-primary,
+    .btn-confirm-booking {
+      background-color: var(--primary) !important;
+      border-color: var(--primary) !important;
+      color: #fff !important;
+    }
+
+    .btn-primary:hover,
+    .btn-confirm-booking:hover {
+      background-color: var(--primary-dark) !important;
+    }
+
+    .btn-primary:disabled,
+    .btn-confirm-booking:disabled {
+      background-color: #a0c8aa !important;
+      border-color: #a0c8aa !important;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      color: var(--primary) !important;
+      border-color: var(--accent-light) !important;
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--accent-light) !important;
+    }
+
+    .footer {
+      background-color: var(--heading) !important;
+    }
+
+    .footer h4,
+    .footer-brand {
+      color: #ffffff !important;
+    }
+
+    .footer a,
+    .footer p,
+    .footer li {
+      color: #c0dcc8 !important;
+    }
+
+    .footer a:hover {
+      color: #ffffff !important;
+    }
+
+    .footer-bottom {
+      border-color: rgba(255,255,255,0.15) !important;
+      color: #a0c8aa !important;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.5rem;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .calendar-header-cell {
+      text-align: center;
+      padding: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-light) !important;
+      font-weight: 500;
+    }
+
+    .calendar-cell {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: default;
+      transition: all 0.2s;
+      background: transparent;
+      color: #ccc;
+    }
+
+    .calendar-cell.available {
+      background: #d4edda !important;
+      color: var(--text) !important;
+      cursor: pointer;
+    }
+
+    .calendar-cell.available:hover {
+      background: #b8dcc0 !important;
+    }
+
+    .calendar-cell.available.selected {
+      background: var(--primary) !important;
+      color: #fff !important;
+      font-weight: bold;
+    }
+
+    .calendar-cell.booked {
+      background: #e8e8e8 !important;
+      color: #aaa !important;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .calendar-cell.today {
+      border: 2px solid var(--primary) !important;
+    }
+
+    .calendar-cell.past {
+      background: #f5f5f5 !important;
+      color: #bbb !important;
+      cursor: not-allowed;
+    }
+
+    .breadcrumb a {
+      color: var(--primary) !important;
+    }
+
+    .breadcrumb span {
+      color: var(--muted) !important;
+    }
+
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      top: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--heading);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index_mccy.html">首页</a>
+        <span>/</span>
+        <span>预约茶席</span>
+      </div>
+      <h1>线上茶席预约</h1>
+      <p>预约线下茶席体验</p>
+    </div>
+  <div id="navAvatar" style="margin-left:auto; display:flex; align-items:center; gap:6px; cursor:pointer; font-size:13px; color:inherit; text-decoration:none;" onclick="location.href='tea-space.html'" title="我的茶空间"></div>
+  </header>
+
+  <!-- Calendar Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">选择日期</h2>
+      <div class="section-divider"></div>
+      <p class="section-subtitle" id="calendarSubtitle">点击可用日期进行预约</p>
+
+      <div class="reveal" style="max-width:600px;margin:0 auto 3rem;">
+        <div style="text-align:center;margin-bottom:1rem;">
+          <button class="btn btn-ghost btn-sm" id="prevMonth">&lt;</button>
+          <span style="font-family:var(--font-title);font-size:1.2rem;margin:0 1rem;" id="monthLabel">2026年6月</span>
+          <button class="btn btn-ghost btn-sm" id="nextMonth">&gt;</button>
+        </div>
+        <div class="calendar-grid" id="calendarGrid">
+          <!-- JS 动态生成 -->
+        </div>
+        <div style="margin-top:1rem;display:flex;gap:1.5rem;justify-content:center;font-size:0.82rem;color:var(--muted);flex-wrap:wrap;">
+          <span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#d4edda;margin-right:0.3rem;vertical-align:middle;"></span>可预约</span>
+          <span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#e8e8e8;margin-right:0.3rem;vertical-align:middle;text-decoration:line-through;"></span>已约满</span>
+          <span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;border:2px solid var(--primary);margin-right:0.3rem;vertical-align:middle;"></span>今天</span>
+          <span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--primary);margin-right:0.3rem;vertical-align:middle;"></span>已选中</span>
+        </div>
+      </div>
+
+      <!-- Tea Room Selection -->
+      <h2 class="section-title">选择茶室</h2>
+      <div class="section-divider"></div>
+      <p class="section-subtitle">三间风格各异的茶室，供您选择</p>
+
+      <div class="grid-3 reveal">
+        <!-- Room 1 -->
+        <div class="card" data-room="room1" data-name="静心茶室" data-price="288">
+          <div style="height:200px;background:url('image/tea_room_1.jpg') center/cover no-repeat;display:flex;align-items:center;justify-content:center;border-radius:8px 8px 0 0;">
+            <div style="text-align:center;color:rgba(255,255,255,0.95);text-shadow:0 2px 6px rgba(0,0,0,0.5);">
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">静心茶室</div>
+            <div class="card-text">日式枯山水庭院风格，竹帘木榻，适合个人静修或小型茶会。可容纳4人，配有紫砂壶、盖碗等全套茶器。</div>
+            <div style="margin-top:0.75rem;font-size:0.82rem;color:var(--muted);">
+              &#128205; 东馆一楼 &nbsp;|&nbsp; &#128100; 4人 &nbsp;|&nbsp; &#128176; 288元/时
+            </div>
+          </div>
+        </div>
+
+        <!-- Room 2 -->
+        <div class="card" data-room="room2" data-name="听雨茶室" data-price="488">
+          <div style="height:200px;background:url('image/tea_room_2.jpg') center/cover no-repeat;display:flex;align-items:center;justify-content:center;border-radius:8px 8px 0 0;">
+            <div style="text-align:center;color:rgba(255,255,255,0.95);text-shadow:0 2px 6px rgba(0,0,0,0.5);">
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">听雨茶室</div>
+            <div class="card-text">临窗而坐，听雨品茶。中式古典装修，红木茶台，适合商务洽谈或朋友聚会。可容纳8人。</div>
+            <div style="margin-top:0.75rem;font-size:0.82rem;color:var(--muted);">
+              &#128205; 东馆二楼 &nbsp;|&nbsp; &#128100; 8人 &nbsp;|&nbsp; 488元/时
+            </div>
+          </div>
+        </div>
+
+        <!-- Room 3 -->
+        <div class="card" data-room="room3" data-name="观山茶室" data-price="888">
+          <div style="height:200px;background:url('image/tea_room_3.jpg') center/cover no-repeat;display:flex;align-items:center;justify-content:center;border-radius:8px 8px 0 0;">
+            <div style="text-align:center;color:rgba(255,255,255,0.95);text-shadow:0 2px 6px rgba(0,0,0,0.5);">
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">观山茶室</div>
+            <div class="card-text">全景落地窗，远眺山峦叠翠。现代禅意设计，适合高端茶会及文化沙龙。可容纳12人。</div>
+            <div style="margin-top:0.75rem;font-size:0.82rem;color:var(--muted);">
+              &#128205; 西馆三楼 &nbsp;|&nbsp; &#128100; 12人 &nbsp;|&nbsp; &#128176; 888元/时
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fixed Bottom Confirm Button -->
+  <div class="bottom-bar" style="position:fixed;bottom:0;left:0;right:0;background:rgba(240,247,242,0.95);backdrop-filter:blur(12px);border-top:1px solid var(--rule);padding:1rem 2rem;display:flex;justify-content:center;align-items:center;gap:2rem;z-index:900;">
+    <span class="booking-info" id="bookingInfo" style="font-size:0.88rem;color:var(--muted);">请选择预约日期和茶室</span>
+    <button class="btn btn-primary btn-confirm-booking" id="confirmBtn" disabled>确认预约</button>
+  </div>
+
+  <!-- Footer Spacer -->
+  <div style="height:60px;"></div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="._shared/js/mainss.js"></script>
+  <script>
+    (function() {
+      // ===== 状态 =====
+      let currentYear, currentMonth;
+      let selectedDate = null; // 'YYYY-MM-DD'
+      let selectedRoom = null; // { id, name, price }
+      const today = new Date();
+      today.setHours(0,0,0,0);
+
+      // ===== 工具函数 =====
+      function pad(n) { return n < 10 ? '0' + n : '' + n; }
+      function formatDate(y, m, d) { return y + '-' + pad(m) + '-' + pad(d); }
+      function getMonthBookings(year, month) {
+        const bookings = JSON.parse(localStorage.getItem('bookings_mccy') || '[]');
+        const map = {};
+        bookings.forEach(b => {
+          if (!b.date) return;
+          const [by, bm] = b.date.split('-').map(Number);
+          if (by === year && bm === month) {
+            map[b.date] = (map[b.date] || 0) + 1;
+          }
+        });
+        return map;
+      }
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2500);
+      }
+      function getCurrentUser() {
+        try {
+          return JSON.parse(localStorage.getItem('currentUser_mccy') || 'null');
+        } catch(e) { return null; }
+      }
+
+      // ===== 日历渲染 =====
+      function renderCalendar(year, month) {
+        const grid = document.getElementById('calendarGrid');
+        const label = document.getElementById('monthLabel');
+        grid.innerHTML = '';
+        label.textContent = year + '年' + month + '月';
+
+        // 星期标题
+        const weekDays = ['日','一','二','三','四','五','六'];
+        weekDays.forEach(w => {
+          const el = document.createElement('div');
+          el.className = 'calendar-header-cell';
+          el.textContent = w;
+          grid.appendChild(el);
+        });
+
+        const firstDay = new Date(year, month - 1, 1).getDay();
+        const daysInMonth = new Date(year, month, 0).getDate();
+        const monthBookings = getMonthBookings(year, month);
+
+        // 空白格子
+        for (let i = 0; i < firstDay; i++) {
+          const el = document.createElement('div');
+          el.className = 'calendar-cell';
+          grid.appendChild(el);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateStr = formatDate(year, month, d);
+          const cellDate = new Date(year, month - 1, d);
+          cellDate.setHours(0,0,0,0);
+          const el = document.createElement('div');
+          el.className = 'calendar-cell';
+          el.textContent = d;
+
+          const isToday = cellDate.getTime() === today.getTime();
+          const isPast = cellDate.getTime() < today.getTime();
+          const bookingCount = monthBookings[dateStr] || 0;
+          const isFull = bookingCount >= 3;
+
+          if (isPast) {
+            el.classList.add('past');
+          } else if (isFull) {
+            el.classList.add('booked');
+          } else {
+            el.classList.add('available');
+            if (selectedDate === dateStr) {
+              el.classList.add('selected');
+            }
+            el.addEventListener('click', () => {
+              selectedDate = dateStr;
+              renderCalendar(currentYear, currentMonth);
+              updateBookingInfo();
+            });
+          }
+
+          if (isToday) {
+            el.classList.add('today');
+          }
+
+          grid.appendChild(el);
+        }
+      }
+
+      // ===== 更新底部信息 =====
+      function updateBookingInfo() {
+        const info = document.getElementById('bookingInfo');
+        const btn = document.getElementById('confirmBtn');
+        let text = '';
+        if (!selectedDate && !selectedRoom) {
+          text = '请选择预约日期和茶室';
+        } else if (!selectedDate) {
+          text = '请选择预约日期';
+        } else if (!selectedRoom) {
+          text = '请选择茶室';
+        } else {
+          text = selectedDate + ' · ' + selectedRoom.name + ' · ' + selectedRoom.price + '元/时';
+        }
+        info.textContent = text;
+        btn.disabled = !(selectedDate && selectedRoom);
+      }
+
+      // ===== 茶室选择 =====
+      document.querySelectorAll('.card[data-room]').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.card[data-room]').forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected');
+          selectedRoom = {
+            id: card.dataset.room,
+            name: card.dataset.name,
+            price: parseInt(card.dataset.price, 10)
+          };
+          updateBookingInfo();
+        });
+      });
+
+      // ===== 月份切换 =====
+      document.getElementById('prevMonth').addEventListener('click', () => {
+        currentMonth--;
+        if (currentMonth < 1) { currentMonth = 12; currentYear--; }
+        renderCalendar(currentYear, currentMonth);
+      });
+      document.getElementById('nextMonth').addEventListener('click', () => {
+        currentMonth++;
+        if (currentMonth > 12) { currentMonth = 1; currentYear++; }
+        renderCalendar(currentYear, currentMonth);
+      });
+
+      // ===== 确认预约 =====
+      document.getElementById('confirmBtn').addEventListener('click', () => {
+        const user = getCurrentUser();
+        if (!user) {
+          showToast('请先登录后再预约');
+          setTimeout(() => {
+            window.location.href = 'login_mccy.html';
+          }, 1500);
+          return;
+        }
+        if (!selectedDate || !selectedRoom) {
+          showToast('请选择日期和茶室');
+          return;
+        }
+
+        const booking = {
+          id: Date.now().toString(),
+          userId: user.id || user.phone || user.email || 'guest',
+          userName: user.name || user.nickname || '匿名用户',
+          roomId: selectedRoom.id,
+          roomName: selectedRoom.name,
+          date: selectedDate,
+          price: selectedRoom.price,
+          status: 'confirmed',
+          createdAt: Date.now()
+        };
+
+        const bookings = JSON.parse(localStorage.getItem('bookings_mccy') || '[]');
+        bookings.push(booking);
+        localStorage.setItem('bookings_mccy', JSON.stringify(bookings));
+
+        showToast('预约成功！');
+        selectedDate = null;
+        selectedRoom = null;
+        document.querySelectorAll('.card[data-room]').forEach(c => c.classList.remove('selected'));
+        renderCalendar(currentYear, currentMonth);
+        updateBookingInfo();
+      });
+
+      // ===== 初始化 =====
+      currentYear = today.getFullYear();
+      currentMonth = today.getMonth() + 1;
+      renderCalendar(currentYear, currentMonth);
+      updateBookingInfo();
+    })();
+  </script>
+<script>
+(function(){
+  var el=document.getElementById('navAvatar');
+  if(!el)return;
+  var loginUser=localStorage.getItem('loginUser');
+  if(loginUser){
+    try{
+      var user=JSON.parse(loginUser);
+      var username=user.username||'用户';
+      var firstChar=username.charAt(0);
+      var avatarData=localStorage.getItem('teaSpace_avatar');
+      if(avatarData){
+        el.innerHTML='<img src="'+avatarData+'" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.3);" alt="头像"><span style="white-space:nowrap;">'+username+'</span>';
+      }else{
+        el.innerHTML='<div style="width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7a8a7a,#4a5f4a);display:flex;align-items:center;justify-content:center;font-size:14px;color:#f0e8d8;border:2px solid rgba(255,255,255,0.2);">'+firstChar+'</div><span style="white-space:nowrap;">'+username+'</span>';
+      }
+    }catch(e){el.innerHTML='';}
+  }else{
+    el.innerHTML='<a href="login_mccy.html" style="color:inherit;text-decoration:none;white-space:nowrap;font-size:13px;">登录</a>';
+  }
+})();
+</script>
+
+</body>
+</html>

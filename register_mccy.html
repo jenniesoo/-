@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雅士注册</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: url("image/tea-bg.jpg") no-repeat center center / cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Noto Serif SC', serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 飘落茶叶动画 */
+        .tea-leaves {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #7da87b 0%, #a8c6a0 50%, #7da87b 100%);
+            border-radius: 0 80% 0 80%;
+            opacity: 0.6;
+            animation: fall linear infinite;
+        }
+
+        .leaf:nth-child(1) { left: 10%; animation-duration: 12s; animation-delay: 0s; transform: scale(0.8); }
+        .leaf:nth-child(2) { left: 25%; animation-duration: 15s; animation-delay: 2s; transform: scale(1.2); }
+        .leaf:nth-child(3) { left: 40%; animation-duration: 10s; animation-delay: 4s; transform: scale(0.6); }
+        .leaf:nth-child(4) { left: 55%; animation-duration: 14s; animation-delay: 1s; transform: scale(1); }
+        .leaf:nth-child(5) { left: 70%; animation-duration: 11s; animation-delay: 3s; transform: scale(0.9); }
+        .leaf:nth-child(6) { left: 85%; animation-duration: 13s; animation-delay: 5s; transform: scale(1.1); }
+        .leaf:nth-child(7) { left: 15%; animation-duration: 16s; animation-delay: 6s; transform: scale(0.7); }
+        .leaf:nth-child(8) { left: 60%; animation-duration: 9s; animation-delay: 7s; transform: scale(1.3); }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                transform: translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                top: 110%;
+                transform: translateX(100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* 主容器 */
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            max-width: 1000px;
+            width: 90%;
+            min-height: 600px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        /* 左侧茶文化展示 */
+        .tea-showcase {
+            flex: 1;
+            padding: 50px 40px;
+            background: linear-gradient(180deg, rgba(45, 80, 45, 0.85) 0%, rgba(30, 60, 30, 0.9) 100%);
+            color: #f5f0e8;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tea-showcase::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .showcase-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand {
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            letter-spacing: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.8;
+            letter-spacing: 4px;
+            margin-bottom: 40px;
+        }
+
+        .tea-quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 2;
+            opacity: 0.9;
+            border-left: 3px solid rgba(255,255,255,0.3);
+            padding-left: 20px;
+            margin-bottom: 30px;
+        }
+
+        .tea-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .tea-tag {
+            padding: 6px 16px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .tea-tag:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .showcase-footer {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            opacity: 0.7;
+            font-size: 0.85rem;
+        }
+
+        /* 右侧注册表单 */
+        .register-section {
+            flex: 1;
+            padding: 50px 40px;
+            background: rgba(255, 255, 255, 0.92);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .form-header h2 {
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 2rem;
+            color: #2d5016;
+            margin-bottom: 8px;
+            letter-spacing: 4px;
+        }
+
+        .form-header p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form-group label .icon {
+            margin-right: 6px;
+            color: #7da87b;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 16px 14px 45px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: 'Noto Serif SC', serif;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .input-wrapper input:focus {
+            outline: none;
+            border-color: #7da87b;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(125, 168, 123, 0.1);
+        }
+
+        .input-wrapper .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .input-wrapper input:focus + .input-icon {
+            color: #7da87b;
+        }
+
+        .phone-verify {
+            display: flex;
+            gap: 12px;
+        }
+
+        .phone-verify input {
+            flex: 1;
+        }
+
+        .btn-code {
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #7da87b 0%, #5a8a5a 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: 'Noto Serif SC', serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            min-width: 130px;
+        }
+
+        .btn-code:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(125, 168, 123, 0.3);
+        }
+
+        .btn-code:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .tea-preference {
+            margin-bottom: 20px;
+        }
+
+        .tea-preference label {
+            display: block;
+            margin-bottom: 10px;
+            color: #555;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .preference-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .pref-item {
+            position: relative;
+        }
+
+        .pref-item input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .pref-item label {
+            display: block;
+            padding: 10px;
+            text-align: center;
+            border: 2px solid #e8e8e8;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            margin-bottom: 0;
+            font-weight: normal;
+        }
+
+        .pref-item input:checked + label {
+            border-color: #7da87b;
+            background: rgba(125, 168, 123, 0.1);
+            color: #2d5016;
+            font-weight: 600;
+        }
+
+        .pref-item label:hover {
+            border-color: #7da87b;
+        }
+
+        .agreement {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .agreement input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #7da87b;
+            cursor: pointer;
+        }
+
+        .agreement a {
+            color: #7da87b;
+            text-decoration: none;
+        }
+
+        .agreement a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c2a 50%, #2d5016 100%);
+            background-size: 200% 200%;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-family: 'ZCOOL XiaoWei', serif;
+            letter-spacing: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-register:hover {
+            background-position: 100% 0;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(45, 80, 22, 0.3);
+        }
+
+        .btn-register:active {
+            transform: translateY(0);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .login-link a {
+            color: #2d5016;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: #7da87b;
+        }
+
+        /* 密码强度指示器 */
+        .strength-bar {
+            height: 4px;
+            background: #e8e8e8;
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .strength-bar.show {
+            display: block;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .strength-text {
+            font-size: 0.75rem;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .strength-text.show {
+            display: block;
+        }
+
+        /* 提示信息 */
+        .tooltip {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #e74c3c;
+            font-size: 0.8rem;
+            display: none;
+        }
+
+        .tooltip.show {
+            display: block;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                width: 95%;
+            }
+            .tea-showcase {
+                padding: 30px;
+                min-height: 200px;
+            }
+            .brand {
+                font-size: 2rem;
+            }
+            .register-section {
+                padding: 30px 25px;
+            }
+            .preference-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* 加载动画 */
+        .loading {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+            margin-left: 8px;
+            vertical-align: middle;
+            display: none;
+        }
+
+        .loading.show {
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 成功提示 */
+        .success-toast {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: linear-gradient(135deg, #7da87b 0%, #5a8a5a 100%);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: transform 0.5s ease;
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        .success-toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- 飘落茶叶 -->
+    <div class="tea-leaves">
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+    </div>
+
+    <!-- 成功提示 -->
+    <div class="success-toast" id="successToast">
+        注册成功，即将跳转...
+    </div>
+
+    <div class="container">
+        <!-- 左侧茶文化展示 -->
+        <div class="tea-showcase">
+            <div class="showcase-content">
+                <h1 class="brand">东方茶韵</h1>
+                <p class="subtitle">以茶会友 · 品味人生</p>
+                <div class="tea-quote">
+                    "茶者，南方之嘉木也。<br>
+                    一叶一芽，皆是天地精华；<br>
+                    一冲一泡，尽显人生百味。"
+                </div>
+                <div class="tea-types">
+                    <span class="tea-tag">龙井</span>
+                    <span class="tea-tag">碧螺春</span>
+                    <span class="tea-tag">铁观音</span>
+                    <span class="tea-tag">普洱</span>
+                    <span class="tea-tag">大红袍</span>
+                    <span class="tea-tag">白毫银针</span>
+                </div>
+            </div>
+            <div class="showcase-footer">
+                <p>传承千年茶文化，共享品茗时光</p>
+            </div>
+        </div>
+
+        <!-- 右侧注册表单 -->
+        <div class="register-section">
+            <div class="form-header">
+                <h2>雅士注册</h2>
+                <p>开启您的茶道之旅</p>
+            </div>
+
+            <div class="form-group">
+                <label><span class="icon">&#9733;</span>用户名</label>
+                <div class="input-wrapper">
+                    <input type="text" id="regUser" placeholder="请输入4-16位字母数字">
+                    <span class="input-icon">&#128100;</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label><span class="icon">&#9733;</span>密码</label>
+                <div class="input-wrapper">
+                    <input type="password" id="regPwd" placeholder="请输入6-18位字母数字">
+                    <span class="input-icon">&#128274;</span>
+                </div>
+                <div class="strength-bar" id="strengthBar">
+                    <div class="strength-fill" id="strengthFill"></div>
+                </div>
+                <div class="strength-text" id="strengthText"></div>
+            </div>
+
+            <div class="form-group">
+                <label><span class="icon">&#9733;</span>确认密码</label>
+                <div class="input-wrapper">
+                    <input type="password" id="rePwd" placeholder="请再次输入密码">
+                    <span class="input-icon">&#128275;</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label><span class="icon">&#9733;</span>手机号</label>
+                <div class="phone-verify">
+                    <div class="input-wrapper" style="flex:1">
+                        <input type="text" id="phone" placeholder="请输入11位手机号">
+                        <span class="input-icon">&#128241;</span>
+                    </div>
+                    <button class="btn-code" id="codeBtn">获取验证码</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label><span class="icon">&#9733;</span>验证码</label>
+                <div class="input-wrapper">
+                    <input type="text" id="inputCode" placeholder="请输入6位验证码">
+                    <span class="input-icon">&#9993;</span>
+                </div>
+            </div>
+
+            <div class="tea-preference">
+                <label><span class="icon" style="color:#7da87b">&#9829;</span>偏好茶类（可多选）</label>
+                <div class="preference-options">
+                    <div class="pref-item">
+                        <input type="checkbox" id="green" name="teaPref" value="绿茶">
+                        <label for="green">绿茶</label>
+                    </div>
+                    <div class="pref-item">
+                        <input type="checkbox" id="black" name="teaPref" value="红茶">
+                        <label for="black">红茶</label>
+                    </div>
+                    <div class="pref-item">
+                        <input type="checkbox" id="oolong" name="teaPref" value="乌龙茶">
+                        <label for="oolong">乌龙茶</label>
+                    </div>
+                    <div class="pref-item">
+                        <input type="checkbox" id="white" name="teaPref" value="白茶">
+                        <label for="white">白茶</label>
+                    </div>
+                    <div class="pref-item">
+                        <input type="checkbox" id="puer" name="teaPref" value="普洱茶">
+                        <label for="puer">普洱茶</label>
+                    </div>
+                    <div class="pref-item">
+                        <input type="checkbox" id="flower" name="teaPref" value="花茶">
+                        <label for="flower">花茶</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="agreement">
+                <input type="checkbox" id="agree">
+                <label for="agree">我已阅读并同意<a href="#">《用户协议》</a>和<a href="#">《隐私政策》</a></label>
+            </div>
+
+            <button class="btn-register" id="regBtn">
+                立即注册
+                <span class="loading" id="loading"></span>
+            </button>
+
+            <p class="login-link">已有账号？<a href="login_mccy.html">去登录</a></p>
+        </div>
+    </div>
+
+    <script>
+        const userReg = /^[a-zA-Z0-9]{4,16}$/;
+        const pwdReg = /^[a-zA-Z0-9]{6,18}$/;
+        const phoneReg = /^1[3-9]\d{9}$/;
+        let trueCode = "";
+        let timer = null;
+
+        const regUser = document.getElementById('regUser');
+        const regPwd = document.getElementById('regPwd');
+        const rePwd = document.getElementById('rePwd');
+        const agree = document.getElementById('agree');
+        const regBtn = document.getElementById('regBtn');
+        const codeBtn = document.getElementById('codeBtn');
+        const phone = document.getElementById('phone');
+        const inputCode = document.getElementById('inputCode');
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthFill = document.getElementById('strengthFill');
+        const strengthText = document.getElementById('strengthText');
+        const loading = document.getElementById('loading');
+        const successToast = document.getElementById('successToast');
+
+        // 密码强度检测
+        regPwd.addEventListener('input', function() {
+            const val = this.value;
+            if (val.length === 0) {
+                strengthBar.classList.remove('show');
+                strengthText.classList.remove('show');
+                return;
+            }
+            strengthBar.classList.add('show');
+            strengthText.classList.add('show');
+
+            let strength = 0;
+            if (val.length >= 6) strength++;
+            if (val.length >= 10) strength++;
+            if (/[a-z]/.test(val) && /[A-Z]/.test(val)) strength++;
+            if (/\d/.test(val)) strength++;
+            if (/[^a-zA-Z0-9]/.test(val)) strength++;
+
+            const colors = ['#e74c3c', '#e67e22', '#f1c40f', '#2ecc71', '#27ae60'];
+            const texts = ['太弱', '较弱', '一般', '较强', '很强'];
+            const width = Math.min((strength / 5) * 100, 100);
+
+            strengthFill.style.width = width + '%';
+            strengthFill.style.background = colors[Math.min(strength - 1, 4)];
+            strengthText.textContent = '密码强度：' + texts[Math.min(strength - 1, 4)];
+            strengthText.style.color = colors[Math.min(strength - 1, 4)];
+        });
+
+        // 获取验证码
+        codeBtn.onclick = function() {
+            let phoneVal = phone.value.trim();
+            if (!phoneReg.test(phoneVal)) {
+                showToast('手机号格式错误！', 'error');
+                return;
+            }
+            trueCode = Math.floor(Math.random() * 900000 + 100000).toString();
+            showToast('验证码：' + trueCode, 'info');
+            let count = 60;
+            codeBtn.disabled = true;
+            codeBtn.innerText = count + "s后重发";
+            timer = setTimeout(function loop() {
+                count--;
+                codeBtn.innerText = count + "s后重发";
+                if (count > 0) {
+                    timer = setTimeout(loop, 1000);
+                } else {
+                    codeBtn.disabled = false;
+                    codeBtn.innerText = "获取验证码";
+                }
+            }, 1000);
+        };
+
+        // 注册提交
+        regBtn.onclick = function() {
+            let u = regUser.value.trim();
+            let p = regPwd.value.trim();
+            let rp = rePwd.value.trim();
+            let codeVal = inputCode.value.trim();
+            let phoneVal = phone.value.trim();
+
+            if (!userReg.test(u)) {
+                showToast('用户名格式错误！', 'error');
+                regUser.focus();
+                return;
+            }
+            if (!pwdReg.test(p)) {
+                showToast('密码格式错误！', 'error');
+                regPwd.focus();
+                return;
+            }
+            if (p !== rp) {
+                showToast('两次密码不一致！', 'error');
+                rePwd.focus();
+                return;
+            }
+            if (!phoneReg.test(phoneVal)) {
+                showToast('手机号格式错误！', 'error');
+                phone.focus();
+                return;
+            }
+            if (codeVal !== trueCode || !trueCode) {
+                showToast('验证码不正确！', 'error');
+                inputCode.focus();
+                return;
+            }
+            if (!agree.checked) {
+                showToast('请同意用户协议！', 'error');
+                return;
+            }
+
+            // 获取偏好
+            const prefs = [];
+            document.querySelectorAll('input[name="teaPref"]:checked').forEach(cb => {
+                prefs.push(cb.value);
+            });
+
+            // 检查用户是否存在
+            let userList = JSON.parse(localStorage.getItem('userList') || '[]');
+            let hasUser = userList.some(item => item.username === u);
+            if (hasUser) {
+                showToast('该用户名已被注册！', 'error');
+                return;
+            }
+
+            // 显示加载
+            loading.classList.add('show');
+            regBtn.disabled = true;
+
+            // 模拟提交延迟
+            setTimeout(() => {
+                let newUser = {
+                    username: u,
+                    password: p,
+                    phone: phoneVal,
+                    preferences: prefs,
+                    registerTime: new Date().toLocaleString('zh-CN')
+                };
+                userList.push(newUser);
+                localStorage.setItem('userList', JSON.stringify(userList));
+
+                loading.classList.remove('show');
+                successToast.classList.add('show');
+
+                setTimeout(() => {
+                    location.href = "login_mccy.html";
+                }, 2000);
+            }, 1500);
+        };
+
+        // 自定义提示
+        function showToast(msg, type) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 30px;
+                left: 50%;
+                transform: translateX(-50%);
+                padding: 14px 28px;
+                border-radius: 10px;
+                color: white;
+                font-family: 'Noto Serif SC', serif;
+                z-index: 10000;
+                animation: slideDown 0.4s ease;
+                box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            `;
+            toast.style.background = type === 'error' 
+                ? 'linear-gradient(135deg, #e74c3c 0%, #c0392b 100%)' 
+                : 'linear-gradient(135deg, #7da87b 0%, #5a8a5a 100%)';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideUp 0.4s ease forwards';
+                setTimeout(() => toast.remove(), 400);
+            }, 2500);
+        }
+
+        // 添加动画样式
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideDown {
+                from { transform: translateX(-50%) translateY(-50px); opacity: 0; }
+                to { transform: translateX(-50%) translateY(0); opacity: 1; }
+            }
+            @keyframes slideUp {
+                from { transform: translateX(-50%) translateY(0); opacity: 1; }
+                to { transform: translateX(-50%) translateY(-50px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // 输入框焦点效果
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.closest('.form-group')?.classList.add('focused');
+            });
+            input.addEventListener('blur', function() {
+                this.closest('.form-group')?.classList.remove('focused');
+            });
+        });
+    </script>
+</body>
+</html>

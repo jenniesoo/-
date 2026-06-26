@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>茶语社 - 专业茶友互动社区</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tea: {
+                            light: '#D4E8D0',
+                            mid: '#7FB08A',
+                            dark: '#3D5C3F',
+                            black: '#1C2C1E',
+                            red: '#2B6B3A'
+                        }
+                    },
+                    fontFamily: {
+                        song: ['SimSun', 'serif'],
+                        kai: ['KaiTi', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities { .bg-xuanzhi { background-color: #D8E8D0; background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3Cpath d='M60 25c-6 0-12 4-14 10-2 5-1 11 3 15-5 2-9 5-11 10-3 7-1 15 5 20 6 5 14 5 20 0 6-5 8-13 5-20-2-5-6-8-11-10 4-4 5-10 3-15-2-6-8-10-14-10z' fill='%237A9E7E' opacity='0.05'/%3E%3Cpath d='M20 80c-4 0-8 3-10 7-1 4-1 8 2 11-3 1-6 4-8 7-2 5-1 11 4 14 5 3 11 3 15 0 4-3 6-9 4-14-2-3-5-6-8-7 3-3 3-7 2-11-2-4-6-7-10-7z' fill='%233D5C3F' opacity='0.04'/%3E%3Cpath d='M90 70c-5 0-10 3-12 8-2 4-1 9 2 13-4 1-8 4-10 8-3 6-1 13 4 17 5 4 12 4 17 0 5-4 7-11 4-17-2-4-6-7-10-8 3-4 4-9 2-13-2-5-7-8-12-8z' fill='%237A9E7E' opacity='0.03'/%3E%3C/svg%3E"); } .text-shadow-tea { text-shadow: 1px 1px 3px rgba(28, 44, 30,
+        0.4); } .card-shadow { box-shadow: 0 8px 24px rgba(61, 92, 63, 0.15); } .scroll-hidden::-webkit-scrollbar { display: none; } .ink-hover { position: relative; overflow: hidden; } .ink-hover::after { content: ''; position: absolute; width: 0; height:
+        0; border-radius: 50%; background: rgba(122, 158, 126, 0.2); transform: translate(-50%, -50%); transition: width 0.4s ease, height 0.4s ease; } .ink-hover:hover::after { width: 300px; height: 300px; } .modal-mask { background: rgba(0,0,0,0.65);
+        backdrop-filter: blur(4px); } .scale-up { animation: scaleUp 0.25s ease forwards; } @keyframes scaleUp { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } } .like-active { color: #2B6B3A !important; } .input-tea-border
+        { border: 1px solid #C8D8C8; } .btn-tea-red { background-color: #2B6B3A; } .upload-dashed { border: 1px dashed #A5C8A5; } }
+    </style>
+    <style>
+        .nav-link.active {
+            color: #2B6B3A;
+            border-bottom: 2px solid #2B6B3A;
+        }
+        
+        .toast-msg {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            background: #1C2C1E;
+            color: #D4E8D0;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 15px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            animation: toastIn 0.3s ease, toastOut 0.3s ease 2s forwards;
+        }
+        
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+        
+        @keyframes toastOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+        
+        .option.correct {
+            background: rgba(43, 107, 58, 0.15) !important;
+            border-color: #2B6B3A !important;
+        }
+        
+        .option.wrong {
+            background: rgba(43, 107, 58, 0.08) !important;
+            border-color: #B8C8B5 !important;
+        }
+        
+        .img-preview-thumb {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-right: 8px;
+        }
+    
+        .fav-active { color: #D4A017 !important; }
+        .back-top-btn { position: fixed; bottom: 32px; right: 32px; z-index: 100;
+            width: 48px; height: 48px; border-radius: 50%; background: #2B6B3A; color: #fff;
+            display: flex; align-items: center; justify-content: center; font-size: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25); cursor: pointer;
+            opacity: 0; transform: translateY(20px); transition: all 0.3s ease; pointer-events: none; }
+        .back-top-btn.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .back-top-btn:hover { background: #1F5A2A; transform: translateY(-2px); }
+        .points-badge { background: #D4A017; color: #fff; font-size: 12px; padding: 2px 8px;
+            border-radius: 10px; margin-left: 8px; font-weight: bold; }
+        .search-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px; padding: 8px 14px; color: #D4E8D0; outline: none; font-size: 14px;
+            width: 180px; transition: all 0.3s; }
+        .search-box::placeholder { color: rgba(212,232,208,0.5); }
+        .search-box:focus { border-color: #2B6B3A; width: 220px; background: rgba(255,255,255,0.12); }
+        .search-box-light { background: #fff; border: 1px solid #C8D8C8; color: #1C2C1E; }
+        .search-box-light::placeholder { color: #7FB08A; }
+        .search-box-light:focus { border-color: #2B6B3A; }
+        .countdown-num { font-family: 'SimSun', serif; font-weight: bold; color: #2B6B3A; }
+        .quiz-progress { display: flex; gap: 6px; margin-bottom: 12px; }
+        .quiz-dot { width: 10px; height: 10px; border-radius: 50%; background: #C8D8C8; transition: background 0.3s; }
+        .quiz-dot.done { background: #2B6B3A; }
+        .quiz-dot.current { background: #7FB08A; box-shadow: 0 0 0 3px rgba(122,158,126,0.3); }
+        .nickname-tag { color: #2B6B3A; font-weight: bold; }
+        .card-hidden { display: none !important; }
+
+        /* ====== 高级茶主题全局背景 ====== */
+        body {
+            background-color: #F0F5EE;
+            background-image:
+                /* 1. 宣纸纤维纹理（极淡噪点） */
+                url("data:image/svg+xml,%3Csvg width='300' height='300' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='0.04'/%3E%3C/svg%3E"),
+                /* 2. 中心暖光径向渐变 */
+                radial-gradient(ellipse at 50% 0%, rgba(140,180,140,0.15) 0%, rgba(240,245,238,0.3) 50%, transparent 75%),
+                radial-gradient(ellipse at 50% 100%, rgba(110,150,110,0.08) 0%, transparent 60%),
+                /* 3. 茶文化国风装饰元素 */
+                url("data:image/svg+xml,%3Csvg width='1000' height='1000' viewBox='0 0 1000 1000' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23557B55' stop-opacity='0.06'/%3E%3Cstop offset='1' stop-color='%237A9E7E' stop-opacity='0.02'/%3E%3C/linearGradient%3E%3C/defs%3E%3C!-- 左上角茶壶装饰 --%3E%3Cpath d='M85 165c0 13-10 24-23 24h-8C41 189 32 178 32 165v-3h53v3z' fill='url(%23g1)'/%3E%3Cpath d='M57 148c-19 0-35 16-35 35v-3c0-19 16-35 35-35h14c19 0 35 16 35 35v3c0-19-16-35-35-35H57z' fill='url(%23g1)'/%3E%3Cpath d='M54 160h20l3 20H51l3-20z' fill='url(%23g1)'/%3E%3Cpath d='M30 140q5-8 12-6' stroke='%23557B55' stroke-width='0.8' fill='none' opacity='0.04'/%3E%3C!-- 右上角山峦线条 --%3E%3Cpath d='M750 280q30-25 70-10t60 30l40-35 30-10 50 55' stroke='%237A9E7E' stroke-width='0.6' fill='none' opacity='0.04'/%3E%3C!-- 中间散落茶叶（手绘风格） --%3E%3Cpath d='M420 380q5-3 10-1 6 2 7 8 2 6-2 10-4 4-10 3-5-2-8-6-2-5 3-14z' fill='%23557B55' opacity='0.04'/%3E%3Cpath d='M620 520q5-3 10-1 6 2 7 8 2 6-2 10-4 4-10 3-5-2-8-6-2-5 3-14z' fill='%237A9E7E' opacity='0.035'/%3E%3Cpath d='M350 580q4-2 8-1 5 2 6 7 1 5-2 8-3 3-8 3-4-2-6-5-2-4 2-12z' fill='%233D5C3F' opacity='0.03'/%3E%3Cpath d='M680 280q4-2 8-1 5 2 6 7 1 5-2 8-3 3-8 3-4-2-6-5-2-4 2-12z' fill='%237A9E7E' opacity='0.025'/%3E%3Cpath d='M280 720q4-2 8-1 5 2 6 7 1 5-2 8-3 3-8 3-4-2-6-5-2-4 2-12z' fill='%233D5C3F' opacity='0.03'/%3E%3Cpath d='M550 700q4-3 9-1 5 2 6 7 2 6-1 9-4 4-9 3-5-2-7-6-2-4 2-12z' fill='%237A9E7E' opacity='0.025'/%3E%3C!-- 底部山脉 --%3E%3Cpath d='M0 850q40-20 80-5t70 25 90-15 80 30 100-10 80 20' stroke='%23557B55' stroke-width='0.6' fill='none' opacity='0.03'/%3E%3C/svg%3E"),
+                /* 4. 极细装饰边框 */
+                repeating-linear-gradient(90deg, rgba(85,123,85,0.03) 0px, rgba(85,123,85,0.03) 1px, transparent 1px, transparent 80px),
+                repeating-linear-gradient(0deg, rgba(85,123,85,0.03) 0px, rgba(85,123,85,0.03) 1px, transparent 1px, transparent 80px);
+            background-size: 300px 300px, 100% 100%, 100% 100%, 1000px 1000px, 80px 80px, 80px 80px;
+            background-attachment: fixed, fixed, fixed, scroll, scroll, scroll;
+            background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+            background-repeat: repeat, no-repeat, no-repeat, repeat, repeat, repeat;
+        }
+
+        /* 白色内容区域的精致阴影提升质感 */
+        .bg-white { background-color: rgba(255,255,255,0.94) !important; }
+    </style>
+</head>
+
+<body class="scroll-hidden text-tea-black font-kai">
+    <!-- 弹窗通用容器 -->
+    <div id="modalWrap" class="fixed inset-0 z-[999] hidden modal-mask flex items-center justify-center p-4"></div>
+
+    <!-- 顶部导航栏 -->
+    <header class="sticky top-0 z-50 bg-tea-black/95 backdrop-blur-md text-tea-light">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <i class="fa fa-leaf text-tea-red text-2xl"></i>
+                <h1 class="text-xl md:text-2xl font-song font-bold tracking-wider">茶语社</h1>
+            </div>
+            <!-- PC导航菜单 -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="index_mccy.html" class="ink-hover py-2 px-1 relative nav-link">首页</a>
+                <a href="#share" class="ink-hover py-2 px-1 relative nav-link">晒茶大会</a>
+                <a href="#qa" class="ink-hover py-2 px-1 relative nav-link">问答专区</a>
+                <a href="#fighttea" class="ink-hover py-2 px-1 relative nav-link">线上斗茶</a>
+                <a href="#checkin" class="ink-hover py-2 px-1 relative nav-link">茶知识打卡</a>
+                <a href="#redeem" class="ink-hover py-2 px-1 relative nav-link">积分兑换</a>
+                <a href="#activity" class="ink-hover py-2 px-1 relative nav-link">线下茶会</a>
+                <a href="#incentive" class="ink-hover py-2 px-1 relative nav-link">创作者激励</a>
+                <a href="#topics" class="ink-hover py-2 px-1 relative nav-link">热门话题</a>
+            </nav>
+            <!-- 搜索框 -->
+            <input type="text" class="search-box hidden md:block" id="globalSearch" placeholder="搜索晒单/问答...">
+            <!-- 用户状态 -->
+            <div class="hidden md:flex items-center gap-3 text-sm" id="userStatus">
+                <a href="login_mccy.html" class="text-tea-light hover:text-tea-red transition-colors">登录</a>
+                <span class="text-tea-stone mx-1">|</span>
+                <a href="register_mccy.html" class="text-tea-light hover:text-tea-red transition-colors">注册</a>
+            </div>
+            <!-- 积分 -->
+            <span class="hidden md:flex items-center gap-1 text-sm cursor-pointer" id="pointsDisplay" title="我的积分">
+                <i class="fa fa-star" style="color:#D4A017"></i>
+                <span id="pointsNum">0</span>积分
+            </span>
+            <!-- 移动端菜单按钮 -->
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-xl" id="menuBtn">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端下拉菜单 -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-tea-mid/30">
+            <div class="container mx-auto px-4 py-3 flex flex-col gap-3">
+                <div class="mobile-nav" id="mobileUserStatus"><a href="login_mccy.html">登录</a> / <a href="register_mccy.html">注册</a></div>
+                <a href="index_mccy.html" class="mobile-nav">首页</a>
+                <a href="#share" class="mobile-nav">晒茶大会</a>
+                <a href="#qa" class="mobile-nav">问答专区</a>
+                <a href="#fighttea" class="mobile-nav">线上斗茶</a>
+                <a href="#checkin" class="mobile-nav">茶知识打卡</a>
+                <a href="#redeem" class="mobile-nav">积分兑换</a>
+                <a href="#activity" class="mobile-nav">线下茶会</a>
+                <a href="#incentive" class="mobile-nav">创作者激励</a>
+                <a href="#topics" class="mobile-nav">热门话题</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 首页Banner -->
+    <section id="home" class="bg-xuanzhi min-h-[70vh] flex items-center relative overflow-hidden">
+        <div class="container mx-auto px-4 py-16">
+            <div class="max-w-2xl">
+                <p class="text-tea-dark text-lg mb-3 tracking-widest">专业茶友私域交流社区</p>
+                <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-song font-bold text-tea-black text-shadow-tea leading-relaxed mb-6">
+                    以茶会友，<br>共品山河茶香
+                </h2>
+                <p class="text-tea-dark/80 text-base md:text-lg mb-8 leading-loose">
+                    晒藏茶、问茶惑、斗好茶、学茶识、赴茶会<br> 打造「学习-分享-再学习」完整茶友闭环社区
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button id="heroPublishShare" class="bg-tea-dark text-white px-6 py-3 rounded-lg ink-hover inline-block cursor-pointer">
+                        <i class="fa fa-camera mr-2"></i>立即晒茶
+                    </button>
+                    <button id="heroAskModal" class="border border-tea-dark px-6 py-3 rounded-lg hover:bg-tea-dark hover:text-white transition-all inline-block cursor-pointer" style="color:inherit;background:transparent;">
+                        <i class="fa fa-question-circle mr-2"></i>提问解惑
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="absolute right-0 bottom-0 w-[100%] h-full opacity-80 hidden lg:block bg-contain bg-no-repeat bg-right-bottom pointer-events-none" style="background-image:url('image/dbj.png')"></div>
+    </section>
+
+    <!-- 我的社区参与（从 tea-interview 跳转过来显示） -->
+    <section id="myCommunity" class="py-10 bg-white hidden">
+        <div class="container mx-auto px-4">
+            <div class="bg-tea-light/40 rounded-xl p-6 border border-tea-mid/20">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 bg-tea-red/10 rounded-full flex items-center justify-center">
+                        <i class="fa fa-user-circle text-xl text-tea-red"></i>
+                    </div>
+                    <h3 class="text-xl font-song text-tea-dark">我的社区参与</h3>
+                    <span class="text-sm text-tea-mid" id="joinCountBadge">已加入 0 项</span>
+                </div>
+                <div id="communityJoinsList" class="flex flex-wrap gap-3">
+                    <!-- 动态填充 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 社区功能分区总览 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-14">
+                <h3 class="text-3xl font-song text-tea-dark mb-3">五大核心社区板块</h3>
+                <p class="text-tea-mid">双向互动UGC平台，沉淀茶友私域流量，提升用户归属感</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 1.晒茶大会 -->
+                <div class="bg-tea-light rounded-xl p-6 card-shadow hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 bg-tea-mid/20 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-picture-o text-2xl text-tea-red"></i>
+                    </div>
+                    <h4 class="text-xl font-song mb-2">晒茶大会 · 晒单测评</h4>
+                    <p class="text-tea-dark/70 mb-4 text-sm leading-relaxed">
+                        上传私藏好茶、日常饮茶实拍，发布茶叶测评、口感打分，茶友互相点赞收藏评论，沉淀海量茶叶UGC内容。
+                    </p>
+                    <a href="#share" class="text-tea-red flex items-center gap-1 text-sm hover:gap-2 transition-all">
+                        前往板块 <i class="fa fa-angle-right"></i>
+                    </a>
+                </div>
+                <!-- 2.新手问答专区 -->
+                <div class="bg-tea-light rounded-xl p-6 card-shadow hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 bg-tea-mid/20 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-comments text-2xl text-tea-red"></i>
+                    </div>
+                    <h4 class="text-xl font-song mb-2">问答专区 · 以老带新</h4>
+                    <p class="text-tea-dark/70 mb-4 text-sm leading-relaxed">
+                        新手自由提问，老茶客在线解答，支持赞同、回复追问，互助交流降低品茶入门门槛。
+                    </p>
+                    <a href="#qa" class="text-tea-red flex items-center gap-1 text-sm hover:gap-2 transition-all">
+                        前往板块 <i class="fa fa-angle-right"></i>
+                    </a>
+                </div>
+                <!-- 3.线上斗茶活动 -->
+                <div class="bg-tea-light rounded-xl p-6 card-shadow hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 bg-tea-mid/20 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-trophy text-2xl text-tea-red"></i>
+                    </div>
+                    <h4 class="text-xl font-song mb-2">线上斗茶活动</h4>
+                    <p class="text-tea-dark/70 mb-4 text-sm leading-relaxed">
+                        月度主题斗茶赛，上传干茶茶汤参赛，全民投票打分，实时票数排行，优胜者领取实物茶礼。
+                    </p>
+                    <a href="#fighttea" class="text-tea-red flex items-center gap-1 text-sm hover:gap-2 transition-all">
+                        前往板块 <i class="fa fa-angle-right"></i>
+                    </a>
+                </div>
+                <!-- 4.茶知识打卡挑战 -->
+                <div class="bg-tea-light rounded-xl p-6 card-shadow hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 bg-tea-mid/20 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-calendar-check-o text-2xl text-tea-red"></i>
+                    </div>
+                    <h4 class="text-xl font-song mb-2">茶知识打卡挑战</h4>
+                    <p class="text-tea-dark/70 mb-4 text-sm leading-relaxed">
+                        每日茶文化答题打卡，连续打卡累计积分，积分兑换茶样、茶具，错题可查看解析。
+                    </p>
+                    <a href="#checkin" class="text-tea-red flex items-center gap-1 text-sm hover:gap-2 transition-all">
+                        前往板块 <i class="fa fa-angle-right"></i>
+                    </a>
+                </div>
+                <!-- 5.线下茶会报名 -->
+                <div class="bg-tea-light rounded-xl p-6 card-shadow hover:-translate-y-2 transition-all duration-300 lg:col-span-3">
+                    <div class="flex flex-col md:flex-row gap-6 items-center">
+                        <div class="w-14 h-14 bg-tea-mid/20 rounded-full flex items-center justify-center shrink-0">
+                            <i class="fa fa-map-marker text-2xl text-tea-red"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-xl font-song mb-2">线下茶会 & 茶山游报名通道</h4>
+                            <p class="text-tea-dark/70 mb-4 text-sm leading-relaxed">
+                                线下品茶雅集、原产地茶山研学线上报名，支持查看活动详情、提交报名表单、查看剩余名额，打通线上私域线下相聚。
+                            </p>
+                            <a href="#activity" class="text-tea-red flex items-center gap-1 text-sm hover:gap-2 transition-all w-fit">
+                                查看活动列表 <i class="fa fa-angle-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 板块1：晒茶大会（完整交互：发布、点赞、评论、图片预览） -->
+    <section id="share" class="py-16 bg-tea-light/40">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <h3 class="text-3xl font-song text-tea-dark mb-2">晒茶大会</h3>
+                    <p class="text-tea-mid">茶友藏茶、日常饮茶、茶叶测评分享</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <input type="text" class="search-box-light rounded-lg px-3 py-2 text-sm outline-none w-40 md:w-56" id="shareSearch" placeholder="搜索晒单...">
+                    <button id="openPublishShare" class="bg-tea-red text-white px-5 py-2 rounded-lg ink-hover">
+                        <i class="fa fa-upload mr-1"></i>发布晒单
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="shareGrid">
+                <!-- 晒单卡片1 -->
+                <div class="bg-white rounded-xl overflow-hidden card-shadow group" data-id="share_1">
+                    <div class="h-48 overflow-hidden img-preview cursor-pointer">
+                        <img src="image/普洱茶.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500" alt="普洱生茶晒单">
+                    </div>
+                    <div class="p-4">
+                        <h5 class="font-bold mb-1">2018年冰岛古树普洱生茶开箱</h5>
+                        <p class="text-xs text-tea-mid mb-3">用户：山野茶客 · 3小时前</p>
+                        <div class="flex justify-between text-sm">
+                            <span class="like-btn cursor-pointer flex items-center gap-1">
+                                <i class="fa fa-heart"></i>
+                                <span class="like-num">128</span>
+                            </span>
+                            <span class="comment-btn cursor-pointer flex items-center gap-1">
+                                <i class="fa fa-comment"></i>
+                                <span class="comment-num">36</span>
+                            </span>
+                            <span class="fav-btn cursor-pointer flex items-center gap-1">
+                                <i class="fa fa-star-o"></i>
+                                <span class="fav-num">0</span>
+                            </span>
+                            <span class="del-share-btn cursor-pointer text-tea-mid hover:text-tea-red transition-colors" title="删除">
+                                <i class="fa fa-trash-o"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 晒单卡片2 -->
+                <div class="bg-white rounded-xl overflow-hidden card-shadow group" data-id="share_2">
+                    <div class="h-48 overflow-hidden img-preview cursor-pointer">
+                        <img src="image/龙井茶.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500" alt="龙井实拍">
+                    </div>
+                    <div class="p-4">
+                        <h5 class="font-bold mb-1">明前西湖龙井冲泡测评</h5>
+                        <p class="text-xs text-tea-mid mb-3">用户：一叶清欢 · 6小时前</p>
+                        <div class="flex justify-between text-sm">
+                            <span class="like-btn cursor-pointer flex items-center gap-1">
+                                <i class="fa fa-heart"></i>
+                                <span class="like-num">205</span>
+                            </span>
+                            <span class="comment-btn cursor-pointer flex items-center gap-1">
+                                <i class="fa fa-comment"></i>
+                                <span class="comment-num">59</span>
+                            </span>
+                            <span class="fav-btn cursor-pointer flex items-center gap-1">
+                                <i class="fa fa-star-o"></i>
+                                <span class="fav-num">0</span>
+                            </span>
+                            <span class="del-share-btn cursor-pointer text-tea-mid hover:text-tea-red transition-colors" title="删除">
+                                <i class="fa fa-trash-o"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 晒单卡片3 -->
+                <div class="bg-white rounded-xl overflow-hidden card-shadow group" data-id="share_3">
+                    <div class="h-48 overflow-hidden img-preview cursor-pointer">
+                        <img src="image/老白茶.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500" alt="老白茶">
+                    </div>
+                    <div class="p-4">
+                        <h5 class="font-bold mb-1">七年陈寿眉老白茶日常焖泡</h5>
+                        <p class="text-xs text-tea-mid mb-3">用户：白茶收藏家 · 昨天</p>
+                        <div class="flex justify-between text-sm">
+                            <span class="like-btn cursor-pointer flex items-center gap-1">
+                                <i class="fa fa-heart"></i>
+                                <span class="like-num">163</span>
+                            </span>
+                            <span class="comment-btn cursor-pointer flex items-center gap-1">
+                                <i class="fa fa-comment"></i>
+                                <span class="comment-num">42</span>
+                            </span>
+                            <span class="fav-btn cursor-pointer flex items-center gap-1">
+                                <i class="fa fa-star-o"></i>
+                                <span class="fav-num">0</span>
+                            </span>
+                            <span class="del-share-btn cursor-pointer text-tea-mid hover:text-tea-red transition-colors" title="删除">
+                                <i class="fa fa-trash-o"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 晒单卡片4 -->
+                <div class="bg-white rounded-xl overflow-hidden card-shadow group" data-id="share_4">
+                    <div class="h-48 overflow-hidden img-preview cursor-pointer">
+                        <img src="image/岩茶.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500" alt="岩茶">
+                    </div>
+                    <div class="p-4">
+                        <h5 class="font-bold mb-1">正岩肉桂岩韵品鉴记录</h5>
+                        <p class="text-xs text-tea-mid mb-3">用户：岩茶老炮 · 2天前</p>
+                        <div class="flex justify-between text-sm">
+                            <span class="like-btn cursor-pointer flex items-center gap-1">
+                                <i class="fa fa-heart"></i>
+                                <span class="like-num">241</span>
+                            </span>
+                            <span class="comment-btn cursor-pointer flex items-center gap-1">
+                                <i class="fa fa-comment"></i>
+                                <span class="comment-num">74</span>
+                            </span>
+                            <span class="fav-btn cursor-pointer flex items-center gap-1">
+                                <i class="fa fa-star-o"></i>
+                                <span class="fav-num">0</span>
+                            </span>
+                            <span class="del-share-btn cursor-pointer text-tea-mid hover:text-tea-red transition-colors" title="删除">
+                                <i class="fa fa-trash-o"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 板块2：问答专区（提问弹窗、赞同、回复交互） -->
+    <section id="qa" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <h3 class="text-3xl font-song text-tea-dark mb-2">新手问答专区</h3>
+                    <p class="text-tea-mid">有问必答，老茶客在线答疑</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <input type="text" class="search-box-light rounded-lg px-3 py-2 text-sm outline-none w-40 md:w-56" id="qaSearch" placeholder="搜索问答...">
+                    <button id="openAskModal" class="border border-tea-dark px-5 py-2 rounded-lg hover:bg-tea-dark hover:text-white transition-all">
+                        <i class="fa fa-plus mr-1"></i>发起提问
+                    </button>
+                </div>
+            </div>
+            <div class="space-y-5" id="qaList">
+                <!-- 问答条目1 -->
+                <div class="border border-tea-mid/20 rounded-xl p-5 card-shadow" data-id="qa_1">
+                    <div class="flex gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-tea-mid flex items-center justify-center text-white shrink-0">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold">新手提问：白茶和绿茶储存方式有什么区别？</h5>
+                            <p class="text-xs text-tea-mid">提问人：茶小白001 · 今日</p>
+                        </div>
+                    </div>
+                    <div class="pl-14 border-l-2 border-tea-mid/30">
+                        <p class="text-sm mb-2">优质回答 · 老茶客阿明：</p>
+                        <p class="text-sm text-tea-dark/80 leading-relaxed">绿茶需要低温密封冷藏，避免氧化；白茶可常温干燥避光长期存放，无需冷藏，适度轻微环境湿度利于转化。</p>
+                    </div>
+                    <div class="mt-3 text-sm text-tea-mid flex gap-5 pl-14 items-center">
+                        <span class="agree-btn cursor-pointer flex items-center gap-1">
+                            <i class="fa fa-thumbs-up"></i>
+                            <span class="agree-num">47</span>赞同
+                        </span>
+                        <span class="reply-btn cursor-pointer flex items-center gap-1">
+                            <i class="fa fa-reply"></i><span class="reply-num">0</span> 回复
+                        </span>
+                        <span class="del-qa-btn cursor-pointer hover:text-tea-red transition-colors" title="删除">
+                            <i class="fa fa-trash-o"></i>
+                        </span>
+                    </div>
+                </div>
+                <!-- 问答条目2 -->
+                <div class="border border-tea-mid/20 rounded-xl p-5 card-shadow" data-id="qa_2">
+                    <div class="flex gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-tea-mid flex items-center justify-center text-white shrink-0">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold">普洱生茶是不是越苦越好？</h5>
+                            <p class="text-xs text-tea-mid">提问人：刚入坑普洱 · 昨天</p>
+                        </div>
+                    </div>
+                    <div class="pl-14 border-l-2 border-tea-mid/30">
+                        <p class="text-sm mb-2">优质回答 · 山野茶客：</p>
+                        <p class="text-sm text-tea-dark/80 leading-relaxed">不是，优质生茶苦能快速化开，回甘生津明显；单纯苦涩不化、锁喉的茶叶品质较差，多为小树台地茶。</p>
+                    </div>
+                    <div class="mt-3 text-sm text-tea-mid flex gap-5 pl-14 items-center">
+                        <span class="agree-btn cursor-pointer flex items-center gap-1">
+                            <i class="fa fa-thumbs-up"></i>
+                            <span class="agree-num">89</span>赞同
+                        </span>
+                        <span class="reply-btn cursor-pointer flex items-center gap-1">
+                            <i class="fa fa-reply"></i><span class="reply-num">0</span> 回复
+                        </span>
+                        <span class="del-qa-btn cursor-pointer hover:text-tea-red transition-colors" title="删除">
+                            <i class="fa fa-trash-o"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 板块3：线上斗茶（参赛弹窗、投票交互） -->
+    <section id="fighttea" class="py-16 bg-tea-dark text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-song mb-3">线上斗茶活动</h3>
+                <p class="text-tea-light/70">月度主题斗茶赛，全民投票评选好茶，赢取茶礼</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="border border-tea-mid/40 rounded-xl p-6 text-center">
+                    <div class="text-5xl text-tea-red mb-4"><i class="fa fa-trophy"></i></div>
+                    <h4 class="text-xl mb-2">本期赛事：夏季清香绿茶斗茶赛</h4>
+                    <p class="text-tea-light/70 text-sm mb-5">活动剩余：<span id="fightCountdown" class="countdown-num">3天14时00分</span></p>
+                    <button id="openFightModal" class="w-full bg-tea-red py-2 rounded-lg ink-hover">立即参赛投稿</button>
+                </div>
+                <div class="lg:col-span-2">
+                    <div class="flex justify-between items-center mb-4">
+                        <h4>当前热门参赛作品（点击投票）</h4>
+                        <span class="text-sm text-tea-light/70">剩余票数：<span id="voteRemain" class="countdown-num">2</span></span>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <div class="bg-white/10 rounded-lg p-3 vote-item cursor-pointer">
+                            <img src="image/安吉白茶.jpg" class="w-full h-32 object-cover rounded mb-2">
+                            <p class="text-sm">安吉白茶 · 票数 <span class="vote-num">312</span></p>
+                        </div>
+                        <div class="bg-white/10 rounded-lg p-3 vote-item cursor-pointer">
+                            <img src="image/黄山毛峰.jpg" class="w-full h-32 object-cover rounded mb-2">
+                            <p class="text-sm">黄山毛峰 · 票数 <span class="vote-num">276</span></p>
+                        </div>
+                        <div class="bg-white/10 rounded-lg p-3 vote-item cursor-pointer">
+                            <img src="image/洞庭碧螺春.jpg" class="w-full h-32 object-cover rounded mb-2">
+                            <p class="text-sm">洞庭碧螺春 · 票数 <span class="vote-num">198</span></p>
+                        </div>
+                        <div class="bg-white/10 rounded-lg p-3 vote-item cursor-pointer">
+                            <img src="image/信阳毛尖.png" class="w-full h-32 object-cover rounded mb-2">
+                            <p class="text-sm">信阳毛尖 · 票数 <span class="vote-num">245</span></p>
+                        </div>
+                        <div class="bg-white/10 rounded-lg p-3 vote-item cursor-pointer">
+                            <img src="image/太平猴魁.jpg" class="w-full h-32 object-cover rounded mb-2">
+                            <p class="text-sm">太平猴魁 · 票数 <span class="vote-num">167</span></p>
+                        </div>
+                        <div class="bg-white/10 rounded-lg p-3 vote-item cursor-pointer">
+                            <img src="image/六安瓜片.jpg" class="w-full h-32 object-cover rounded mb-2">
+                            <p class="text-sm">六安瓜片 · 票数 <span class="vote-num">203</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 板块4：茶知识打卡（答题交互、打卡按钮） -->
+    <section id="checkin" class="py-16 bg-tea-light/40">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <h3 class="text-3xl font-song text-tea-dark mb-2">茶知识打卡挑战</h3>
+                    <p class="text-tea-mid">每日学茶，累计打卡兑换茶具茶样</p>
+                </div>
+                <button id="doCheckIn" class="bg-tea-dark text-white px-5 py-2 rounded-lg ink-hover">
+                    <i class="fa fa-calendar-check-o mr-1"></i>今日打卡
+                </button>
+            </div>
+            <div class="bg-white rounded-xl p-6 card-shadow">
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/3">
+                        <h5 class="font-bold text-lg mb-4">我的打卡进度</h5>
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="text-4xl font-song text-tea-red" id="dayCount">0</span>
+                            <span class="text-tea-mid">连续打卡天数</span>
+                        </div>
+                        <div class="w-full h-3 bg-tea-light rounded-full overflow-hidden relative">
+                            <div class="h-full bg-tea-red transition-all duration-700 ease-out" id="progressBar" style="width:0%"></div>
+                        </div>
+                        <div class="flex justify-between text-xs text-tea-mid mt-2">
+                            <span id="progressText">已完成 64%</span>
+                            <span id="progressRemain">距离月度大奖还差9天</span>
+                        </div>
+                        <div class="mt-4 p-3 bg-tea-light/50 rounded-lg">
+                            <p class="text-xs text-tea-dark/70"><i class="fa fa-info-circle mr-1 text-tea-red"></i>每答对1题+5积分，打卡额外+10积分</p>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 border-l border-tea-mid/20 pl-8">
+                        <h5 class="font-bold text-lg mb-4">今日茶知识题目</h5>
+                        <p class="mb-4">问题：六大茶类中唯一属于后发酵茶的是？</p>
+                        <div class="grid grid-cols-2 gap-3" id="answerBox">
+                            <div class="option border border-tea-mid/30 p-3 rounded-lg hover:bg-tea-mid/10 cursor-pointer">绿茶</div>
+                            <div class="option border border-tea-mid/30 p-3 rounded-lg hover:bg-tea-mid/10 cursor-pointer">黑茶</div>
+                            <div class="option border border-tea-mid/30 p-3 rounded-lg hover:bg-tea-mid/10 cursor-pointer">红茶</div>
+                            <div class="option border border-tea-mid/30 p-3 rounded-lg hover:bg-tea-mid/10 cursor-pointer">乌龙茶</div>
+                        </div>
+                        <p class="mt-4 text-tea-red hidden" id="answerTip">回答正确！黑茶为后发酵茶，可完成今日打卡</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 板块4.5：积分兑换 -->
+    <section id="redeem" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-song text-tea-dark mb-3">积分兑换中心</h3>
+                <p class="text-tea-mid">学茶赚积分，好茶好礼等你换</p>
+                <div class="mt-4 inline-flex items-center gap-2 bg-tea-light px-5 py-2 rounded-full">
+                    <i class="fa fa-star text-tea-red"></i>
+                    <span class="text-tea-dark font-bold">当前积分：<span id="redeemPoints">0</span></span>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-tea-light rounded-xl p-5 card-shadow text-center hover:-translate-y-1 transition-all">
+                    <div class="w-16 h-16 bg-tea-mid/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-coffee text-3xl text-tea-red"></i>
+                    </div>
+                    <h5 class="font-bold mb-1">精品茶样</h5>
+                    <p class="text-xs text-tea-mid mb-3">随机茶样 5g 体验装</p>
+                    <div class="text-tea-red font-bold text-lg mb-3"><i class="fa fa-star text-xs"></i> 50积分</div>
+                    <button class="redeem-btn w-full bg-tea-dark text-white py-2 rounded-lg text-sm hover:bg-tea-red transition-colors" data-cost="50" data-name="精品茶样">立即兑换</button>
+                </div>
+                <div class="bg-tea-light rounded-xl p-5 card-shadow text-center hover:-translate-y-1 transition-all">
+                    <div class="w-16 h-16 bg-tea-mid/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-leaf text-3xl text-tea-red"></i>
+                    </div>
+                    <h5 class="font-bold mb-1">紫砂壶小杯</h5>
+                    <p class="text-xs text-tea-mid mb-3">手工紫砂品茗杯一只</p>
+                    <div class="text-tea-red font-bold text-lg mb-3"><i class="fa fa-star text-xs"></i> 120积分</div>
+                    <button class="redeem-btn w-full bg-tea-dark text-white py-2 rounded-lg text-sm hover:bg-tea-red transition-colors" data-cost="120" data-name="紫砂壶小杯">立即兑换</button>
+                </div>
+                <div class="bg-tea-light rounded-xl p-5 card-shadow text-center hover:-translate-y-1 transition-all">
+                    <div class="w-16 h-16 bg-tea-mid/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-book text-3xl text-tea-red"></i>
+                    </div>
+                    <h5 class="font-bold mb-1">茶知识手册</h5>
+                    <p class="text-xs text-tea-mid mb-3">《中国茶文化入门》电子书</p>
+                    <div class="text-tea-red font-bold text-lg mb-3"><i class="fa fa-star text-xs"></i> 80积分</div>
+                    <button class="redeem-btn w-full bg-tea-dark text-white py-2 rounded-lg text-sm hover:bg-tea-red transition-colors" data-cost="80" data-name="茶知识手册">立即兑换</button>
+                </div>
+                <div class="bg-tea-light rounded-xl p-5 card-shadow text-center hover:-translate-y-1 transition-all">
+                    <div class="w-16 h-16 bg-tea-mid/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-ticket text-3xl text-tea-red"></i>
+                    </div>
+                    <h5 class="font-bold mb-1">线下茶会券</h5>
+                    <p class="text-xs text-tea-mid mb-3">免费参加一次线下茶会</p>
+                    <div class="text-tea-red font-bold text-lg mb-3"><i class="fa fa-star text-xs"></i> 200积分</div>
+                    <button class="redeem-btn w-full bg-tea-dark text-white py-2 rounded-lg text-sm hover:bg-tea-red transition-colors" data-cost="200" data-name="线下茶会券">立即兑换</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 板块5：线下茶会报名（报名弹窗） -->
+    <section id="activity" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-song text-tea-dark mb-3">线下茶会 & 茶山游报名通道</h3>
+                <p class="text-tea-mid">线上相聚，线下相逢，拉近茶友距离</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 活动1 -->
+                <div class="rounded-xl overflow-hidden card-shadow group" data-id="act_1">
+                    <div class="h-44 overflow-hidden img-preview cursor-pointer">
+                        <img src="image/cr.png" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500" alt="城市品茶会">
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs bg-tea-red/10 text-tea-red px-2 py-1 rounded">城市茶会</span>
+                        <h4 class="font-bold mt-2 text-lg">初夏乌龙品鉴雅集</h4>
+                        <div class="text-sm text-tea-mid mt-3 space-y-1">
+                            <p><i class="fa fa-calendar mr-1"></i> 2026.06.22 14:00</p>
+                            <p><i class="fa fa-map-marker mr-1"></i> 城市文创茶空间</p>
+                            <p><i class="fa fa-users mr-1"></i> 剩余名额：12</p>
+                        </div>
+                        <button class="w-full mt-4 border border-tea-red text-tea-red py-2 rounded-lg hover:bg-tea-red hover:text-white transition-all signUpBtn">立即报名</button>
+                    </div>
+                </div>
+                <!-- 活动2 -->
+                <div class="rounded-xl overflow-hidden card-shadow group" data-id="act_2">
+                    <div class="h-44 overflow-hidden img-preview cursor-pointer">
+                        <img src="image/yx.png" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500" alt="茶山研学">
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs bg-tea-dark/10 text-tea-dark px-2 py-1 rounded">茶山研学</span>
+                        <h4 class="font-bold mt-2 text-lg">福建武夷山岩茶茶山三日行</h4>
+                        <div class="text-sm text-tea-mid mt-3 space-y-1">
+                            <p><i class="fa fa-calendar mr-1"></i> 2026.07.10-07.12</p>
+                            <p><i class="fa fa-map-marker mr-1"></i> 武夷山正岩核心产区</p>
+                            <p><i class="fa fa-users mr-1"></i> 剩余名额：6</p>
+                        </div>
+                        <button class="w-full mt-4 border border-tea-red text-tea-red py-2 rounded-lg hover:bg-tea-red hover:text-white transition-all signUpBtn">立即报名</button>
+                    </div>
+                </div>
+                <!-- 活动3 -->
+                <div class="rounded-xl overflow-hidden card-shadow group" data-id="act_3">
+                    <div class="h-44 overflow-hidden img-preview cursor-pointer">
+                        <img src="image/fxh.png" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500" alt="白茶交流会">
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs bg-tea-mid/10 text-tea-mid px-2 py-1 rounded">专题交流会</span>
+                        <h4 class="font-bold mt-2 text-lg">福鼎白茶仓储转化线下分享会</h4>
+                        <div class="text-sm text-tea-mid mt-3 space-y-1">
+                            <p><i class="fa fa-calendar mr-1"></i> 2026.06.28 10:00</p>
+                            <p><i class="fa fa-map-marker mr-1"></i> 白茶文化体验馆</p>
+                            <p><i class="fa fa-users mr-1"></i> 剩余名额：18</p>
+                        </div>
+                        <button class="w-full mt-4 border border-tea-red text-tea-red py-2 rounded-lg hover:bg-tea-red hover:text-white transition-all signUpBtn">立即报名</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 创作者激励计划 -->
+    <section id="incentive" class="py-16 bg-tea-light/40">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-song text-tea-dark mb-3">创作者激励计划</h3>
+                <p class="text-tea-mid">发布优质内容赢积分，区块链存证保护版权</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h4 class="text-xl font-song text-tea-dark mb-4">创作者积分规则</h4>
+                    <ul class="space-y-3 text-sm text-tea-dark/80 leading-relaxed">
+                        <li class="flex items-start gap-2"><span class="inline-block w-2 h-2 rounded-full bg-tea-red mt-1.5 shrink-0"></span>发布原创内容，每篇获得 10-50 积分（根据内容质量评定）</li>
+                        <li class="flex items-start gap-2"><span class="inline-block w-2 h-2 rounded-full bg-tea-red mt-1.5 shrink-0"></span>获得社区互动（点赞、评论、收藏），每条互动获得 2 积分</li>
+                        <li class="flex items-start gap-2"><span class="inline-block w-2 h-2 rounded-full bg-tea-red mt-1.5 shrink-0"></span>内容被推荐至首页精选，额外奖励 100 积分</li>
+                        <li class="flex items-start gap-2"><span class="inline-block w-2 h-2 rounded-full bg-tea-red mt-1.5 shrink-0"></span>每月累计积分前10名，获得非遗茶品盲盒一份</li>
+                        <li class="flex items-start gap-2"><span class="inline-block w-2 h-2 rounded-full bg-tea-red mt-1.5 shrink-0"></span>积分可兑换茶品、茶器、课程优惠券等丰富权益</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h4 class="text-xl font-song text-tea-dark mb-4">区块链存证确权</h4>
+                    <p class="text-sm text-tea-dark/80 leading-relaxed mb-4">为保护每一位创作者的知识产权，平台引入区块链数字存证技术，为您的原创内容提供不可篡改的时间戳证明。</p>
+                    <ul class="space-y-3 text-sm text-tea-dark/80 leading-relaxed">
+                        <li class="flex items-start gap-2"><span class="inline-block w-2 h-2 rounded-full bg-tea-red mt-1.5 shrink-0"></span>发布内容自动上链存证，生成唯一数字指纹</li>
+                        <li class="flex items-start gap-2"><span class="inline-block w-2 h-2 rounded-full bg-tea-red mt-1.5 shrink-0"></span>支持一键导出存证证书，可用于版权维权</li>
+                        <li class="flex items-start gap-2"><span class="inline-block w-2 h-2 rounded-full bg-tea-red mt-1.5 shrink-0"></span>与国家版权局数字登记平台对接，提供双重保障</li>
+                        <li class="flex items-start gap-2"><span class="inline-block w-2 h-2 rounded-full bg-tea-red mt-1.5 shrink-0"></span>创作者可自主选择公开或私密存证模式</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 热门话题标签云 & 图片轮播 -->
+    <section id="topics" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-10">
+                <h3 class="text-3xl font-song text-tea-dark mb-3">热门话题</h3>
+                <p class="text-tea-mid">点击标签查看话题大图</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 mb-10" id="tagCloud">
+                <a class="tag-item px-4 py-2 rounded-full border border-tea-mid/30 text-sm text-tea-dark/80 hover:bg-tea-red hover:text-white hover:border-tea-red transition-all cursor-pointer bg-tea-red/10 text-tea-red border-tea-red font-medium" data-topic="spring"># 春茶上新</a>
+                <a class="tag-item px-4 py-2 rounded-full border border-tea-mid/30 text-sm text-tea-dark/80 hover:bg-tea-red hover:text-white hover:border-tea-red transition-all cursor-pointer" data-topic="intangible"># 非遗制茶</a>
+                <a class="tag-item px-4 py-2 rounded-full border border-tea-mid/30 text-sm text-tea-dark/80 hover:bg-tea-red hover:text-white hover:border-tea-red transition-all cursor-pointer bg-tea-red/10 text-tea-red border-tea-red font-medium" data-topic="wuyi"># 武夷岩茶</a>
+                <a class="tag-item px-4 py-2 rounded-full border border-tea-mid/30 text-sm text-tea-dark/80 hover:bg-tea-red hover:text-white hover:border-tea-red transition-all cursor-pointer" data-topic="teaware"># 茶器鉴赏</a>
+                <a class="tag-item px-4 py-2 rounded-full border border-tea-mid/30 text-sm text-tea-dark/80 hover:bg-tea-red hover:text-white hover:border-tea-red transition-all cursor-pointer" data-topic="teaart"># 茶道美学</a>
+                <a class="tag-item px-4 py-2 rounded-full border border-tea-mid/30 text-sm text-tea-dark/80 hover:bg-tea-red hover:text-white hover:border-tea-red transition-all cursor-pointer bg-tea-red/10 text-tea-red border-tea-red font-medium" data-topic="teamount"># 茶山行记</a>
+                <a class="tag-item px-4 py-2 rounded-full border border-tea-mid/30 text-sm text-tea-dark/80 hover:bg-tea-red hover:text-white hover:border-tea-red transition-all cursor-pointer" data-topic="white"># 白茶收藏</a>
+                <a class="tag-item px-4 py-2 rounded-full border border-tea-mid/30 text-sm text-tea-dark/80 hover:bg-tea-red hover:text-white hover:border-tea-red transition-all cursor-pointer" data-topic="puer"># 普洱年份</a>
+                <a class="tag-item px-4 py-2 rounded-full border border-tea-mid/30 text-sm text-tea-dark/80 hover:bg-tea-red hover:text-white hover:border-tea-red transition-all cursor-pointer" data-topic="tableset"># 茶席布置</a>
+                <a class="tag-item px-4 py-2 rounded-full border border-tea-mid/30 text-sm text-tea-dark/80 hover:bg-tea-red hover:text-white hover:border-tea-red transition-all cursor-pointer bg-tea-red/10 text-tea-red border-tea-red font-medium" data-topic="handmade"># 手工制茶</a>
+                <a class="tag-item px-4 py-2 rounded-full border border-tea-mid/30 text-sm text-tea-dark/80 hover:bg-tea-red hover:text-white hover:border-tea-red transition-all cursor-pointer" data-topic="teapoem"># 茶诗赏析</a>
+                <a class="tag-item px-4 py-2 rounded-full border border-tea-mid/30 text-sm text-tea-dark/80 hover:bg-tea-red hover:text-white hover:border-tea-red transition-all cursor-pointer" data-topic="dialect"># 方言茶文化</a>
+                <a class="tag-item px-4 py-2 rounded-full border border-tea-mid/30 text-sm text-tea-dark/80 hover:bg-tea-red hover:text-white hover:border-tea-red transition-all cursor-pointer" data-topic="health"># 茶与健康</a>
+                <a class="tag-item px-4 py-2 rounded-full border border-tea-mid/30 text-sm text-tea-dark/80 hover:bg-tea-red hover:text-white hover:border-tea-red transition-all cursor-pointer" data-topic="teaman"># 茶人故事</a>
+                <a class="tag-item px-4 py-2 rounded-full border border-tea-mid/30 text-sm text-tea-dark/80 hover:bg-tea-red hover:text-white hover:border-tea-red transition-all cursor-pointer bg-tea-red/10 text-tea-red border-tea-red font-medium" data-topic="tieguanyin"># 铁观音品鉴</a>
+                <a class="tag-item px-4 py-2 rounded-full border border-tea-mid/30 text-sm text-tea-dark/80 hover:bg-tea-red hover:text-white hover:border-tea-red transition-all cursor-pointer" data-topic="gaiwan"># 盖碗泡法</a>
+                <a class="tag-item px-4 py-2 rounded-full border border-tea-mid/30 text-sm text-tea-dark/80 hover:bg-tea-red hover:text-white hover:border-tea-red transition-all cursor-pointer" data-topic="space"># 茶空间设计</a>
+                <a class="tag-item px-4 py-2 rounded-full border border-tea-mid/30 text-sm text-tea-dark/80 hover:bg-tea-red hover:text-white hover:border-tea-red transition-all cursor-pointer" data-topic="oldtree"># 古树茶</a>
+            </div>
+            <!-- 单张大图轮播 -->
+            <div class="max-w-4xl mx-auto relative border border-tea-mid/20 rounded-xl overflow-hidden bg-white">
+                <button class="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-tea-red/75 text-white text-xl flex items-center justify-center hover:bg-tea-red transition-colors" id="prevBtn">&lt;</button>
+                <button class="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-tea-red/75 text-white text-xl flex items-center justify-center hover:bg-tea-red transition-colors" id="nextBtn">&gt;</button>
+                <div class="overflow-hidden">
+                    <div class="flex transition-transform duration-500" id="carouselTrack">
+                        <div class="topic-slide min-w-full" data-key="spring"><img src="image/春茶上新.png" class="w-full h-[420px] object-cover" alt="春茶上新"><p class="text-center text-tea-dark text-lg py-3">#春茶上新</p></div>
+                        <div class="topic-slide min-w-full" data-key="intangible"><img src="image/杀青.png" class="w-full h-[420px] object-cover" alt="非遗制茶"><p class="text-center text-tea-dark text-lg py-3">#非遗制茶</p></div>
+                        <div class="topic-slide min-w-full" data-key="wuyi"><img src="image/武夷岩茶.png" class="w-full h-[420px] object-cover" alt="武夷岩茶"><p class="text-center text-tea-dark text-lg py-3">#武夷岩茶</p></div>
+                        <div class="topic-slide min-w-full" data-key="teaware"><img src="image/茶器鉴赏.png" class="w-full h-[420px] object-cover" alt="茶器鉴赏"><p class="text-center text-tea-dark text-lg py-3">#茶器鉴赏</p></div>
+                        <div class="topic-slide min-w-full" data-key="teaart"><img src="image/茶道美学.png" class="w-full h-[420px] object-cover" alt="茶道美学"><p class="text-center text-tea-dark text-lg py-3">#茶道美学</p></div>
+                        <div class="topic-slide min-w-full" data-key="teamount"><img src="image/茶山行记.png" class="w-full h-[420px] object-cover" alt="茶山行记"><p class="text-center text-tea-dark text-lg py-3">#茶山行记</p></div>
+                        <div class="topic-slide min-w-full" data-key="white"><img src="image/白茶收藏.png" class="w-full h-[420px] object-cover" alt="白茶收藏"><p class="text-center text-tea-dark text-lg py-3">#白茶收藏</p></div>
+                        <div class="topic-slide min-w-full" data-key="puer"><img src="image/普洱年份.png" class="w-full h-[420px] object-cover" alt="普洱年份"><p class="text-center text-tea-dark text-lg py-3">#普洱年份</p></div>
+                        <div class="topic-slide min-w-full" data-key="tableset"><img src="image/茶席布置.png" class="w-full h-[420px] object-cover" alt="茶席布置"><p class="text-center text-tea-dark text-lg py-3">#茶席布置</p></div>
+                        <div class="topic-slide min-w-full" data-key="handmade"><img src="image/杀青.png" class="w-full h-[420px] object-cover" alt="手工制茶"><p class="text-center text-tea-dark text-lg py-3">#手工制茶</p></div>
+                        <div class="topic-slide min-w-full" data-key="teapoem"><img src="image/茶经.jpg" class="w-full h-[420px] object-cover" alt="茶诗赏析"><p class="text-center text-tea-dark text-lg py-3">#茶诗赏析</p></div>
+                        <div class="topic-slide min-w-full" data-key="dialect"><img src="image/方言茶文化.png" class="w-full h-[420px] object-cover" alt="方言茶文化"><p class="text-center text-tea-dark text-lg py-3">#方言茶文化</p></div>
+                        <div class="topic-slide min-w-full" data-key="health"><img src="image/茶与健康.png" class="w-full h-[420px] object-cover" alt="茶与健康"><p class="text-center text-tea-dark text-lg py-3">#茶与健康</p></div>
+                        <div class="topic-slide min-w-full" data-key="teaman"><img src="image/茶人故事.png" class="w-full h-[420px] object-cover" alt="茶人故事"><p class="text-center text-tea-dark text-lg py-3">#茶人故事</p></div>
+                        <div class="topic-slide min-w-full" data-key="tieguanyin"><img src="image/铁观音品鉴.png" class="w-full h-[420px] object-cover" alt="铁观音品鉴"><p class="text-center text-tea-dark text-lg py-3">#铁观音品鉴</p></div>
+                        <div class="topic-slide min-w-full" data-key="gaiwan"><img src="image/盖碗泡法.png" class="w-full h-[420px] object-cover" alt="盖碗泡法"><p class="text-center text-tea-dark text-lg py-3">#盖碗泡法</p></div>
+                        <div class="topic-slide min-w-full" data-key="space"><img src="image/茶空间设计.png" class="w-full h-[420px] object-cover" alt="茶空间设计"><p class="text-center text-tea-dark text-lg py-3">#茶空间设计</p></div>
+                        <div class="topic-slide min-w-full" data-key="oldtree"><img src="image/古茶树.png" class="w-full h-[420px] object-cover" alt="古树茶"><p class="text-center text-tea-dark text-lg py-3">#古树茶</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 社区价值闭环说明 -->
+    <section class="py-16 bg-tea-black text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h3 class="text-3xl font-song mb-6">社区核心价值闭环</h3>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 text-lg mb-10">
+                    <span class="bg-tea-red px-4 py-2 rounded-lg">学习茶知识</span>
+                    <i class="fa fa-long-arrow-right text-tea-mid"></i>
+                    <span class="bg-tea-mid px-4 py-2 rounded-lg">分享晒茶交流</span>
+                    <i class="fa fa-long-arrow-right text-tea-mid"></i>
+                    <span class="bg-tea-red px-4 py-2 rounded-lg">再深耕学习</span>
+                </div>
+                <p class="text-tea-light/70 leading-loose">
+                    本社区以搭建茶友私域交流平台为核心，沉淀海量UGC茶叶内容，将单向内容输出转化双向互动；通过晒单、问答、斗茶、打卡、线下活动多维度提升用户粘性，建立用户归属感，支撑平台长期稳定运营。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-tea-black/90 text-tea-light py-10">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fa fa-leaf text-tea-red text-xl"></i>
+                        <h4 class="text-xl font-song">茶语社</h4>
+                    </div>
+                    <p class="text-sm text-tea-light/60">国内专业茶友UGC互动社区，以茶会友</p>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-3">社区板块</h5>
+                    <div class="space-y-2 text-sm text-tea-light/60">
+                        <a href="#share" class="block hover:text-tea-red">晒茶大会</a>
+                        <a href="#qa" class="block hover:text-tea-red">问答专区</a>
+                        <a href="#fighttea" class="block hover:text-tea-red">线上斗茶</a>
+                        <a href="#checkin" class="block hover:text-tea-red">茶知识打卡</a>
+                        <a href="#redeem" class="block hover:text-tea-red">积分兑换</a>
+                        <a href="#activity" class="block hover:text-tea-red">线下茶会</a>
+                        <a href="#incentive" class="block hover:text-tea-red">创作者激励</a>
+                        <a href="#topics" class="block hover:text-tea-red">热门话题</a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-3">帮助中心</h5>
+                    <div class="space-y-2 text-sm text-tea-light/60">
+                        <a href="#" class="block hover:text-tea-red footer-rule-link" data-rule="community">社区规范</a>
+                        <a href="#" class="block hover:text-tea-red footer-rule-link" data-rule="guide">投稿指南</a>
+                        <a href="#" class="block hover:text-tea-red footer-rule-link" data-rule="activity">活动规则</a>
+                        <a href="#" class="block hover:text-tea-red footer-rule-link" data-rule="points">积分兑换</a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-3">联系我们</h5>
+                    <div class="space-y-2 text-sm text-tea-light/60">
+                        <p><i class="fa fa-weixin mr-2"></i>官方茶友群</p>
+                        <p><i class="fa fa-envelope mr-2"></i>service@chayushe.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-10 pt-6 border-t border-tea-mid/30 text-center text-xs text-tea-light/50">
+                © 2026 茶语社 版权所有 | 茶友互动社区
+            </div>
+        </div>
+    </footer>
+    <!-- 回到顶部按钮 -->
+    <div class="back-top-btn" id="backTopBtn"><i class="fa fa-chevron-up"></i></div>
+    <script>
+        /* ========== 用户状态 ========== */
+        (function(){
+            const loginUserStr = localStorage.getItem('loginUser');
+            const userStatus = document.getElementById('userStatus');
+            const mobileUserStatus = document.getElementById('mobileUserStatus');
+            if(loginUserStr && userStatus){
+                try{
+                    const user = JSON.parse(loginUserStr);
+                    const username = user.username || '用户';
+                    const firstChar = username.charAt(0);
+                    const avatarData = localStorage.getItem('teaSpace_avatar');
+                    const avatarHtml = avatarData
+                      ? '<span style="display:inline-block;width:26px;height:26px;border-radius:50%;overflow:hidden;vertical-align:middle;margin-right:4px;cursor:pointer;border:1px solid rgba(255,255,255,0.3);" onclick="location.href=\'tea-space.html\'"><img src="' + avatarData + '" style="width:100%;height:100%;object-fit:cover;" alt="头像"></span>'
+                      : '<span style="display:inline-flex;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c0392b,#922b21);align-items:center;justify-content:center;font-size:12px;color:#f0e8d8;vertical-align:middle;margin-right:4px;cursor:pointer;border:1px solid rgba(255,255,255,0.2);" onclick="location.href=\'tea-space.html\'">' + firstChar + '</span>';
+                    userStatus.innerHTML = avatarHtml + '<a href="tea-space.html" class="text-tea-light hover:text-tea-red transition-colors" title="我的茶空间">' + username + '</a><span class="text-tea-mid">|</span><a href="javascript:void(0)" onclick="showMyJoinsModal()" class="text-tea-light hover:text-tea-red transition-colors">我的参与</a><span class="text-tea-mid">|</span><a href="javascript:void(0)" onclick="localStorage.removeItem(\'loginUser\');location.reload();" class="text-tea-light hover:text-tea-red transition-colors">退出</a>';
+                    if(mobileUserStatus) mobileUserStatus.innerHTML = avatarHtml + ' <a href="tea-space.html">' + username + '</a> | <a href="javascript:void(0)" onclick="showMyJoinsModal()">我的参与</a> | <a href="javascript:void(0)" onclick="localStorage.removeItem(\'loginUser\');location.reload();">退出</a>';
+                }catch(e){}
+            }
+        })();
+
+        /* ========== 工具函数 ========== */
+        const modalWrap = document.getElementById('modalWrap');
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        function showToast(msg) {
+            const t = document.createElement('div');
+            t.className = 'toast-msg';
+            t.textContent = msg;
+            document.body.appendChild(t);
+            setTimeout(() => t.remove(), 2500);
+        }
+
+        function closeModal() {
+            modalWrap.classList.add('hidden');
+            modalWrap.innerHTML = '';
+        }
+
+        /* ========== 数据持久化 ========== */
+        const STORE_KEY = 'chayushe_state_v5';
+        const POINTS_KEY = 'chayushe_points_v5';
+        const defaultState = {
+            likes: {}, agrees: {}, votes: {}, comments: {}, replies: {},
+            favorites: {},
+            checkinDay: 0, lastCheckinDate: '', answeredCorrect: false,
+            shares: [], questions: [],
+            activitySlots: { act_1: 12, act_2: 6, act_3: 18 },
+            nickname: '',
+            quizDoneToday: false, quizCorrectCount: 0,
+            voteCountToday: 0, voteDate: ''
+        };
+
+        function loadState() {
+            try { return { ...defaultState, ...(JSON.parse(localStorage.getItem(STORE_KEY)) || {}) }; }
+            catch { return { ...defaultState }; }
+        }
+        function saveState(s) { localStorage.setItem(STORE_KEY, JSON.stringify(s)); }
+        let state = loadState();
+
+        function loadPoints() {
+            try { return Number(JSON.parse(localStorage.getItem(POINTS_KEY)) || 0); }
+            catch { return 0; }
+        }
+        function savePoints(p) { localStorage.setItem(POINTS_KEY, JSON.stringify(p)); }
+
+        function todayStr() {
+            const d = new Date();
+            return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+        }
+        function getNickname() { return state.nickname || '茶友'; }
+
+        /* ========== 积分系统 ========== */
+        let sessionPoints = loadPoints();
+        function addPoints(n, reason) {
+            sessionPoints += n;
+            savePoints(sessionPoints);
+            document.getElementById('pointsNum').textContent = sessionPoints;
+            document.getElementById('redeemPoints').textContent = sessionPoints;
+            if (n > 0) showToast(reason + ' 积分+' + n);
+        }
+
+        /* ========== 题库（20题，每日随机抽5题） ========== */
+        const quizBank = [
+            { q: '六大茶类中唯一属于后发酵茶的是？', opts: ['绿茶','黑茶','红茶','乌龙茶'], ans: '黑茶', tip: '黑茶为后发酵茶' },
+            { q: '西湖龙井属于什么茶类？', opts: ['绿茶','白茶','黄茶','青茶'], ans: '绿茶', tip: '龙井属于不发酵绿茶' },
+            { q: '铁观音最著名的产地是？', opts: ['武夷山','安溪','西湖','普洱'], ans: '安溪', tip: '安溪铁观音属于乌龙茶类' },
+            { q: '普洱茶主要产自哪个省？', opts: ['福建','浙江','云南','四川'], ans: '云南', tip: '云南是普洱茶的核心产区' },
+            { q: '白茶按嫩度从高到低排列正确的是？', opts: ['寿眉、白牡丹、银针','银针、白牡丹、寿眉','白牡丹、银针、寿眉','寿眉、银针、白牡丹'], ans: '银针、白牡丹、寿眉', tip: '白毫银针最嫩，寿眉最粗老' },
+            { q: '大红袍属于什么茶类？', opts: ['红茶','绿茶','乌龙茶','黑茶'], ans: '乌龙茶', tip: '大红袍是武夷岩茶的代表' },
+            { q: '茶叶中咖啡因含量最高的是？', opts: ['白茶','绿茶','红茶','黑茶'], ans: '绿茶', tip: '不发酵的绿茶保留了较多咖啡因' },
+            { q: '泡茶最适宜的水温范围是？', opts: ['60-70°C','70-80°C','80-100°C','100°C以上'], ans: '80-100°C', tip: '不同茶类水温不同' },
+            { q: '正山小种起源于哪个省？', opts: ['云南','福建','浙江','安徽'], ans: '福建', tip: '正山小种产于福建武夷山' },
+            { q: '以下哪种茶不属于六大茶类？', opts: ['花茶','白茶','黄茶','黑茶'], ans: '花茶', tip: '花茶属于再加工茶' },
+            { q: '君山银针属于什么茶类？', opts: ['绿茶','白茶','黄茶','红茶'], ans: '黄茶', tip: '君山银针是黄茶的代表' },
+            { q: '凤凰单丛产自哪个省？', opts: ['福建','广东','浙江','台湾'], ans: '广东', tip: '凤凰单丛产于广东潮州' },
+            { q: '绿茶的发酵程度是？', opts: ['全发酵','半发酵','不发酵','后发酵'], ans: '不发酵', tip: '绿茶为不发酵茶' },
+            { q: '祁门红茶产自哪个省？', opts: ['福建','云南','安徽','浙江'], ans: '安徽', tip: '祁门红茶产于安徽祁门' },
+            { q: '以下哪种茶属于半发酵茶？', opts: ['龙井','铁观音','普洱','白毫银针'], ans: '铁观音', tip: '铁观音属于半发酵的乌龙茶' },
+            { q: '茶圣陆羽是哪个朝代的人？', opts: ['唐朝','宋朝','明朝','汉朝'], ans: '唐朝', tip: '陆羽著有《茶经》' },
+            { q: '安化黑茶属于哪个省？', opts: ['云南','湖北','湖南','四川'], ans: '湖南', tip: '安化黑茶产于湖南安化' },
+            { q: '冻顶乌龙产自哪个地区？', opts: ['福建','台湾','广东','浙江'], ans: '台湾', tip: '冻顶乌龙是台湾高山茶代表' },
+            { q: '以下哪个不是中国十大名茶？', opts: ['西湖龙井','碧螺春','锡兰红茶','黄山毛峰'], ans: '锡兰红茶', tip: '锡兰红茶产自斯里兰卡' },
+            { q: '茶叶最早作为什么用途？', opts: ['饮料','药物','食品','祭祀'], ans: '药物', tip: '茶叶最早作为药用的记录' }
+        ];
+        let currentQuizIdx = 0;
+        let todayQuizzes = [];
+
+        function initTodayQuizzes() {
+            // Fisher-Yates shuffle, pick 3
+            const shuffled = [...quizBank].sort(() => Math.random() - 0.5);
+            todayQuizzes = shuffled.slice(0, 5);
+            currentQuizIdx = 0;
+        }
+
+        /* ========== 恢复状态 ========== */
+        function restoreUI() {
+            // 如果今天没有打卡，重置答题状态（以系统日期判定）
+            if (state.lastCheckinDate !== todayStr()) {
+                state.answeredCorrect = false;
+                state.quizDoneToday = false;
+                state.quizCorrectCount = 0;
+                saveState(state);
+            }
+            // 积分
+            document.getElementById('pointsNum').textContent = sessionPoints;
+            // 点赞
+            document.querySelectorAll('.like-btn').forEach(btn => {
+                const card = btn.closest('[data-id]');
+                if (!card) return;
+                if (state.likes[card.dataset.id]) {
+                    btn.querySelector('i').classList.add('like-active');
+                    const nb = btn.querySelector('.like-num');
+                    if (nb) nb.innerText = Number(nb.innerText) + 1;
+                }
+            });
+            // 赞同
+            document.querySelectorAll('.agree-btn').forEach(btn => {
+                const card = btn.closest('[data-id]');
+                if (!card) return;
+                if (state.agrees[card.dataset.id]) {
+                    btn.querySelector('i').classList.add('like-active');
+                    const nb = btn.querySelector('.agree-num');
+                    if (nb) nb.innerText = Number(nb.innerText) + 1;
+                }
+            });
+            // 收藏
+            document.querySelectorAll('.fav-btn').forEach(btn => {
+                const card = btn.closest('[data-id]');
+                if (!card) return;
+                if (state.favorites[card.dataset.id]) {
+                    btn.querySelector('i').className = 'fa fa-star fav-active';
+                    const nb = btn.querySelector('.fav-num');
+                    if (nb) nb.innerText = Number(nb.innerText) + 1;
+                }
+            });
+            // 投票（每日重置票数）
+            if (state.voteDate !== todayStr()) {
+                state.voteDate = todayStr();
+                state.voteCountToday = 0;
+                saveState(state);
+            }
+            document.querySelectorAll('.vote-item').forEach((item, idx) => {
+                if (state.votes['fight_' + idx]) {
+                    item.style.outline = '2px solid #2B6B3A';
+                    item.style.outlineOffset = '2px';
+                }
+            });
+            updateVoteRemain();
+            // 打卡
+            document.getElementById('dayCount').innerText = state.checkinDay;
+            const pct = Math.min(Math.round((state.checkinDay / 25) * 100), 100);
+            document.getElementById('progressBar').style.width = pct + '%';
+            document.getElementById('progressText').innerText = '已完成 ' + pct + '%';
+            document.getElementById('progressRemain').innerText = '距离月度大奖还差' + Math.max(0, 25 - state.checkinDay) + '天';
+            if (state.lastCheckinDate === todayStr()) {
+                const cb = document.getElementById('doCheckIn');
+                cb.disabled = true;
+                cb.classList.add('opacity-50', 'cursor-not-allowed');
+                cb.textContent = '今日已打卡';
+            }
+            // 答题
+            if (state.answeredCorrect) {
+                state.quizDoneToday = true;
+                renderQuizDone();
+            }
+            // 活动名额
+            document.querySelectorAll('[data-id^="act_"]').forEach(card => {
+                const id = card.dataset.id;
+                if (state.activitySlots[id] !== undefined) {
+                    card.querySelector('.fa-users').parentElement.innerHTML = '<i class="fa fa-users mr-1"></i> 剩余名额：' + state.activitySlots[id];
+                }
+            });
+            // 动态晒单
+            if (state.shares.length > 0) {
+                const grid = document.getElementById('shareGrid');
+                state.shares.forEach(s => grid.insertAdjacentHTML('afterbegin', createShareCardHTML(s)));
+            }
+            // 动态提问
+            if (state.questions.length > 0) {
+                const list = document.getElementById('qaList');
+                state.questions.forEach(q => list.insertAdjacentHTML('afterbegin', createQuestionHTML(q)));
+            }
+            bindDynamicEvents();
+            // 恢复评论数和回复数（在动态卡片插入后执行）
+            document.querySelectorAll('#shareGrid [data-id]').forEach(card => {
+                const id = card.dataset.id;
+                const cmtArr = state.comments[id];
+                if (cmtArr && cmtArr.length > 0) {
+                    const nb = card.querySelector('.comment-num');
+                    if (nb) nb.innerText = cmtArr.length;
+                }
+            });
+            document.querySelectorAll('#qaList [data-id]').forEach(card => {
+                const id = card.dataset.id;
+                const replyArr = state.replies[id];
+                if (replyArr && replyArr.length > 0) {
+                    const nb = card.querySelector('.reply-num');
+                    if (nb) nb.innerText = replyArr.length;
+                }
+            });
+            initTodayQuizzes();
+            renderQuiz();
+            startCountdown();
+            document.getElementById('redeemPoints').textContent = sessionPoints;
+            // 首次访问弹出昵称设置
+            if (!state.nickname && !localStorage.getItem('chayushe_nickname_shown')) {
+                localStorage.setItem('chayushe_nickname_shown', '1');
+                setTimeout(showNicknameModal, 800);
+            }
+        }
+
+        /* ========== 昵称设置弹窗 ========== */
+        function showNicknameModal() {
+            modalWrap.classList.remove('hidden');
+            modalWrap.innerHTML = `
+                <div class="bg-white w-full max-w-sm rounded-xl p-6 scale-up text-center" onclick="event.stopPropagation()">
+                    <div class="w-16 h-16 bg-tea-mid/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa fa-user text-3xl text-tea-red"></i>
+                    </div>
+                    <h3 class="text-xl font-song text-tea-dark mb-2">欢迎来到茶语社</h3>
+                    <p class="text-sm text-tea-mid mb-5">设置你的茶友昵称，开始茶文化交流之旅</p>
+                    <input id="nicknameInput" class="w-full input-tea-border rounded-lg p-3 outline-none focus:border-tea-red text-center text-base" placeholder="输入你的昵称" maxlength="12">
+                    <button id="saveNicknameBtn" class="w-full mt-4 btn-tea-red text-white py-3 rounded-lg">开始探索</button>
+                </div>`;
+            document.getElementById('saveNicknameBtn').onclick = () => {
+                const name = document.getElementById('nicknameInput').value.trim();
+                if (!name) { showToast('请输入昵称'); return; }
+                state.nickname = name;
+                saveState(state);
+                closeModal();
+                showToast('欢迎你，' + name + '！');
+            };
+        }
+
+        /* ========== 动态 HTML ========== */
+        function createShareCardHTML(s) {
+            const id = s.id || 'share_new_' + Date.now();
+            return `
+            <div class="bg-white rounded-xl overflow-hidden card-shadow group" data-id="${id}">
+                <div class="h-48 overflow-hidden img-preview cursor-pointer">
+                    <img src="${s.img || 'https://picsum.photos/id/1060/400/300'}" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500" alt="${s.title}">
+                </div>
+                <div class="p-4">
+                    <h5 class="font-bold mb-1 share-title cursor-pointer hover:text-tea-red">${s.title}</h5>
+                    <p class="text-xs text-tea-mid mb-3">用户：匿名茶友 · ${s.time || '刚刚'}</p>
+                    <div class="flex justify-between text-sm items-center">
+                        <span class="like-btn cursor-pointer flex items-center gap-1">
+                            <i class="fa fa-heart"></i><span class="like-num">0</span>
+                        </span>
+                        <span class="comment-btn cursor-pointer flex items-center gap-1">
+                            <i class="fa fa-comment"></i><span class="comment-num">0</span>
+                        </span>
+                        <span class="fav-btn cursor-pointer flex items-center gap-1">
+                            <i class="fa fa-star-o"></i><span class="fav-num">0</span>
+                        </span>
+                        <span class="del-share-btn cursor-pointer text-tea-mid hover:text-tea-red transition-colors" title="删除">
+                            <i class="fa fa-trash-o"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function createQuestionHTML(q) {
+            const id = q.id || 'qa_new_' + Date.now();
+            return `
+            <div class="border border-tea-mid/20 rounded-xl p-5 card-shadow" data-id="${id}">
+                <div class="flex gap-3 mb-3">
+                    <div class="w-10 h-10 rounded-full bg-tea-mid flex items-center justify-center text-white shrink-0"><i class="fa fa-user"></i></div>
+                    <div>
+                        <h5 class="font-bold">${q.title}</h5>
+                        <p class="text-xs text-tea-mid">提问人：匿名茶友 · ${q.time || '刚刚'}</p>
+                    </div>
+                </div>
+                <div class="pl-14 border-l-2 border-tea-mid/30">
+                    <p class="text-sm text-tea-dark/80 leading-relaxed">${q.desc || '等待茶友解答...'}</p>
+                </div>
+                <div class="mt-3 text-sm text-tea-mid flex gap-5 pl-14 items-center">
+                    <span class="agree-btn cursor-pointer flex items-center gap-1"><i class="fa fa-thumbs-up"></i><span class="agree-num">0</span>赞同</span>
+                    <span class="reply-btn cursor-pointer flex items-center gap-1"><i class="fa fa-reply"></i><span class="reply-num">0</span> 回复</span>
+                    <span class="del-qa-btn cursor-pointer hover:text-tea-red transition-colors" title="删除"><i class="fa fa-trash-o"></i></span>
+                </div>
+            </div>`;
+        }
+
+        /* ========== 移动端菜单 ========== */
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+        /* ========== 平滑滚动 ========== */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetDom = document.querySelector(this.getAttribute('href'));
+                if (!targetDom) return;
+                e.preventDefault();
+                window.scrollTo({ top: targetDom.offsetTop - 70, behavior: 'smooth' });
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        /* ========== 导航滚动高亮 ========== */
+        const sections = [...document.querySelectorAll('section[id]')];
+        const navLinks = [...document.querySelectorAll('.nav-link')];
+        window.addEventListener('scroll', () => {
+            let current = null;
+            for (let i = sections.length - 1; i >= 0; i--) {
+                if (window.scrollY >= sections[i].offsetTop - 120) { current = sections[i]; break; }
+            }
+            navLinks.forEach(link => link.classList.toggle('active', current && link.getAttribute('href') === '#' + current.id));
+            // 回到顶部按钮
+            document.getElementById('backTopBtn').classList.toggle('visible', window.scrollY > window.innerHeight);
+        });
+
+        /* ========== 回到顶部 ========== */
+        document.getElementById('backTopBtn').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        /* ========== 弹窗关闭 ========== */
+        modalWrap.addEventListener('click', e => { if (e.target === modalWrap) closeModal(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modalWrap.classList.contains('hidden')) closeModal(); });
+
+        /* ========== 全局搜索 ========== */
+        document.getElementById('globalSearch').addEventListener('input', function() {
+            const kw = this.value.trim().toLowerCase();
+            filterCards('shareGrid', '[data-id]', '.share-title, h5', kw);
+            filterCards('qaList', '[data-id]', 'h5', kw);
+        });
+
+        function filterCards(containerId, itemSelector, textSelector, kw) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.querySelectorAll(itemSelector).forEach(card => {
+                const text = card.querySelector(textSelector);
+                if (!text) return;
+                if (!kw || text.innerText.toLowerCase().includes(kw)) {
+                    card.classList.remove('card-hidden');
+                } else {
+                    card.classList.add('card-hidden');
+                }
+            });
+        }
+
+        /* ========== 晒茶搜索 ========== */
+        document.getElementById('shareSearch').addEventListener('input', function() {
+            filterCards('shareGrid', '[data-id]', '.share-title, h5', this.value.trim().toLowerCase());
+        });
+
+        /* ========== 问答搜索 ========== */
+        document.getElementById('qaSearch').addEventListener('input', function() {
+            filterCards('qaList', '[data-id]', 'h5', this.value.trim().toLowerCase());
+        });
+
+        /* ========== 首页快速入口 ========== */
+        document.getElementById('heroPublishShare').addEventListener('click', () => {
+            document.getElementById('openPublishShare').click();
+        });
+        document.getElementById('heroAskModal').addEventListener('click', () => {
+            document.getElementById('openAskModal').click();
+        });
+
+        /* ========== 1. 晒单发布 ========== */
+        document.getElementById('openPublishShare').addEventListener('click', () => {
+            modalWrap.classList.remove('hidden');
+            modalWrap.innerHTML = `
+                <div class="bg-white w-full max-w-lg rounded-xl p-6 scale-up" onclick="event.stopPropagation()">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl text-tea-mid font-song">发布晒茶晒单</h3>
+                        <button onclick="closeModal()" class="text-xl text-tea-black"><i class="fa fa-times"></i></button>
+                    </div>
+                    <div class="space-y-5">
+                        <input id="shareTitle" class="w-full input-tea-border rounded-lg p-4 outline-none focus:border-tea-red text-base" placeholder="标题：例如2025明前龙井品鉴">
+                        <textarea id="shareDesc" class="w-full input-tea-border rounded-lg p-4 h-32 outline-none focus:border-tea-red text-base resize-none" placeholder="写下你的品茶感受、口感测评..."></textarea>
+                        <label class="upload-dashed block rounded-lg p-8 text-center text-tea-mid cursor-pointer relative">
+                            <input type="file" accept="image/*" multiple class="hidden" id="shareFileInput">
+                            <i class="fa fa-camera text-4xl mb-3 block"></i>
+                            <span class="text-lg" id="shareFileLabel">点击上传干茶/茶汤实拍图</span>
+                        </label>
+                        <div id="sharePreviewArea" class="flex flex-wrap gap-2"></div>
+                        <button id="submitShareBtn" class="w-full btn-tea-red text-white py-4 rounded-lg text-lg">提交发布</button>
+                    </div>
+                </div>`;
+            document.getElementById('shareFileInput').addEventListener('change', function() {
+                const area = document.getElementById('sharePreviewArea');
+                area.innerHTML = '';
+                const label = document.getElementById('shareFileLabel');
+                if (this.files.length > 0) {
+                    label.textContent = '已选 ' + this.files.length + ' 张图片';
+                    Array.from(this.files).forEach(file => {
+                        if (!file.type.startsWith('image/')) return;
+                        const reader = new FileReader();
+                        reader.onload = e => { const img = document.createElement('img'); img.src = e.target.result; img.className = 'img-preview-thumb'; area.appendChild(img); };
+                        reader.readAsDataURL(file);
+                    });
+                } else { label.textContent = '点击上传干茶/茶汤实拍图'; }
+            });
+            document.getElementById('submitShareBtn').onclick = () => {
+                const title = document.getElementById('shareTitle').value.trim();
+                const desc = document.getElementById('shareDesc').value.trim();
+                if (!title) { showToast('请输入晒单标题'); return; }
+                const fileInput = document.getElementById('shareFileInput');
+                let imgSrc = 'https://picsum.photos/id/1060/400/300';
+                if (fileInput.files.length > 0) { const p = document.querySelector('#sharePreviewArea img'); if (p) imgSrc = p.src; }
+                const s = { id: 'share_new_' + Date.now(), title, desc, img: imgSrc, time: '刚刚' };
+                state.shares.unshift(s);
+                saveState(state);
+                document.getElementById('shareGrid').insertAdjacentHTML('afterbegin', createShareCardHTML(s));
+                bindDynamicEvents();
+                closeModal();
+                addPoints(5, '发布晒单');
+            };
+        });
+
+        /* ========== 点赞 ========== */
+        function bindLike(btn) {
+            btn.addEventListener('click', function() {
+                const card = this.closest('[data-id]'); if (!card) return;
+                const id = card.dataset.id, numBox = this.querySelector('.like-num');
+                let num = Number(numBox.innerText);
+                if (state.likes[id]) { num--; state.likes[id] = false; this.querySelector('i').classList.remove('like-active'); }
+                else { num++; state.likes[id] = true; this.querySelector('i').classList.add('like-active'); }
+                numBox.innerText = num; saveState(state);
+            });
+        }
+        document.querySelectorAll('.like-btn').forEach(el => { el.dataset.bound = '1'; bindLike(el); });
+
+        /* ========== 收藏 ========== */
+        function bindFav(btn) {
+            btn.addEventListener('click', function() {
+                const card = this.closest('[data-id]'); if (!card) return;
+                const id = card.dataset.id, numBox = this.querySelector('.fav-num');
+                let num = Number(numBox.innerText);
+                if (state.favorites[id]) {
+                    num--; state.favorites[id] = false;
+                    this.querySelector('i').className = 'fa fa-star-o';
+                } else {
+                    num++; state.favorites[id] = true;
+                    this.querySelector('i').className = 'fa fa-star fav-active';
+                    addPoints(2, '收藏晒单');
+                }
+                numBox.innerText = num; saveState(state);
+            });
+        }
+        document.querySelectorAll('.fav-btn').forEach(el => { el.dataset.bound = '1'; bindFav(el); });
+
+        /* ========== 评论 ========== */
+        function bindComment(btn) {
+            btn.addEventListener('click', function() {
+                const card = this.closest('[data-id]'); if (!card) return;
+                const id = card.dataset.id, title = card.querySelector('h5').innerText;
+                const comments = state.comments[id] || [];
+                let commentsHTML = comments.length > 0
+                    ? comments.map((c, i) => '<p class="text-sm text-tea-dark/80 py-1 border-b border-tea-mid/10 flex justify-between items-start"><span><span class="nickname-tag">' + c.user + '</span>：' + c.text + ' <span class="text-xs text-tea-mid">' + c.time + '</span></span><button class="text-xs text-tea-red hover:underline del-comment-btn shrink-0 ml-2" data-cid="' + i + '">删除</button></p>').join('')
+                    : '<p class="text-sm text-tea-mid">暂无评论，快来抢沙发</p>';
+                modalWrap.classList.remove('hidden');
+                modalWrap.innerHTML = `
+                    <div class="bg-white w-full max-w-lg rounded-xl p-6 scale-up max-h-[80vh] flex flex-col" onclick="event.stopPropagation()">
+                        <div class="flex justify-between items-center mb-4 shrink-0">
+                            <h3 class="text-xl text-tea-mid font-song">评论区 · ${title}</h3>
+                            <button onclick="closeModal()" class="text-xl text-tea-black"><i class="fa fa-times"></i></button>
+                        </div>
+                        <div class="overflow-y-auto flex-1 mb-4 pr-1" id="commentListArea">${commentsHTML}</div>
+                        <div class="shrink-0">
+                            <textarea id="commentInput" class="w-full input-tea-border rounded-lg p-4 h-20 outline-none focus:border-tea-red resize-none" placeholder="写下你的评论..."></textarea>
+                            <button id="sendCommentBtn" class="w-full mt-3 btn-tea-red text-white py-3 rounded-lg">发送评论</button>
+                        </div>
+                    </div>`;
+                // 删除评论
+                document.querySelectorAll('.del-comment-btn').forEach(dbtn => {
+                    dbtn.addEventListener('click', function() {
+                        const cid = Number(this.dataset.cid);
+                        if (state.comments[id]) { state.comments[id].splice(cid, 1); saveState(state); }
+                        const numEl = btn.querySelector('.comment-num') || btn.querySelector('span:last-child');
+                        if (numEl) numEl.innerText = (state.comments[id] || []).length;
+                        this.closest('p').remove();
+                        showToast('评论已删除');
+                    });
+                });
+                document.getElementById('sendCommentBtn').onclick = () => {
+                    const text = document.getElementById('commentInput').value.trim();
+                    if (!text) { showToast('请输入评论内容'); return; }
+                    if (!state.comments[id]) state.comments[id] = [];
+                    state.comments[id].push({ user: getNickname(), text, time: '刚刚' });
+                    saveState(state);
+                    const numEl = btn.querySelector('.comment-num') || btn.querySelector('span:last-child');
+                    if (numEl) numEl.innerText = state.comments[id].length;
+                    const listArea = document.getElementById('commentListArea');
+                    const newIdx = state.comments[id].length - 1;
+                    listArea.insertAdjacentHTML('beforeend',
+                        '<p class="text-sm text-tea-dark/80 py-1 border-b border-tea-mid/10 flex justify-between items-start"><span><span class="nickname-tag">' + getNickname() + '</span>：' + text + ' <span class="text-xs text-tea-mid">刚刚</span></span><button class="text-xs text-tea-red hover:underline del-comment-btn shrink-0 ml-2" data-cid="' + newIdx + '">删除</button></p>');
+                    listArea.querySelector('.del-comment-btn:last-child').addEventListener('click', function() {
+                        const cid = Number(this.dataset.cid);
+                        if (state.comments[id]) { state.comments[id].splice(cid, 1); saveState(state); }
+                        const numEl = btn.querySelector('.comment-num') || btn.querySelector('span:last-child');
+                        if (numEl) numEl.innerText = (state.comments[id] || []).length;
+                        this.closest('p').remove();
+                        showToast('评论已删除');
+                    });
+                    listArea.scrollTop = listArea.scrollHeight;
+                    document.getElementById('commentInput').value = '';
+                    addPoints(3, '发表评论');
+                };
+            });
+        }
+        document.querySelectorAll('.comment-btn').forEach(el => { el.dataset.bound = '1'; bindComment(el); });
+
+        /* ========== 晒单详情弹窗 ========== */
+        function bindShareDetail(el) {
+            el.addEventListener('click', function(e) {
+                if (e.target.closest('.like-btn') || e.target.closest('.comment-btn') || e.target.closest('.fav-btn') || e.target.closest('.img-preview') || e.target.closest('.del-share-btn')) return;
+                const card = this.closest('[data-id]'); if (!card) return;
+                const id = card.dataset.id;
+                const title = card.querySelector('h5').innerText;
+                const img = card.querySelector('.img-preview img');
+                const imgSrc = img ? img.src : '';
+                // find desc from state
+                let desc = '';
+                const found = state.shares.find(s => s.id === id);
+                if (found) desc = found.desc || '';
+                modalWrap.classList.remove('hidden');
+                modalWrap.innerHTML = `
+                    <div class="bg-white w-full max-w-lg rounded-xl overflow-hidden scale-up" onclick="event.stopPropagation()">
+                        ${imgSrc ? '<img src="' + imgSrc + '" class="w-full h-56 object-cover">' : ''}
+                        <div class="p-6">
+                            <h3 class="text-xl font-song font-bold mb-3">${title}</h3>
+                            <p class="text-sm text-tea-dark/80 leading-relaxed mb-4">${desc || '茶友分享了这款好茶，快来看看大家的评论吧！'}</p>
+                            <button onclick="closeModal()" class="w-full btn-tea-red text-white py-2 rounded-lg">关闭</button>
+                        </div>
+                    </div>`;
+            });
+        }
+        document.querySelectorAll('#shareGrid [data-id]').forEach(card => {
+            card.style.cursor = 'pointer';
+            bindShareDetail(card);
+        });
+
+        /* ========== 2. 提问弹窗 ========== */
+        document.getElementById('openAskModal').addEventListener('click', () => {
+            modalWrap.classList.remove('hidden');
+            modalWrap.innerHTML = `
+                <div class="bg-white w-full max-w-lg rounded-xl p-6 scale-up" onclick="event.stopPropagation()">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl text-tea-mid font-song">发起茶问题</h3>
+                        <button onclick="closeModal()" class="text-xl text-tea-black"><i class="fa fa-times"></i></button>
+                    </div>
+                    <div class="space-y-5">
+                        <input id="askTitle" class="w-full input-tea-border rounded-lg p-4 outline-none focus:border-tea-red text-base" placeholder="输入问题标题">
+                        <textarea id="askDesc" class="w-full input-tea-border rounded-lg p-4 h-32 outline-none focus:border-tea-red text-base resize-none" placeholder="详细描述你的疑问，方便老茶客解答"></textarea>
+                        <button id="submitAskBtn" class="w-full btn-tea-red text-white py-4 rounded-lg text-lg">发布提问</button>
+                    </div>
+                </div>`;
+            document.getElementById('submitAskBtn').onclick = () => {
+                const title = document.getElementById('askTitle').value.trim();
+                const desc = document.getElementById('askDesc').value.trim();
+                if (!title) { showToast('请输入问题标题'); return; }
+                const q = { id: 'qa_new_' + Date.now(), title, desc, time: '刚刚' };
+                state.questions.unshift(q); saveState(state);
+                document.getElementById('qaList').insertAdjacentHTML('afterbegin', createQuestionHTML(q));
+                bindDynamicEvents(); closeModal();
+                addPoints(3, '发起提问');
+            };
+        });
+
+        /* ========== 赞同 ========== */
+        function bindAgree(btn) {
+            btn.addEventListener('click', function() {
+                const card = this.closest('[data-id]'); if (!card) return;
+                const id = card.dataset.id, numBox = this.querySelector('.agree-num');
+                let num = Number(numBox.innerText);
+                if (state.agrees[id]) { num--; state.agrees[id] = false; this.querySelector('i').classList.remove('like-active'); }
+                else { num++; state.agrees[id] = true; this.querySelector('i').classList.add('like-active'); }
+                numBox.innerText = num; saveState(state);
+            });
+        }
+        document.querySelectorAll('.agree-btn').forEach(el => { el.dataset.bound = '1'; bindAgree(el); });
+
+        /* ========== 回复 ========== */
+        function bindReply(btn) {
+            btn.addEventListener('click', function() {
+                const card = this.closest('[data-id]'); if (!card) return;
+                const id = card.dataset.id;
+                const replies = state.replies[id] || [];
+                let repliesHTML = replies.length > 0
+                    ? replies.map((r, i) => '<p class="text-sm text-tea-dark/80 py-1 border-b border-tea-mid/10 flex justify-between items-start"><span><span class="nickname-tag">' + r.user + '</span>：' + r.text + '</span><button class="text-xs text-tea-red hover:underline del-reply-btn shrink-0 ml-2" data-rid="' + i + '">删除</button></p>').join('')
+                    : '<p class="text-sm text-tea-mid">暂无回复</p>';
+                modalWrap.classList.remove('hidden');
+                modalWrap.innerHTML = `
+                    <div class="bg-white w-full max-w-lg rounded-xl p-6 scale-up max-h-[80vh] flex flex-col" onclick="event.stopPropagation()">
+                        <div class="flex justify-between items-center mb-4 shrink-0">
+                            <h3 class="text-2xl text-tea-mid font-song">回复列表</h3>
+                            <button onclick="closeModal()" class="text-xl text-tea-black"><i class="fa fa-times"></i></button>
+                        </div>
+                        <div class="overflow-y-auto flex-1 mb-4 pr-1" id="replyListArea">${repliesHTML}</div>
+                        <div class="shrink-0">
+                            <textarea id="replyInput" class="w-full input-tea-border rounded-lg p-4 h-20 outline-none focus:border-tea-red resize-none" placeholder="写下你的补充回答或追问"></textarea>
+                            <button id="sendReplyBtn" class="w-full mt-3 btn-tea-red text-white py-3 rounded-lg">提交回复</button>
+                        </div>
+                    </div>`;
+                document.querySelectorAll('.del-reply-btn').forEach(dbtn => {
+                    dbtn.addEventListener('click', function() {
+                        const rid = Number(this.dataset.rid);
+                        if (state.replies[id]) { state.replies[id].splice(rid, 1); saveState(state); }
+                        const numEl = btn.querySelector('.reply-num');
+                        if (numEl) numEl.innerText = (state.replies[id] || []).length;
+                        this.closest('p').remove();
+                        showToast('回复已删除');
+                    });
+                });
+                document.getElementById('sendReplyBtn').onclick = () => {
+                    const text = document.getElementById('replyInput').value.trim();
+                    if (!text) { showToast('请输入回复内容'); return; }
+                    if (!state.replies[id]) state.replies[id] = [];
+                    state.replies[id].push({ user: getNickname(), text });
+                    saveState(state);
+                    const numEl = btn.querySelector('.reply-num');
+                    if (numEl) numEl.innerText = state.replies[id].length;
+                    const listArea = document.getElementById('replyListArea');
+                    const newRIdx = state.replies[id].length - 1;
+                    listArea.insertAdjacentHTML('beforeend',
+                        '<p class="text-sm text-tea-dark/80 py-1 border-b border-tea-mid/10 flex justify-between items-start"><span><span class="nickname-tag">' + getNickname() + '</span>：' + text + '</span><button class="text-xs text-tea-red hover:underline del-reply-btn shrink-0 ml-2" data-rid="' + newRIdx + '">删除</button></p>');
+                    listArea.querySelector('.del-reply-btn:last-child').addEventListener('click', function() {
+                        const rid = Number(this.dataset.rid);
+                        if (state.replies[id]) { state.replies[id].splice(rid, 1); saveState(state); }
+                        const numEl = btn.querySelector('.reply-num');
+                        if (numEl) numEl.innerText = (state.replies[id] || []).length;
+                        this.closest('p').remove();
+                        showToast('回复已删除');
+                    });
+                    listArea.scrollTop = listArea.scrollHeight;
+                    document.getElementById('replyInput').value = '';
+                    addPoints(3, '提交回复');
+                };
+            });
+        }
+        document.querySelectorAll('.reply-btn').forEach(el => { el.dataset.bound = '1'; bindReply(el); });
+
+        /* ========== 3. 斗茶参赛 ========== */
+        document.getElementById('openFightModal').addEventListener('click', () => {
+            modalWrap.classList.remove('hidden');
+            modalWrap.innerHTML = `
+                <div class="bg-white w-full max-w-lg rounded-xl p-6 scale-up" onclick="event.stopPropagation()">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl text-tea-mid font-song">参赛投稿 · 夏季绿茶斗茶赛</h3>
+                        <button onclick="closeModal()" class="text-xl text-tea-black"><i class="fa fa-times"></i></button>
+                    </div>
+                    <div class="space-y-5">
+                        <input id="fightName" class="w-full input-tea-border rounded-lg p-4 outline-none focus:border-tea-red text-base" placeholder="茶叶名称">
+                        <textarea id="fightDesc" class="w-full input-tea-border rounded-lg p-4 h-24 outline-none focus:border-tea-red text-base resize-none" placeholder="介绍产区、年份、口感特点"></textarea>
+                        <label class="upload-dashed block rounded-lg p-8 text-center text-tea-mid cursor-pointer relative">
+                            <input type="file" accept="image/*" multiple class="hidden" id="fightFileInput">
+                            <i class="fa fa-picture-o text-4xl mb-3 block"></i>
+                            <span class="text-lg" id="fightFileLabel">上传干茶、茶汤实拍图参赛</span>
+                        </label>
+                        <div id="fightPreviewArea" class="flex flex-wrap gap-2"></div>
+                        <button id="submitFightBtn" class="w-full btn-tea-red text-white py-4 rounded-lg text-lg">提交参赛</button>
+                    </div>
+                </div>`;
+            document.getElementById('fightFileInput').addEventListener('change', function() {
+                const area = document.getElementById('fightPreviewArea'); area.innerHTML = '';
+                const label = document.getElementById('fightFileLabel');
+                if (this.files.length > 0) {
+                    label.textContent = '已选 ' + this.files.length + ' 张图片';
+                    Array.from(this.files).forEach(file => {
+                        if (!file.type.startsWith('image/')) return;
+                        const reader = new FileReader();
+                        reader.onload = e => { const img = document.createElement('img'); img.src = e.target.result; img.className = 'img-preview-thumb'; area.appendChild(img); };
+                        reader.readAsDataURL(file);
+                    });
+                } else { label.textContent = '上传干茶、茶汤实拍图参赛'; }
+            });
+            document.getElementById('submitFightBtn').onclick = () => {
+                const name = document.getElementById('fightName').value.trim();
+                if (!name) { showToast('请输入茶叶名称'); return; }
+                closeModal(); addPoints(10, '斗茶参赛投稿');
+            };
+        });
+
+        /* ========== 斗茶投票（每人2票） ========== */
+        function updateVoteRemain() {
+            const remain = 2 - (state.voteCountToday || 0);
+            document.getElementById('voteRemain').innerText = remain;
+            if (remain <= 0) document.getElementById('voteRemain').style.color = '#999';
+        }
+        document.querySelectorAll('.vote-item').forEach((item, idx) => {
+            item.addEventListener('click', function() {
+                const key = 'fight_' + idx;
+                // Check daily vote limit
+                if (state.voteDate !== todayStr()) { state.voteDate = todayStr(); state.voteCountToday = 0; }
+                if ((state.voteCountToday || 0) >= 2) { showToast('今日票数已用完（每人2票）'); return; }
+                if (state.votes[key]) { showToast('你已经为该作品投过票了'); return; }
+                state.votes[key] = true;
+                state.voteCountToday = (state.voteCountToday || 0) + 1;
+                saveState(state);
+                this.querySelector('.vote-num').innerText = Number(this.querySelector('.vote-num').innerText) + 1;
+                this.style.outline = '2px solid #2B6B3A'; this.style.outlineOffset = '2px';
+                updateVoteRemain();
+                addPoints(2, '投票');
+            });
+        });
+
+        /* ========== 4. 多题打卡答题 ========== */
+        function renderQuiz() {
+            const box = document.getElementById('answerBox');
+            const tip = document.getElementById('answerTip');
+            if (state.quizDoneToday) { renderQuizDone(); return; }
+            if (!todayQuizzes.length) return;
+            const quiz = todayQuizzes[currentQuizIdx];
+            // Update question text
+            box.parentElement.querySelector('p.mb-4').textContent = '问题：' + quiz.q;
+            // Update options
+            box.innerHTML = quiz.opts.map(opt =>
+                '<div class="option border border-tea-mid/30 p-3 rounded-lg hover:bg-tea-mid/10 cursor-pointer">' + opt + '</div>'
+            ).join('');
+            tip.classList.add('hidden');
+            tip.textContent = '回答正确！' + quiz.tip;
+            // Progress dots
+            let dotsHTML = '<div class="quiz-progress">';
+            todayQuizzes.forEach((_, i) => {
+                let cls = 'quiz-dot';
+                if (i < currentQuizIdx) cls += ' done';
+                else if (i === currentQuizIdx) cls += ' current';
+                dotsHTML += '<div class="' + cls + '"></div>';
+            });
+            dotsHTML += '</div>';
+            box.insertAdjacentHTML('beforebegin', dotsHTML);
+            // Remove old dots if exist
+            const oldDots = box.parentElement.querySelectorAll('.quiz-progress');
+            if (oldDots.length > 1) oldDots[0].remove();
+            // Bind option clicks
+            box.querySelectorAll('.option').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    box.querySelectorAll('.option').forEach(o => o.classList.remove('correct', 'wrong'));
+                    if (opt.innerText === quiz.ans) {
+                        opt.classList.add('correct');
+                        tip.classList.remove('hidden');
+                        state.quizCorrectCount = (state.quizCorrectCount || 0) + 1;
+                        // Auto next after delay
+                      setTimeout(() => {
+    if (currentQuizIdx < todayQuizzes.length - 1) {
+        currentQuizIdx++;
+        renderQuiz();
+        showToast('回答正确！进入下一题');
+    } else {
+        // ✅ 核心修复逻辑开始
+        const todayStr = new Date().toISOString().split('T')[0]; // 获取今天的日期字符串 YYYY-MM-DD
+
+        // 只有当“最后打卡日期”不是今天时，才增加天数
+        if (state.lastCheckinDate !== todayStr) {
+            state.checkinDay += 1; // 连续打卡天数 +1
+            state.lastCheckinDate = todayStr; // 记录今天已打卡
+            showToast('🎉 恭喜！今日打卡成功，连续打卡 ' + state.checkinDay + ' 天');
+        } else {
+            showToast('今日已完成打卡');
+        }
+
+        // 标记今日答题任务完成
+        state.answeredCorrect = true;
+        state.quizDoneToday = true;
+
+        saveState(state); // 保存数据
+        renderProgress(); // ⚠️ 重要：重新渲染左侧的进度条和天数显示
+        renderQuizDone(); // 渲染右侧的完成界面
+
+        // 保持原有的积分奖励逻辑
+        addPoints(state.quizCorrectCount * 5, '答题奖励');
+        // ✅ 核心修复逻辑结束
+    }
+}, 800);
+                    } else {
+                        opt.classList.add('wrong');
+                        showToast('答错了，再想想');
+                    }
+                });
+            });
+        }
+
+        function renderQuizDone() {
+            const box = document.getElementById('answerBox');
+            const tip = document.getElementById('answerTip');
+            box.parentElement.querySelector('p.mb-4').textContent = '今日答题已完成！';
+            box.innerHTML = '<div class="text-center py-6 text-tea-mid"><i class="fa fa-check-circle text-4xl text-tea-red mb-3 block"></i><p class="text-lg">全部答完，今日答对 ' + (state.quizCorrectCount || 0) + ' 题</p><p class="text-sm mt-2">明天继续挑战新题目</p></div>';
+            tip.classList.add('hidden');
+        }
+
+        // 打卡按钮
+        document.getElementById('doCheckIn').addEventListener('click', () => {
+            if (state.lastCheckinDate === todayStr()) { showToast('今日已打卡，明天再来吧'); return; }
+            if (!state.quizDoneToday) { showToast('请先完成今日答题再打卡'); return; }
+            state.checkinDay++; state.lastCheckinDate = todayStr(); saveState(state);
+            document.getElementById('dayCount').innerText = state.checkinDay;
+            const pct = Math.min(Math.round((state.checkinDay / 25) * 100), 100);
+            document.getElementById('progressBar').style.width = pct + '%';
+            document.getElementById('progressText').innerText = '已完成 ' + pct + '%';
+            document.getElementById('progressRemain').innerText = '距离月度大奖还差' + Math.max(0, 25 - state.checkinDay) + '天';
+            const btn = document.getElementById('doCheckIn');
+            btn.disabled = true; btn.classList.add('opacity-50', 'cursor-not-allowed'); btn.textContent = '今日已打卡';
+            addPoints(10, '每日打卡');
+        });
+
+        /* ========== 5. 活动报名 ========== */
+        document.querySelectorAll('.signUpBtn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const card = this.closest('[data-id]'); if (!card) return;
+                const id = card.dataset.id, title = card.querySelector('h4').innerText;
+                const remaining = state.activitySlots[id] !== undefined ? state.activitySlots[id] : parseInt(card.querySelector('.fa-users').parentElement.textContent.match(/[0-9]+/)?.[0] || '0');
+                if (remaining <= 0) { showToast('该活动名额已满'); return; }
+                modalWrap.classList.remove('hidden');
+                modalWrap.innerHTML = `
+                    <div class="bg-white w-full max-w-lg rounded-xl p-6 scale-up" onclick="event.stopPropagation()">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-2xl text-tea-mid font-song">活动报名：${title}</h3>
+                            <button onclick="closeModal()" class="text-xl text-tea-black"><i class="fa fa-times"></i></button>
+                        </div>
+                        <div class="space-y-5">
+                            <input id="signName" class="w-full input-tea-border rounded-lg p-4 outline-none focus:border-tea-red text-base" placeholder="姓名" value="${state.nickname || ''}">
+                            <input id="signPhone" class="w-full input-tea-border rounded-lg p-4 outline-none focus:border-tea-red text-base" placeholder="联系电话">
+                            <textarea id="signNote" class="w-full input-tea-border rounded-lg p-4 h-24 outline-none focus:border-tea-red text-base resize-none" placeholder="备注（携带茶具、同行人数等）"></textarea>
+                            <button id="submitSignBtn" class="w-full btn-tea-red text-white py-4 rounded-lg text-lg">提交报名</button>
+                        </div>
+                    </div>`;
+                document.getElementById('submitSignBtn').onclick = () => {
+                    const name = document.getElementById('signName').value.trim();
+                    const phone = document.getElementById('signPhone').value.trim();
+                    if (!name) { showToast('请输入姓名'); return; }
+                    if (!phone) { showToast('请输入联系电话'); return; }
+                    if (!/^1[0-9]{10}$/.test(phone)) { showToast('请输入正确的手机号'); return; }
+                    state.activitySlots[id] = (state.activitySlots[id] !== undefined ? state.activitySlots[id] : remaining) - 1;
+                    saveState(state);
+                    card.querySelector('.fa-users').parentElement.innerHTML = '<i class="fa fa-users mr-1"></i> 剩余名额：' + state.activitySlots[id];
+                    if (state.activitySlots[id] <= 0) {
+                        btn.textContent = '名额已满'; btn.disabled = true; btn.classList.add('opacity-50', 'cursor-not-allowed');
+                    }
+                    closeModal(); addPoints(15, '活动报名');
+                };
+            });
+        });
+
+        /* ========== 图片预览 ========== */
+        function bindImgPreview(el) {
+            el.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const img = this.querySelector('img'); if (!img) return;
+                modalWrap.classList.remove('hidden');
+                modalWrap.innerHTML = `
+                    <div class="relative scale-up" onclick="event.stopPropagation()">
+                        <button onclick="closeModal()" class="absolute -top-8 right-0 text-white text-2xl hover:text-tea-red"><i class="fa fa-times"></i></button>
+                        <img src="${img.src}" class="max-w-[90vw] max-h-[85vh] rounded-lg shadow-2xl">
+                    </div>`;
+            });
+        }
+        document.querySelectorAll('.img-preview').forEach(el => { el.dataset.bound = '1'; bindImgPreview(el); });
+
+        /* ========== 活动倒计时 ========== */
+        function startCountdown() {
+            // Set end date to 3 days 14 hours from now (for demo)
+            const endDate = new Date();
+            endDate.setDate(endDate.getDate() + 3);
+            endDate.setHours(endDate.getHours() + 14);
+            function update() {
+                const now = new Date();
+                let diff = endDate - now;
+                if (diff <= 0) { document.getElementById('fightCountdown').textContent = '已结束'; return; }
+                const days = Math.floor(diff / 86400000); diff %= 86400000;
+                const hrs = Math.floor(diff / 3600000); diff %= 3600000;
+                const mins = Math.floor(diff / 60000);
+                document.getElementById('fightCountdown').textContent = days + '天' + String(hrs).padStart(2,'0') + '时' + String(mins).padStart(2,'0') + '分';
+            }
+            update();
+            setInterval(update, 60000);
+        }
+
+        /* ========== 删除晒单 ========== */
+        function bindDelShare(btn) {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const card = this.closest('[data-id]'); if (!card) return;
+                const id = card.dataset.id;
+                card.remove();
+                state.shares = state.shares.filter(s => s.id !== id);
+                saveState(state);
+                showToast('晒单已删除');
+            });
+        }
+        /* ========== 删除问答 ========== */
+        function bindDelQA(btn) {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const card = this.closest('[data-id]'); if (!card) return;
+                const id = card.dataset.id;
+                card.remove();
+                state.questions = state.questions.filter(q => q.id !== id);
+                saveState(state);
+                showToast('问答已删除');
+            });
+        }
+
+        /* ========== 积分兑换 ========== */
+        document.querySelectorAll('.redeem-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const cost = Number(this.dataset.cost);
+                const name = this.dataset.name;
+                if (sessionPoints < cost) { showToast('积分不足，还需' + (cost - sessionPoints) + '积分'); return; }
+                if (!confirm('确认消耗' + cost + '积分兑换「' + name + '」？')) return;
+                sessionPoints -= cost;
+                savePoints(sessionPoints);
+                document.getElementById('pointsNum').textContent = sessionPoints;
+                document.getElementById('redeemPoints').textContent = sessionPoints;
+                showToast('兑换成功！「' + name + '」已加入你的奖品');
+            });
+        });
+
+        /* ========== 动态元素绑定 ========== */
+        function bindDynamicEvents() {
+            document.querySelectorAll('.like-btn:not([data-bound])').forEach(el => { el.dataset.bound='1'; bindLike(el); });
+            document.querySelectorAll('.comment-btn:not([data-bound])').forEach(el => { el.dataset.bound='1'; bindComment(el); });
+            document.querySelectorAll('.fav-btn:not([data-bound])').forEach(el => { el.dataset.bound='1'; bindFav(el); });
+            document.querySelectorAll('.agree-btn:not([data-bound])').forEach(el => { el.dataset.bound='1'; bindAgree(el); });
+            document.querySelectorAll('.reply-btn:not([data-bound])').forEach(el => { el.dataset.bound='1'; bindReply(el); });
+            document.querySelectorAll('.img-preview:not([data-bound])').forEach(el => { el.dataset.bound='1'; bindImgPreview(el); });
+            document.querySelectorAll('.del-share-btn:not([data-bound])').forEach(el => { el.dataset.bound='1'; bindDelShare(el); });
+            document.querySelectorAll('.del-qa-btn:not([data-bound])').forEach(el => { el.dataset.bound='1'; bindDelQA(el); });
+        }
+
+        /* ========== 热门话题轮播 ========== */
+        const carouselTrack = document.getElementById('carouselTrack');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slides = document.querySelectorAll('.topic-slide');
+        let currentIdx = 0;
+
+        function updateCarousel() {
+            if (carouselTrack) carouselTrack.style.transform = `translateX(-${currentIdx * 100}%)`;
+        }
+        if (prevBtn) prevBtn.addEventListener('click', () => { if (currentIdx > 0) { currentIdx--; updateCarousel(); } });
+        if (nextBtn) nextBtn.addEventListener('click', () => { if (currentIdx < slides.length - 1) { currentIdx++; updateCarousel(); } });
+
+        document.querySelectorAll('.tag-item').forEach(tag => {
+            tag.addEventListener('click', () => {
+                document.querySelectorAll('.tag-item').forEach(t => {
+                    t.classList.remove('bg-tea-red/10', 'text-tea-red', 'border-tea-red', 'font-medium');
+                });
+                tag.classList.add('bg-tea-red/10', 'text-tea-red', 'border-tea-red', 'font-medium');
+                const targetKey = tag.dataset.topic;
+                slides.forEach((slide, idx) => {
+                    if (slide.dataset.key === targetKey) currentIdx = idx;
+                });
+                updateCarousel();
+            });
+        });
+
+        /* ========== 积分显示点击弹窗 ========== */
+        document.getElementById('pointsDisplay').addEventListener('click', () => {
+            modalWrap.classList.remove('hidden');
+            modalWrap.innerHTML = `
+                <div class="bg-white w-full max-w-sm rounded-xl p-6 scale-up" onclick="event.stopPropagation()">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-song text-tea-dark">我的积分</h3>
+                        <button onclick="closeModal()" class="text-xl text-tea-black"><i class="fa fa-times"></i></button>
+                    </div>
+                    <div class="text-center py-4">
+                        <div class="text-4xl font-song text-tea-red mb-2">${sessionPoints}</div>
+                        <p class="text-sm text-tea-mid">当前可用积分</p>
+                    </div>
+                    <div class="text-sm text-tea-dark/80 leading-relaxed space-y-2 mt-4">
+                        <p class="flex justify-between"><span>发布晒单</span><span class="text-tea-red">+5</span></p>
+                        <p class="flex justify-between"><span>发表评论/回复</span><span class="text-tea-red">+3</span></p>
+                        <p class="flex justify-between"><span>发起提问</span><span class="text-tea-red">+3</span></p>
+                        <p class="flex justify-between"><span>收藏晒单</span><span class="text-tea-red">+2</span></p>
+                        <p class="flex justify-between"><span>投票</span><span class="text-tea-red">+2</span></p>
+                        <p class="flex justify-between"><span>每日打卡</span><span class="text-tea-red">+10</span></p>
+                        <p class="flex justify-between"><span>答题奖励</span><span class="text-tea-red">+5/题</span></p>
+                    </div>
+                </div>`;
+        });
+
+        /* ========== Footer规则链接弹窗 ========== */
+        const ruleContents = {
+            community: { title: '社区规范', content: '<p class="mb-3">1. 尊重每一位茶友，禁止人身攻击与恶意言论。</p><p class="mb-3">2. 发布内容须与茶文化相关，禁止广告与垃圾信息。</p><p class="mb-3">3. 原创内容受平台保护，转载需注明出处。</p><p class="mb-3">4. 严禁发布虚假茶叶信息与欺诈行为。</p><p>5. 共同维护友好、专业的茶文化讨论氛围。</p>' },
+            guide: { title: '投稿指南', content: '<p class="mb-3">1. 晒茶大会：上传干茶/茶汤实拍图，分享品鉴感受。</p><p class="mb-3">2. 问答专区：提出具体茶问题，等待老茶客解答。</p><p class="mb-3">3. 线上斗茶：参与主题赛事，上传作品接受投票。</p><p class="mb-3">4. 内容优质者将获得积分奖励与首页推荐机会。</p><p>5. 支持图片、文字多种形式，鼓励原创真实体验。</p>' },
+            activity: { title: '活动规则', content: '<p class="mb-3">1. 线上斗茶：每人每日2票，不可重复投给同一作品。</p><p class="mb-3">2. 茶知识打卡：每日答题打卡，连续打卡有额外奖励。</p><p class="mb-3">3. 线下茶会：名额有限，报名后请准时参加。</p><p class="mb-3">4. 积分兑换：积分可在兑换专区兑换实物奖品。</p><p>5. 作弊行为一经发现将取消资格并扣除积分。</p>' },
+            points: { title: '积分兑换规则', content: '<p class="mb-3">1. 发布晒单：+5积分</p><p class="mb-3">2. 发起提问：+3积分</p><p class="mb-3">3. 发表评论/回复：+3积分</p><p class="mb-3">4. 收藏晒单：+2积分</p><p class="mb-3">5. 投票：+2积分</p><p class="mb-3">6. 每日打卡：+10积分</p><p>7. 答题奖励：每题+5积分</p>' }
+        };
+        document.querySelectorAll('.footer-rule-link').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const key = link.dataset.rule;
+                const rule = ruleContents[key];
+                if (!rule) return;
+                modalWrap.classList.remove('hidden');
+                modalWrap.innerHTML = `
+                    <div class="bg-white w-full max-w-lg rounded-xl p-6 scale-up" onclick="event.stopPropagation()">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-song text-tea-dark">${rule.title}</h3>
+                            <button onclick="closeModal()" class="text-xl text-tea-black"><i class="fa fa-times"></i></button>
+                        </div>
+                        <div class="text-sm text-tea-dark/80 leading-relaxed max-h-[60vh] overflow-y-auto">
+                            ${rule.content}
+                        </div>
+                    </div>`;
+            });
+        });
+
+        /* ========== 社区参与（从 tea-interview 跳转） ========== */
+        function getUrlParam(name) {
+            const url = new URL(window.location.href);
+            return url.searchParams.get(name);
+        }
+
+        function loadCommunityJoins() {
+            try {
+                return JSON.parse(localStorage.getItem('teaSpace_communityJoins') || '[]');
+            } catch(e) { return []; }
+        }
+
+        function renderCommunityJoins() {
+            const joins = loadCommunityJoins();
+            const section = document.getElementById('myCommunity');
+            const list = document.getElementById('communityJoinsList');
+            const badge = document.getElementById('joinCountBadge');
+            if (!list || !section) return;
+
+            if (joins.length > 0) {
+                section.classList.remove('hidden');
+                badge.textContent = '已加入 ' + joins.length + ' 项';
+                const typeMap = {
+                    friends: { label: '茶友圈', icon: 'fa-users', color: 'bg-tea-mid/20 text-tea-red' },
+                    create: { label: '非遗共创', icon: 'fa-paintbrush', color: 'bg-tea-mid/20 text-tea-red' },
+                    events: { label: '雅集活动', icon: 'fa-calendar-check', color: 'bg-tea-mid/20 text-tea-red' }
+                };
+                list.innerHTML = joins.map(j => {
+                    const cfg = typeMap[j.type] || { label: j.title, icon: 'fa-circle', color: 'bg-tea-mid/20 text-tea-red' };
+                    return '<div class="flex items-center gap-2 px-4 py-2 bg-white rounded-lg border border-tea-mid/20">' +
+                        '<i class="fa ' + cfg.icon + ' ' + cfg.color.split(' ')[1] + '"></i>' +
+                        '<span class="text-sm text-tea-dark font-medium">' + cfg.label + '</span>' +
+                        '<span class="text-xs text-tea-mid">' + (j.joinedAt ? j.joinedAt.split(' ')[0] : '') + '</span>' +
+                        '</div>';
+                }).join('');
+            } else {
+                section.classList.add('hidden');
+            }
+        }
+
+        function showMyJoinsModal() {
+            const joins = loadCommunityJoins();
+            const typeMap = {
+                friends: { label: '茶友圈', desc: '基于兴趣的精准社交匹配，分享品饮心得。' },
+                create: { label: '非遗共创', desc: '参与线上联创展示，上传茶空间摄影与茶器物收藏。' },
+                events: { label: '雅集活动', desc: '定期举办线上茶会、主题讲座与非遗体验直播。' }
+            };
+            let content = '';
+            if (joins.length === 0) {
+                content = '<p class="text-center text-tea-mid py-6">暂无参与记录，快去 <a href="tea-interview_mccy.html" class="text-tea-red underline">非遗茶访谈</a> 加入吧！</p>';
+            } else {
+                content = '<div class="space-y-3">' + joins.map(j => {
+                    const cfg = typeMap[j.type] || { label: j.title, desc: '' };
+                    return '<div class="flex items-start gap-3 p-3 bg-tea-light/30 rounded-lg">' +
+                        '<div class="w-10 h-10 bg-tea-red/10 rounded-full flex items-center justify-center shrink-0"><i class="fa fa-check text-tea-red"></i></div>' +
+                        '<div><div class="font-medium text-tea-dark">' + cfg.label + '</div><div class="text-xs text-tea-mid">' + cfg.desc + '</div><div class="text-xs text-tea-mid mt-1">加入时间：' + (j.joinedAt || '') + '</div></div>' +
+                        '</div>';
+                }).join('') + '</div>';
+            }
+            modalWrap.classList.remove('hidden');
+            modalWrap.innerHTML = `
+                <div class="bg-white w-full max-w-md rounded-xl p-6 scale-up" onclick="event.stopPropagation()">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-song text-tea-dark">我的社区参与</h3>
+                        <button onclick="closeModal()" class="text-xl text-tea-black"><i class="fa fa-times"></i></button>
+                    </div>
+                    ${content}
+                </div>`;
+        }
+
+        // 处理从 tea-interview 跳转过来的 join 参数
+        function handleJoinRedirect() {
+            const joinType = getUrlParam('join');
+            if (!joinType) return;
+
+            const typeMap = {
+                friends: { title: '茶友圈', desc: '您已成功加入茶友圈！在这里可以发布品茶笔记、参与每周话题讨论、加入同城茶友线下约茶活动。', icon: 'fa-users', section: '#share' },
+                create: { title: '非遗共创', desc: '您已成功参与非遗共创！可以上传茶空间摄影、茶器物收藏，与非遗匠人互动。', icon: 'fa-paintbrush', section: '#incentive' },
+                events: { title: '雅集活动', desc: '您已成功报名雅集活动！定期举办线上茶会、主题讲座与非遗体验直播。', icon: 'fa-calendar-check', section: '#activity' }
+            };
+            const cfg = typeMap[joinType];
+            if (!cfg) return;
+
+            // 清除 URL 参数，避免刷新重复弹窗
+            if (window.history.replaceState) {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+
+            // 显示欢迎弹窗
+            setTimeout(() => {
+                modalWrap.classList.remove('hidden');
+                modalWrap.innerHTML = `
+                    <div class="bg-white w-full max-w-md rounded-xl p-6 scale-up text-center" onclick="event.stopPropagation()">
+                        <div class="w-16 h-16 bg-tea-mid/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa ${cfg.icon} text-3xl text-tea-red"></i>
+                        </div>
+                        <h3 class="text-xl font-song text-tea-dark mb-2">欢迎加入${cfg.title}</h3>
+                        <p class="text-sm text-tea-mid mb-5 leading-relaxed">${cfg.desc}</p>
+                        <div class="flex gap-3">
+                            <button onclick="closeModal()" class="flex-1 py-2 rounded-lg border border-tea-mid text-tea-dark hover:bg-tea-light transition-colors">稍后再说</button>
+                            <button onclick="closeModal();window.scrollTo({top:document.querySelector('${cfg.section}').offsetTop-70,behavior:'smooth'});" class="flex-1 btn-tea-red text-white py-2 rounded-lg">立即前往</button>
+                        </div>
+                    </div>`;
+                showToast('成功加入「' + cfg.title + '」！');
+            }, 600);
+
+            // 同时更新页面上的参与记录显示
+            renderCommunityJoins();
+        }
+
+        /* ========== 初始化 ========== */
+        restoreUI();
+        renderCommunityJoins();
+        handleJoinRedirect();
+    </script>
+</body>
+
+</html>

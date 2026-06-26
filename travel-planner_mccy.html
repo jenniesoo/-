@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>茶韵 · 中国茶旅规划</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;600;700&display=swap');
+    :root {
+      --primary: #5d8c5d;
+      --primary-light: #8fbc8f;
+      --primary-dark: #3d6b3d;
+      --gold: #c9a96e;
+      --gold-light: #e8d5a3;
+      --dark: #f0f4e8;
+      --dark2: #d4dfc4;
+      --ink: #2d3b2d;
+      --ink-dim: rgba(45, 59, 45, 0.6);
+      --glass-bg: rgba(255, 255, 255, 0.55);
+      --glass-border: rgba(93, 140, 93, 0.25);
+      --glass-shadow: inset 0 0 8px rgba(93, 140, 93, 0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: 0.35s ease;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans SC', sans-serif; color: var(--ink); background: var(--dark); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--primary-dark); border-radius: 3px; }
+    section { min-height: 100vh; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 50%, #1a2a1a 100%); position: relative; overflow: hidden; }
+    section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=1920') center/cover fixed no-repeat; opacity: 0.06; pointer-events: none; }
+    .section-wrap { background: var(--glass-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); border-radius: var(--radius); width: 85%; max-width: 1200px; padding: 50px 60px; position: relative; z-index: 1; margin: 40px auto; }
+    @keyframes bottomIn { from { transform: translateY(80px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes leftIn { from { transform: translateX(-80px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    @keyframes rightIn { from { transform: translateX(80px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+    @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 20px rgba(93, 140, 93, 0.3); } 50% { box-shadow: 0 0 40px rgba(93, 140, 93, 0.6); } }
+    @keyframes spinning { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .anim-bot { animation: 1s bottomIn ease-out forwards; }
+    .anim-left { animation: 1s leftIn ease-out forwards; }
+    .anim-right { animation: 1s rightIn ease-out forwards; }
+    .anim-fade { animation: 1.2s fadeIn ease-out forwards; }
+    .section-title { font-size: 2.2rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; text-align: center; margin-bottom: 40px; font-family: 'Noto Serif SC', serif; }
+    .section-title span { color: var(--primary-light); }
+    #hero { min-height: 100vh; background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 50%, #1a2a1a 100%); }
+    #hero .section-wrap { background: rgba(255,255,255,0.7); backdrop-filter: blur(16px); padding: 30px 50px; }
+    header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .head-logo { font-size: 1.8rem; font-weight: 900; letter-spacing: 2px; cursor: default; display: flex; align-items: center; gap: 8px; }
+    .head-logo i { color: var(--primary-light); font-size: 1.6rem; }
+    .head-logo span { color: var(--primary-light); }
+    nav { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    nav a { font-size: 0.9rem; padding: 7px 14px; border-radius: 20px; cursor: pointer; transition: var(--transition); color: var(--ink-dim); text-decoration: none; letter-spacing: 0.5px; white-space: nowrap; }
+    nav a:hover, nav a.active { background: var(--primary); color: #fff; box-shadow: 0 0 20px rgba(93,140,93,0.3); }
+    .hero-content { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 30px 0 10px; }
+    .hero-left { display: flex; flex-direction: column; align-items: flex-start; }
+    .hero-left .badge { background: rgba(93,140,93,0.2); border: 1px solid var(--primary-light); padding: 6px 18px; border-radius: 20px; font-size: 0.85rem; color: var(--primary-light); margin-bottom: 20px; letter-spacing: 1px; }
+    .hero-main-text { font-size: 3.8rem; font-weight: 900; line-height: 1.2; margin-bottom: 20px; font-family: 'Noto Serif SC', serif; }
+    .hero-main-text span { color: var(--primary-light); }
+    .hero-sub-text { font-size: 1.1rem; color: var(--ink-dim); line-height: 1.8; margin-bottom: 30px; max-width: 90%; }
+    .hero-cta { display: flex; gap: 16px; }
+    .hero-btn { padding: 14px 36px; border-radius: 30px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: var(--transition); letter-spacing: 1px; border: none; }
+    .hero-btn.primary { background: var(--primary); color: #fff; animation: pulseGlow 3s ease-in-out infinite; }
+    .hero-btn.primary:hover { background: var(--primary-light); transform: translateY(-2px); }
+    .hero-btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--ink-dim); }
+    .hero-btn.secondary:hover { background: rgba(255,255,255,0.1); border-color: var(--ink); }
+    .hero-right { display: flex; justify-content: center; align-items: center; position: relative; }
+    .hero-right .globe-icon { font-size: 12rem; color: var(--primary-light); opacity: 0.3; animation: float 6s ease-in-out infinite; }
+    .hero-right .globe-ring { position: absolute; width: 260px; height: 260px; border: 2px solid rgba(93,140,93,0.15); border-radius: 50%; animation: spinning 20s linear infinite; }
+    .hero-right .globe-ring:nth-child(2) { width: 200px; height: 200px; animation-direction: reverse; animation-duration: 15s; border-style: dashed; }
+    .hero-stats { display: flex; gap: 30px; margin-top: 20px; }
+    .hero-stat { text-align: center; }
+    .hero-stat .num { font-size: 1.8rem; font-weight: 700; color: var(--primary-light); }
+    .hero-stat .label { font-size: 0.8rem; color: var(--ink-dim); }
+    .social-links { display: flex; gap: 12px; margin-top: 30px; }
+    .social-links i { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--glass-border); border-radius: 50%; cursor: pointer; transition: var(--transition); color: var(--ink-dim); }
+    .social-links i:hover { border-color: var(--primary-light); color: var(--primary-light); transform: rotate(360deg); box-shadow: 0 0 20px rgba(93,140,93,0.3); }
+    #about p { font-size: 1.05rem; line-height: 1.9; color: var(--ink-dim); margin-bottom: 20px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 30px; }
+    .feature-card { background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 28px 20px; text-align: center; transition: var(--transition); cursor: default; }
+    .feature-card:hover { background: rgba(93,140,93,0.1); transform: translateY(-4px); box-shadow: 0 8px 30px rgba(93,140,93,0.15); }
+    .feature-card i { font-size: 2.2rem; color: var(--primary-light); margin-bottom: 16px; }
+    .feature-card h4 { font-size: 1.1rem; margin-bottom: 10px; font-weight: 600; }
+    .feature-card p { font-size: 0.9rem; color: var(--ink-dim); line-height: 1.6; margin-bottom: 0; }
+    #planner { min-height: auto; }
+    .planner-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .quiz-area { background: rgba(255,255,255,0.05); border-radius: var(--radius-sm); padding: 30px; border: 1px solid var(--glass-border); }
+    .quiz-progress { display: flex; gap: 8px; margin-bottom: 24px; }
+    .quiz-dot { width: 32px; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.15); transition: var(--transition); }
+    .quiz-dot.active { background: var(--primary-light); }
+    .quiz-dot.done { background: var(--primary); }
+    .quiz-question { font-size: 1.3rem; font-weight: 600; margin-bottom: 24px; font-family: 'Noto Serif SC', serif; min-height: 3.2rem; }
+    .quiz-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+    .quiz-opt { padding: 14px 20px; border-radius: var(--radius-sm); background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); color: var(--ink); font-size: 1rem; cursor: pointer; transition: var(--transition); text-align: left; font-family: 'Noto Sans SC', sans-serif; }
+    .quiz-opt:hover { background: rgba(93,140,93,0.12); border-color: var(--primary-light); }
+    .quiz-opt.selected { background: rgba(93,140,93,0.2); border-color: var(--primary); color: var(--primary-light); }
+    .quiz-nav { display: flex; gap: 12px; justify-content: space-between; align-items: center; }
+    .quiz-nav-btn { padding: 10px 28px; border-radius: 25px; border: none; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: var(--transition); font-family: 'Noto Sans SC', sans-serif; }
+    .quiz-nav-btn.prev { background: transparent; color: var(--ink-dim); border: 1px solid var(--glass-border); }
+    .quiz-nav-btn.prev:hover { border-color: var(--ink); color: var(--ink); }
+    .quiz-nav-btn.next { background: var(--primary); color: #fff; }
+    .quiz-nav-btn.next:hover { background: var(--primary-light); transform: translateX(2px); }
+    .quiz-nav-btn.next:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    .quiz-counter { font-size: 0.85rem; color: var(--ink-dim); }
+    .result-area { background: rgba(255,255,255,0.05); border-radius: var(--radius-sm); padding: 30px; border: 1px solid var(--glass-border); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; text-align: center; }
+    .result-empty { color: var(--ink-dim); }
+    .result-empty i { font-size: 3.5rem; color: var(--primary-light); opacity: 0.4; margin-bottom: 16px; }
+    .result-empty p { font-size: 0.95rem; }
+    .result-card { width: 100%; text-align: left; }
+    .result-card .result-title { font-size: 1.4rem; font-weight: 700; color: var(--primary-light); margin-bottom: 6px; font-family: 'Noto Serif SC', serif; }
+    .result-card .result-subtitle { font-size: 0.9rem; color: var(--ink-dim); margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--glass-border); }
+    .result-card .rec-item { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .result-card .rec-item:last-child { border-bottom: none; }
+    .rec-item .rank { width: 28px; height: 28px; border-radius: 50%; background: rgba(201,169,110,0.15); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
+    .rec-item .rank.gold { background: rgba(201,169,110,0.3); }
+    .rec-item .rank.silver { background: rgba(200,200,200,0.15); color: #ccc; }
+    .rec-item .rank.bronze { background: rgba(205,127,50,0.2); color: #cd7f32; }
+    .rec-item .info h5 { font-size: 1rem; font-weight: 600; }
+    .rec-item .info p { font-size: 0.85rem; color: var(--ink-dim); margin-top: 4px; }
+    .rec-item .info .tags { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .rec-item .info .tags span { font-size: 0.75rem; padding: 2px 10px; border-radius: 10px; background: rgba(93,140,93,0.12); color: var(--primary-light); }
+    .result-card .reset-btn { margin-top: 20px; padding: 10px 28px; border-radius: 25px; border: 1px solid var(--glass-border); background: transparent; color: var(--ink-dim); cursor: pointer; transition: var(--transition); font-family: 'Noto Sans SC', sans-serif; width: 100%; text-align: center; }
+    .result-card .reset-btn:hover { border-color: var(--primary-light); color: var(--primary-light); }
+    #heatmap { min-height: auto; }
+    .map-container { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; transition: grid-template-columns 0.4s ease; }
+    .map-container.has-detail { grid-template-columns: 2fr 1fr; }
+    .map-main { background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 16px; position: relative; }
+    .map-main figcaption { font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 12px; text-align: center; }
+    #chart-map { width: 100%; height: 680px; transition: height 0.4s ease; }
+    .map-detail { background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 24px; min-height: 680px; display: none; animation: rightIn 0.4s ease-out; position: relative; }
+    .map-detail.show { display: block; }
+    .detail-close { position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); color: var(--ink-dim); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; transition: var(--transition); }
+    .detail-close:hover { background: rgba(93,140,93,0.15); color: var(--primary-light); border-color: var(--primary-light); }
+    .map-intro { text-align: center; color: var(--ink-dim); font-size: 0.95rem; margin-bottom: 20px; line-height: 1.7; }
+    .season-bar { margin-bottom: 16px; }
+    .season-bar .label { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px; }
+    .season-bar .label span:first-child { color: var(--ink); }
+    .season-bar .label span:last-child { color: var(--primary-light); font-weight: 600; }
+    .season-bar .track { height: 10px; background: rgba(255,255,255,0.08); border-radius: 5px; overflow: hidden; }
+    .season-bar .fill { height: 100%; border-radius: 5px; transition: width 0.6s ease; }
+    .detail-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; min-height: 400px; color: var(--ink-dim); text-align: center; }
+    .detail-empty i { font-size: 3rem; color: var(--primary-light); opacity: 0.3; margin-bottom: 12px; }
+    .detail-tip { font-size: 0.85rem; color: var(--ink-dim); margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--glass-border); line-height: 1.6; }
+    #routes { min-height: auto; }
+    .routes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 20px; }
+    .route-card { background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); overflow: hidden; transition: var(--transition); cursor: default; }
+    .route-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(93,140,93,0.15); border-color: var(--primary-light); }
+    .route-card .route-img { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: rgba(255,255,255,0.9); }
+    .route-card .route-body { padding: 20px; }
+    .route-card .route-body h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
+    .route-card .route-body p { font-size: 0.85rem; color: var(--ink-dim); line-height: 1.6; margin-bottom: 12px; }
+    .route-card .route-meta { display: flex; gap: 12px; font-size: 0.8rem; color: var(--primary-dark); }
+    .route-card .route-meta span { display: flex; align-items: center; gap: 4px; }
+    #seasons { min-height: auto; }
+    .season-tabs { display: flex; gap: 12px; justify-content: center; margin-bottom: 30px; }
+    .season-tab { padding: 10px 28px; border-radius: 25px; border: 1px solid var(--glass-border); background: transparent; color: var(--ink-dim); font-size: 0.95rem; cursor: pointer; transition: var(--transition); font-family: 'Noto Sans SC', sans-serif; }
+    .season-tab:hover { border-color: var(--primary-light); color: var(--primary-light); }
+    .season-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .season-content { display: none; }
+    .season-content.active { display: block; }
+    .season-destinations { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .s-dest-card { background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 20px; text-align: center; transition: var(--transition); }
+    .s-dest-card:hover { background: rgba(93,140,93,0.08); transform: translateY(-4px); }
+    .s-dest-card .s-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .s-dest-card h5 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+    .s-dest-card p { font-size: 0.8rem; color: var(--ink-dim); line-height: 1.5; }
+    .s-dest-card .s-tag { display: inline-block; margin-top: 10px; font-size: 0.75rem; padding: 3px 12px; border-radius: 12px; background: rgba(93,140,93,0.15); color: var(--primary-dark); }
+    #tips { min-height: auto; }
+    .tips-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 20px; }
+    .tip-card { display: flex; gap: 16px; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 24px; transition: var(--transition); }
+    .tip-card:hover { background: rgba(93,140,93,0.06); border-color: var(--primary-light); }
+    .tip-card .tip-icon { width: 50px; height: 50px; border-radius: 50%; background: rgba(93,140,93,0.15); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--primary-dark); flex-shrink: 0; }
+    .tip-card .tip-body h4 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+    .tip-card .tip-body p { font-size: 0.85rem; color: var(--ink-dim); line-height: 1.6; }
+    #encyclopedia { min-height: auto; }
+    .tea-ency-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 20px; }
+    .tea-ency-card { background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); overflow: hidden; transition: var(--transition); cursor: pointer; }
+    .tea-ency-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(93,140,93,0.15); border-color: var(--primary-light); }
+    .tea-ency-card .ency-img { height: 160px; display: flex; align-items: flex-end; justify-content: flex-start; position: relative; background-size: cover; background-position: center; }
+    .tea-ency-card .ency-img::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to bottom, rgba(45,59,45,0.05), rgba(45,59,45,0.7)); z-index: 1; }
+    .tea-ency-card .ency-img .tea-tag { position: absolute; top: 12px; right: 12px; font-size: 0.75rem; padding: 4px 12px; border-radius: 12px; background: rgba(255,255,255,0.92); color: var(--ink); font-weight: 600; z-index: 2; }
+    .tea-ency-card .ency-img i { display: none; }
+    .tea-ency-card .ency-body { padding: 18px; }
+    .tea-ency-card .ency-body h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+    .tea-ency-card .ency-body .ency-origin { font-size: 0.8rem; color: var(--primary-dark); margin-bottom: 8px; }
+    .tea-ency-card .ency-body p { font-size: 0.82rem; color: var(--ink-dim); line-height: 1.6; margin-bottom: 10px; }
+    .tea-ency-card .ency-body .ency-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tea-ency-card .ency-body .ency-meta span { font-size: 0.72rem; padding: 3px 10px; border-radius: 10px; background: rgba(93,140,93,0.1); color: var(--primary-dark); }
+    .tea-ency-detail { display: none; background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 30px; margin-top: 20px; }
+    .tea-ency-detail.active { display: block; }
+    .ency-detail-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--glass-border); }
+    .ency-detail-header .back-btn { padding: 8px 20px; border-radius: 20px; border: 1px solid var(--glass-border); background: transparent; color: var(--ink-dim); cursor: pointer; transition: var(--transition); font-family: 'Noto Sans SC', sans-serif; font-size: 0.85rem; }
+    .ency-detail-header .back-btn:hover { border-color: var(--primary-light); color: var(--primary-light); }
+    .ency-detail-header h4 { font-size: 1.4rem; font-weight: 700; color: var(--primary-light); font-family: 'Noto Serif SC', serif; }
+    .ency-detail-body { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .ency-detail-body .detail-col h5 { font-size: 1rem; font-weight: 600; margin-bottom: 10px; color: var(--ink); }
+    .ency-detail-body .detail-col p { font-size: 0.88rem; color: var(--ink-dim); line-height: 1.8; margin-bottom: 12px; }
+    #art { min-height: auto; }
+    .art-container { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px; }
+    .art-brew { background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 28px; }
+    .art-brew h4 { font-size: 1.15rem; font-weight: 700; margin-bottom: 20px; color: var(--ink); font-family: 'Noto Serif SC', serif; display: flex; align-items: center; gap: 10px; }
+    .art-brew h4 i { color: var(--primary-light); }
+    .brew-steps { display: flex; flex-direction: column; gap: 16px; }
+    .brew-step { display: flex; gap: 14px; align-items: flex-start; }
+    .brew-step .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; flex-shrink: 0; }
+    .brew-step .step-body h5 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+    .brew-step .step-body p { font-size: 0.82rem; color: var(--ink-dim); line-height: 1.6; }
+    .art-etiquette { background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 28px; }
+    .art-etiquette h4 { font-size: 1.15rem; font-weight: 700; margin-bottom: 20px; color: var(--ink); font-family: 'Noto Serif SC', serif; display: flex; align-items: center; gap: 10px; }
+    .art-etiquette h4 i { color: var(--primary-light); }
+    .etiquette-list { display: flex; flex-direction: column; gap: 14px; }
+    .etiquette-item { display: flex; gap: 12px; padding: 14px; background: rgba(255,255,255,0.03); border-radius: var(--radius-sm); border: 1px solid rgba(93,140,93,0.1); transition: var(--transition); }
+    .etiquette-item:hover { background: rgba(93,140,93,0.06); border-color: var(--primary-light); }
+    .etiquette-item i { font-size: 1.3rem; color: var(--primary-light); flex-shrink: 0; margin-top: 2px; }
+    .etiquette-item h5 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+    .etiquette-item p { font-size: 0.82rem; color: var(--ink-dim); line-height: 1.6; }
+    .brew-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    .brew-table th, .brew-table td { padding: 10px 12px; text-align: left; font-size: 0.85rem; border-bottom: 1px solid rgba(93,140,93,0.15); }
+    .brew-table th { color: var(--primary-dark); font-weight: 600; background: rgba(93,140,93,0.08); }
+    .brew-table td { color: var(--ink-dim); }
+    .brew-table tr:hover td { background: rgba(93,140,93,0.04); }
+    #teaware { min-height: auto; }
+    .teaware-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 20px; }
+    .teaware-card { background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); overflow: hidden; transition: var(--transition); }
+    .teaware-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(93,140,93,0.15); border-color: var(--primary-light); }
+    .teaware-card .tw-img { height: 170px; display: flex; align-items: flex-end; justify-content: center; position: relative; background-size: cover; background-position: center; }
+    .teaware-card .tw-img::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to bottom, rgba(45,59,45,0.05), rgba(45,59,45,0.65)); z-index: 1; }
+    .teaware-card .tw-img .tw-tag { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; padding: 5px 16px; border-radius: 14px; background: rgba(255,255,255,0.92); color: var(--ink); font-weight: 600; white-space: nowrap; z-index: 2; }
+    .teaware-card .tw-img i { display: none; }
+    .teaware-card .tw-body { padding: 20px; }
+    .teaware-card .tw-body h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+    .teaware-card .tw-body .tw-sub { font-size: 0.8rem; color: var(--primary-dark); margin-bottom: 10px; }
+    .teaware-card .tw-body p { font-size: 0.82rem; color: var(--ink-dim); line-height: 1.6; margin-bottom: 12px; }
+    .teaware-card .tw-body .tw-usage { display: flex; gap: 6px; flex-wrap: wrap; }
+    .teaware-card .tw-body .tw-usage span { font-size: 0.72rem; padding: 3px 10px; border-radius: 10px; background: rgba(93,140,93,0.1); color: var(--primary-dark); }
+    .teaware-guide { background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 28px; margin-top: 24px; }
+    .teaware-guide h4 { font-size: 1.15rem; font-weight: 700; margin-bottom: 20px; color: var(--ink); font-family: 'Noto Serif SC', serif; }
+    .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .guide-item { padding: 16px; background: rgba(255,255,255,0.03); border-radius: var(--radius-sm); border: 1px solid rgba(93,140,93,0.1); }
+    .guide-item h5 { font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; color: var(--primary-dark); }
+    .guide-item p { font-size: 0.82rem; color: var(--ink-dim); line-height: 1.7; }
+    #footer { min-height: auto; background: #d4dfc4; }
+    #footer .section-wrap { text-align: center; padding: 30px 50px; background: rgba(0,0,0,0.3); }
+    #footer .social-links { justify-content: center; margin: 0 0 16px; }
+    #footer .copyright { font-size: 0.85rem; color: var(--ink-dim); }
+    @media (max-width: 768px) {
+      .section-wrap { width: 92%; padding: 30px 20px; }
+      header { flex-direction: column; gap: 16px; }
+      nav { flex-wrap: wrap; justify-content: center; }
+      .hero-content { grid-template-columns: 1fr; gap: 20px; }
+      .hero-main-text { font-size: 2.4rem; }
+      .hero-right .globe-icon { font-size: 6rem; }
+      .hero-right .globe-ring { width: 160px; height: 160px; }
+      .hero-right .globe-ring:nth-child(2) { width: 120px; height: 120px; }
+      .hero-stats { flex-wrap: wrap; gap: 16px; }
+      .planner-container, .feature-grid, .routes-grid, .tips-grid, .map-container, .tea-ency-grid, .ency-detail-body, .art-container, .teaware-grid, .guide-grid { grid-template-columns: 1fr; }
+      .season-destinations { grid-template-columns: repeat(2, 1fr); }
+      .section-title { font-size: 1.6rem; }
+      .quiz-question { font-size: 1.1rem; }
+      #chart-map { height: 400px; }
+    }
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .hero-main-text { font-size: 2.8rem; }
+      .feature-grid, .routes-grid, .season-destinations, .map-container, .tea-ency-grid, .art-container, .teaware-grid, .guide-grid { grid-template-columns: repeat(2, 1fr); }
+      .planner-container { grid-template-columns: 1fr; }
+    }
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: var(--primary-dark); color: var(--ink); padding: 12px 28px; border-radius: 30px; font-size: 0.9rem; z-index: 999; opacity: 0; transition: opacity 0.4s ease, transform 0.4s ease; pointer-events: none; border: 1px solid var(--primary-light); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(-10px); }
+    /* 行程规划弹窗 */
+    .route-card { cursor: pointer; }
+    .route-card .route-book-btn { display: block; width: 100%; padding: 10px 0; margin-top: 12px; border: none; border-radius: var(--radius-sm); background: var(--primary); color: #fff; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: var(--transition); font-family: 'Noto Sans SC', sans-serif; letter-spacing: 1px; }
+    .route-card .route-book-btn:hover { background: var(--primary-light); transform: translateY(-1px); }
+    .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.55); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(4px); }
+    .modal-overlay.show { display: flex; }
+    .modal-box { background: var(--glass-bg); backdrop-filter: blur(16px); border: 1px solid var(--glass-border); border-radius: var(--radius); width: 90%; max-width: 780px; max-height: 85vh; overflow-y: auto; padding: 0; position: relative; animation: bottomIn 0.4s ease-out; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .modal-header { padding: 28px 36px 20px; border-bottom: 1px solid var(--glass-border); position: sticky; top: 0; background: var(--glass-bg); backdrop-filter: blur(16px); z-index: 2; display: flex; align-items: center; justify-content: space-between; }
+    .modal-header h3 { font-size: 1.5rem; font-weight: 700; color: var(--primary-light); font-family: 'Noto Serif SC', serif; }
+    .modal-close { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); color: var(--ink-dim); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: var(--transition); }
+    .modal-close:hover { background: rgba(93,140,93,0.2); color: var(--primary-light); border-color: var(--primary-light); }
+    .modal-body { padding: 24px 36px 30px; }
+    .modal-intro { font-size: 0.95rem; color: var(--ink-dim); line-height: 1.8; margin-bottom: 24px; padding: 16px 20px; background: rgba(93,140,93,0.08); border-radius: var(--radius-sm); border-left: 3px solid var(--primary-light); }
+    .day-section { margin-bottom: 24px; }
+    .day-title { font-size: 1.15rem; font-weight: 700; color: var(--primary-light); margin-bottom: 12px; font-family: 'Noto Serif SC', serif; display: flex; align-items: center; gap: 8px; }
+    .day-title .day-badge { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
+    .time-block { display: flex; gap: 14px; margin-bottom: 10px; padding: 12px 16px; background: rgba(255,255,255,0.04); border-radius: var(--radius-sm); border: 1px solid rgba(93,140,93,0.1); transition: var(--transition); }
+    .time-block:hover { background: rgba(93,140,93,0.06); border-color: var(--primary-light); }
+    .time-label { font-size: 0.82rem; font-weight: 600; color: var(--primary-dark); min-width: 48px; flex-shrink: 0; padding-top: 2px; }
+    .time-content { font-size: 0.9rem; color: var(--ink); line-height: 1.7; }
+    .tips-box { margin-top: 20px; padding: 20px; background: rgba(201,169,110,0.08); border: 1px solid rgba(201,169,110,0.2); border-radius: var(--radius-sm); }
+    .tips-box h4 { font-size: 1rem; font-weight: 700; color: var(--gold); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .tips-box ul { list-style: none; padding: 0; }
+    .tips-box ul li { font-size: 0.88rem; color: var(--ink-dim); line-height: 1.7; margin-bottom: 8px; padding-left: 20px; position: relative; }
+    .tips-box ul li::before { content: ''; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-light); }
+    .modal-footer { padding: 16px 36px 28px; display: flex; gap: 12px; justify-content: flex-end; border-top: 1px solid var(--glass-border); }
+    .modal-btn { padding: 12px 32px; border-radius: 25px; border: none; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: var(--transition); font-family: 'Noto Sans SC', sans-serif; letter-spacing: 1px; }
+    .modal-btn.primary { background: var(--primary); color: #fff; }
+    .modal-btn.primary:hover { background: var(--primary-light); transform: translateY(-1px); }
+    .modal-btn.secondary { background: transparent; color: var(--ink-dim); border: 1px solid var(--glass-border); }
+    .modal-btn.secondary:hover { border-color: var(--primary-light); color: var(--primary-light); }
+    .modal-btn.success { background: var(--gold); color: #fff; }
+    .modal-btn.success:hover { background: var(--gold-light); color: var(--ink); }
+    @media (max-width: 768px) {
+      .modal-box { width: 95%; max-height: 90vh; }
+      .modal-header, .modal-body, .modal-footer { padding-left: 20px; padding-right: 20px; }
+      .modal-header h3 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+  <section id="hero">
+    <div class="section-wrap">
+      <header>
+        <div class="head-logo"><i class="fas fa-leaf"></i><span>茶</span>韵</div>
+        <nav>
+          <a href="#hero" class="active">首页</a>
+          <a href="#about">关于</a>
+          <a href="#planner">智能规划</a>
+          <a href="#routes">茶旅线路</a>
+          <a href="#seasons">采茶季节</a>
+          <a href="#encyclopedia">名茶百科</a>
+          <a href="#art">茶艺体验</a>
+          <a href="#teaware">茶器文化</a>
+          <a href="#heatmap">茶产地</a>
+          <a href="#tips">茶道攻略</a>
+        <div id="navAvatar" style="margin-left:auto; display:flex; align-items:center; gap:6px; cursor:pointer; font-size:13px; color:inherit; text-decoration:none;" onclick="location.href='tea-space.html'" title="我的茶空间"></div>
+        </nav>
+      </header>
+      <div class="hero-content">
+        <div class="hero-left anim-left">
+          <div class="badge"><i class="fas fa-mug-hot"></i> 你的专属茶旅规划师</div>
+          <h1 class="hero-main-text">寻香<span>问茶</span><br>品味<span>中国</span></h1>
+          <p class="hero-sub-text">通过智能问答系统，了解你的茶品偏好，<br>为你量身定制最适合的茶文化旅游目的地和采茶体验。</p>
+          <div class="hero-cta">
+            <button class="hero-btn primary" onclick="document.getElementById('planner').scrollIntoView({behavior:'smooth'})"><i class="fas fa-route"></i> 开始规划</button>
+            <button class="hero-btn secondary" onclick="document.getElementById('heatmap').scrollIntoView({behavior:'smooth'})"><i class="fas fa-fire"></i> 查看产地</button>
+          </div>
+          <div class="hero-stats anim-fade">
+            <div class="hero-stat"><div class="num">100+</div><div class="label">名茶产地</div></div>
+            <div class="hero-stat"><div class="num">20万+</div><div class="label">茶友选择</div></div>
+            <div class="hero-stat"><div class="num">98%</div><div class="label">满意度</div></div>
+          </div>
+          <div class="social-links anim-fade">
+            <i class="fab fa-weixin"></i><i class="fab fa-weibo"></i><i class="fas fa-mug-hot"></i><i class="fab fa-google"></i>
+          </div>
+        </div>
+        <div class="hero-right anim-right">
+          <div class="globe-ring"></div>
+          <div class="globe-ring"></div>
+          <i class="fas fa-leaf globe-icon"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="about">
+    <div class="section-wrap">
+      <h3 class="section-title anim-bot"><span>关于</span> 茶韵</h3>
+      <p class="anim-bot">茶韵是中国首家专注于茶文化旅游的智能规划平台。我们整合了全国各大名茶产区的数据，通过分析你的茶品偏好、预算、时间和出行方式，为每位茶友提供个性化的茶旅推荐方案。</p>
+      <p class="anim-bot">无论你是绿茶爱好者、红茶发烧友、普洱藏家还是白茶品鉴师，茶韵都能帮你找到最适合的茶山之旅。我们的茶产地热度图实时展示各大产区采茶趋势，帮助你选择最佳采茶时机。</p>
+      <div class="feature-grid">
+        <div class="feature-card anim-bot"><i class="fas fa-robot"></i><h4>智能问答</h4><p>回答几个简单问题，AI算法自动匹配最适合你的茶旅目的地和体验</p></div>
+        <div class="feature-card anim-bot"><i class="fas fa-chart-line"></i><h4>产地热度</h4><p>基于大数据的茶产地热度图，直观了解各大产区采茶季节和趋势</p></div>
+        <div class="feature-card anim-bot"><i class="fas fa-leaf"></i><h4>茶旅定制</h4><p>综合考量预算、时间、茶类偏好等多维度因素，精准推荐茶山之旅</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="planner">
+    <div class="section-wrap">
+      <h3 class="section-title anim-bot"><span>智能</span> 茶旅规划</h3>
+      <div class="planner-container">
+        <div class="quiz-area anim-left">
+          <div class="quiz-progress" id="quizProgress"></div>
+          <div class="quiz-question" id="quizQuestion">请开始你的茶旅偏好问答</div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-nav">
+            <button class="quiz-nav-btn prev" id="btnPrev" onclick="prevQuestion()"><i class="fas fa-arrow-left"></i> 上一步</button>
+            <span class="quiz-counter" id="quizCounter">1 / 5</span>
+            <button class="quiz-nav-btn next" id="btnNext" onclick="nextQuestion()">下一步 <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+        <div class="result-area anim-right" id="resultArea">
+          <div class="result-empty" id="resultEmpty"><i class="fas fa-mug-hot"></i><p>完成问答即可获取<br>你的专属茶旅规划</p></div>
+          <div class="result-card" id="resultCard" style="display:none;">
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-subtitle" id="resultSubtitle"></div>
+            <div id="resultList"></div>
+            <button class="reset-btn" onclick="resetQuiz()"><i class="fas fa-redo"></i> 重新规划</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="routes">
+    <div class="section-wrap">
+      <h3 class="section-title anim-bot"><span>经典</span> 茶旅线路</h3>
+      <div class="routes-grid">
+        <div class="route-card anim-bot" onclick="showRoutePlan('longjing')">
+          <div class="route-img" style="background-image:url('image/西湖龙井寻源.jpg');background-size:cover;background-position:center;"></div>
+          <div class="route-body">
+            <h4>西湖龙井寻源 3日游</h4>
+            <p>杭州-龙井村-梅家坞-灵隐寺，漫步龙井茶园，体验手工炒茶，品一杯明前龙井。</p>
+            <div class="route-meta"><span><i class="fas fa-calendar"></i> 3天</span><span><i class="fas fa-yen-sign"></i> 2000起</span><span><i class="fas fa-star"></i> 4.9</span></div>
+            <button class="route-book-btn" onclick="event.stopPropagation();showRoutePlan('longjing')"><i class="fas fa-route"></i> 查看详细行程</button>
+          </div>
+        </div>
+        <div class="route-card anim-bot" onclick="showRoutePlan('wuyi')">
+          <div class="route-img" style="background-image:url('image/武夷岩茶探秘.jpg');background-size:cover;background-position:center;"></div>
+          <div class="route-body">
+            <h4>武夷岩茶探秘 4日游</h4>
+            <p>武夷山-大红袍-水帘洞-天心永乐禅寺，探访母树大红袍，品鉴岩骨花香。</p>
+            <div class="route-meta"><span><i class="fas fa-calendar"></i> 4天</span><span><i class="fas fa-yen-sign"></i> 2800起</span><span><i class="fas fa-star"></i> 4.9</span></div>
+            <button class="route-book-btn" onclick="event.stopPropagation();showRoutePlan('wuyi')"><i class="fas fa-route"></i> 查看详细行程</button>
+          </div>
+        </div>
+        <div class="route-card anim-bot" onclick="showRoutePlan('puer')">
+          <div class="route-img" style="background-image:url('image/云南普洱寻茶.jpg');background-size:cover;background-position:center;"></div>
+          <div class="route-body">
+            <h4>云南普洱寻茶 6日游</h4>
+            <p>昆明-普洱-景迈山-西双版纳，走进古茶山，探访千年古茶树，品鉴陈年普洱。</p>
+            <div class="route-meta"><span><i class="fas fa-calendar"></i> 6天</span><span><i class="fas fa-yen-sign"></i> 3500起</span><span><i class="fas fa-star"></i> 4.8</span></div>
+            <button class="route-book-btn" onclick="event.stopPropagation();showRoutePlan('puer')"><i class="fas fa-route"></i> 查看详细行程</button>
+          </div>
+        </div>
+        <div class="route-card anim-bot" onclick="showRoutePlan('tieguanyin')">
+          <div class="route-img" style="background-image:url('image/安溪铁观音寻根.jpg');background-size:cover;background-position:center;"></div>
+          <div class="route-body">
+            <h4>安溪铁观音寻根 3日游</h4>
+            <p>泉州-安溪-感德镇-铁观音发源地，体验摇青工艺，品鉴兰花香铁观音。</p>
+            <div class="route-meta"><span><i class="fas fa-calendar"></i> 3天</span><span><i class="fas fa-yen-sign"></i> 1800起</span><span><i class="fas fa-star"></i> 4.7</span></div>
+            <button class="route-book-btn" onclick="event.stopPropagation();showRoutePlan('tieguanyin')"><i class="fas fa-route"></i> 查看详细行程</button>
+          </div>
+        </div>
+        <div class="route-card anim-bot" onclick="showRoutePlan('fuding')">
+          <div class="route-img" style="background-image:url('image/福鼎白茶溯源.jpg');background-size:cover;background-position:center;"></div>
+          <div class="route-body">
+            <h4>福鼎白茶溯源 4日游</h4>
+            <p>福鼎-太姥山-点头镇-白毫银针产地，了解白茶萎凋工艺，品鉴毫香蜜韵。</p>
+            <div class="route-meta"><span><i class="fas fa-calendar"></i> 4天</span><span><i class="fas fa-yen-sign"></i> 2200起</span><span><i class="fas fa-star"></i> 4.8</span></div>
+            <button class="route-book-btn" onclick="event.stopPropagation();showRoutePlan('fuding')"><i class="fas fa-route"></i> 查看详细行程</button>
+          </div>
+        </div>
+        <div class="route-card anim-bot" onclick="showRoutePlan('qimen')">
+          <div class="route-img" style="background-image:url('image/祁门红茶之旅.jpg');background-size:cover;background-position:center;"></div>
+          <div class="route-body">
+            <h4>祁门红茶之旅 3日游</h4>
+            <p>黄山-祁门-历口镇-红茶发源地，探访红茶制作工艺，品鉴祁门香。</p>
+            <div class="route-meta"><span><i class="fas fa-calendar"></i> 3天</span><span><i class="fas fa-yen-sign"></i> 1900起</span><span><i class="fas fa-star"></i> 4.8</span></div>
+            <button class="route-book-btn" onclick="event.stopPropagation();showRoutePlan('qimen')"><i class="fas fa-route"></i> 查看详细行程</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="seasons">
+    <div class="section-wrap">
+      <h3 class="section-title anim-bot"><span>四季</span> 采茶指南</h3>
+      <div class="season-tabs">
+        <button class="season-tab active" onclick="switchSeason('spring',this)">🌱 春茶</button>
+        <button class="season-tab" onclick="switchSeason('summer',this)">☀️ 夏茶</button>
+        <button class="season-tab" onclick="switchSeason('autumn',this)">🍂 秋茶</button>
+        <button class="season-tab" onclick="switchSeason('winter',this)">❄️ 冬藏</button>
+      </div>
+      <div class="season-content active" id="season-spring">
+        <div class="season-destinations">
+          <div class="s-dest-card"><div class="s-icon">🍃</div><h5>西湖龙井</h5><p>明前龙井，一芽一叶，清香甘醇</p><span class="s-tag">3-4月</span></div>
+          <div class="s-dest-card"><div class="s-icon">🌿</div><h5>碧螺春</h5><p>洞庭山碧螺春，花果香浓</p><span class="s-tag">3-4月</span></div>
+          <div class="s-dest-card"><div class="s-icon">🍵</div><h5>黄山毛峰</h5><p>黄山云雾茶，兰香持久</p><span class="s-tag">3-4月</span></div>
+          <div class="s-dest-card"><div class="s-icon">🌸</div><h5>信阳毛尖</h5><p>信阳毛尖，细圆光直</p><span class="s-tag">3-4月</span></div>
+        </div>
+      </div>
+      <div class="season-content" id="season-summer">
+        <div class="season-destinations">
+          <div class="s-dest-card"><div class="s-icon">🍃</div><h5>六安瓜片</h5><p>六安瓜片，唯一无芽无梗绿茶</p><span class="s-tag">5-6月</span></div>
+          <div class="s-dest-card"><div class="s-icon">🌿</div><h5>太平猴魁</h5><p>太平猴魁，两叶抱一芽</p><span class="s-tag">4-5月</span></div>
+          <div class="s-dest-card"><div class="s-icon">🍵</div><h5>庐山云雾</h5><p>庐山云雾，香高味浓</p><span class="s-tag">5-6月</span></div>
+          <div class="s-dest-card"><div class="s-icon">🌸</div><h5>恩施玉露</h5><p>恩施玉露，蒸青工艺保留原味</p><span class="s-tag">4-5月</span></div>
+        </div>
+      </div>
+      <div class="season-content" id="season-autumn">
+        <div class="season-destinations">
+          <div class="s-dest-card"><div class="s-icon">🍃</div><h5>铁观音秋茶</h5><p>秋香铁观音，香气高扬</p><span class="s-tag">9-10月</span></div>
+          <div class="s-dest-card"><div class="s-icon">🌿</div><h5>凤凰单丛</h5><p>凤凰单丛，蜜兰香韵</p><span class="s-tag">9-10月</span></div>
+          <div class="s-dest-card"><div class="s-icon">🍵</div><h5>大红袍</h5><p>武夷岩茶，岩骨花香</p><span class="s-tag">9-10月</span></div>
+          <div class="s-dest-card"><div class="s-icon">🌸</div><h5>普洱秋茶</h5><p>普洱秋茶，谷花茶香</p><span class="s-tag">9-10月</span></div>
+        </div>
+      </div>
+      <div class="season-content" id="season-winter">
+        <div class="season-destinations">
+          <div class="s-dest-card"><div class="s-icon">🍃</div><h5>普洱熟茶</h5><p>冬日品熟普，暖胃养生</p><span class="s-tag">全年</span></div>
+          <div class="s-dest-card"><div class="s-icon">🌿</div><h5>老白茶</h5><p>三年药七年宝，冬日煮茶</p><span class="s-tag">全年</span></div>
+          <div class="s-dest-card"><div class="s-icon">🍵</div><h5>祁门红茶</h5><p>冬日红茶，暖胃暖心</p><span class="s-tag">全年</span></div>
+          <div class="s-dest-card"><div class="s-icon">🌸</div><h5>六堡茶</h5><p>广西六堡茶，祛湿养胃</p><span class="s-tag">全年</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="encyclopedia">
+    <div class="section-wrap">
+      <h3 class="section-title anim-bot"><span>名茶</span> 百科</h3>
+      <p class="map-intro anim-bot">点击名茶卡片查看详细百科，了解每种名茶的历史渊源、品质特征与冲泡方法。</p>
+      <div class="tea-ency-grid" id="encyGrid">
+        <div class="tea-ency-card anim-bot" onclick="showTeaDetail('longjing')">
+          <div class="ency-img" style="background-image: url('image/龙井茶.jpg');">
+            <span class="tea-tag">绿茶</span>
+          </div>
+          <div class="ency-body"><h4>西湖龙井</h4><div class="ency-origin">📍 浙江杭州</div><p>中国十大名茶之首，色绿、香郁、味甘、形美四绝。</p><div class="ency-meta"><span>清香型</span><span>不发酵</span><span>扁平光滑</span></div></div>
+        </div>
+        <div class="tea-ency-card anim-bot" onclick="showTeaDetail('biluochun')">
+          <div class="ency-img" style="background-image: url('image/洞庭碧螺春.jpg');">
+            <span class="tea-tag">绿茶</span>
+          </div>
+          <div class="ency-body"><h4>洞庭碧螺春</h4><div class="ency-origin">📍 江苏苏州</div><p>条索纤细，卷曲成螺，满身披毫，花果香浓。</p><div class="ency-meta"><span>花果香</span><span>不发酵</span><span>卷曲如螺</span></div></div>
+        </div>
+        <div class="tea-ency-card anim-bot" onclick="showTeaDetail('dahongpao')">
+          <div class="ency-img" style="background-image: url('image/武夷大红袍.jpg');">
+            <span class="tea-tag">乌龙茶</span>
+          </div>
+          <div class="ency-body"><h4>武夷大红袍</h4><div class="ency-origin">📍 福建武夷山</div><p>茶中之王，岩骨花香，七泡有余香，韵味悠长。</p><div class="ency-meta"><span>岩韵</span><span>半发酵</span><span>条索紧结</span></div></div>
+        </div>
+        <div class="tea-ency-card anim-bot" onclick="showTeaDetail('tieguanyin')">
+          <div class="ency-img" style="background-image: url('image/安溪铁观音.jpg');">
+            <span class="tea-tag">乌龙茶</span>
+          </div>
+          <div class="ency-body"><h4>安溪铁观音</h4><div class="ency-origin">📍 福建安溪</div><p>兰花香、观音韵，独特的摇青工艺造就馥郁香气。</p><div class="ency-meta"><span>兰花香</span><span>半发酵</span><span>蜻蜓头</span></div></div>
+        </div>
+        <div class="tea-ency-card anim-bot" onclick="showTeaDetail('puer')">
+          <div class="ency-img" style="background-image: url('image/云南普洱.png');">
+            <span class="tea-tag">普洱茶</span>
+          </div>
+          <div class="ency-body"><h4>云南普洱</h4><div class="ency-origin">📍 云南普洱/西双版纳</div><p>越陈越香，生普清冽、熟普醇厚，古茶树之精华。</p><div class="ency-meta"><span>陈香</span><span>后发酵</span><span>饼砖沱</span></div></div>
+        </div>
+        <div class="tea-ency-card anim-bot" onclick="showTeaDetail('baihao')">
+          <div class="ency-img" style="background-image: url('image/白毫银针.png');">
+            <span class="tea-tag">白茶</span>
+          </div>
+          <div class="ency-body"><h4>白毫银针</h4><div class="ency-origin">📍 福建福鼎</div><p>满披白毫，色白如银，毫香蜜韵，一年茶三年药。</p><div class="ency-meta"><span>毫香</span><span>微发酵</span><span>芽头肥壮</span></div></div>
+        </div>
+        <div class="tea-ency-card anim-bot" onclick="showTeaDetail('qimen')">
+          <div class="ency-img" style="background-image: url('image/祁门红茶.png');">
+            <span class="tea-tag">红茶</span>
+          </div>
+          <div class="ency-body"><h4>祁门红茶</h4><div class="ency-origin">📍 安徽祁门</div><p>世界三大高香红茶之一，似花似果似蜜的祁门香。</p><div class="ency-meta"><span>祁门香</span><span>全发酵</span><span>紧细匀整</span></div></div>
+        </div>
+        <div class="tea-ency-card anim-bot" onclick="showTeaDetail('dancong')">
+          <div class="ency-img" style="background-image: url('image/凤凰单丛.png');">
+            <span class="tea-tag">乌龙茶</span>
+          </div>
+          <div class="ency-body"><h4>凤凰单丛</h4><div class="ency-origin">📍 广东潮州</div><p>一树一香，蜜兰香、鸭屎香，香型最多样的乌龙茶。</p><div class="ency-meta"><span>蜜兰香</span><span>半发酵</span><span>条索挺直</span></div></div>
+        </div>
+      </div>
+      <div class="tea-ency-detail" id="teaDetail">
+        <div class="ency-detail-header">
+          <button class="back-btn" onclick="hideTeaDetail()"><i class="fas fa-arrow-left"></i> 返回列表</button>
+          <h4 id="detailTeaName">茶名</h4>
+        </div>
+        <div class="ency-detail-body" id="detailTeaBody"></div>
+      </div>
+    </div>
+  </section>
+  <section id="art">
+    <div class="section-wrap">
+      <h3 class="section-title anim-bot"><span>茶艺</span> 体验</h3>
+      <div class="art-container">
+        <div class="art-brew anim-left">
+          <h4><i class="fas fa-mug-hot"></i> 六大茶类冲泡指南</h4>
+          <table class="brew-table">
+            <thead><tr><th>茶类</th><th>水温</th><th>茶水比</th><th>时间</th><th>器具</th></tr></thead>
+            <tbody>
+              <tr><td>绿茶</td><td>80-85℃</td><td>1:50</td><td>2-3分钟</td><td>玻璃杯/盖碗</td></tr>
+              <tr><td>白茶</td><td>85-90℃</td><td>1:40</td><td>3-5分钟</td><td>盖碗/紫砂壶</td></tr>
+              <tr><td>黄茶</td><td>85-90℃</td><td>1:50</td><td>2-3分钟</td><td>玻璃杯</td></tr>
+              <tr><td>乌龙茶</td><td>95-100℃</td><td>1:20</td><td>30秒起</td><td>紫砂壶/盖碗</td></tr>
+              <tr><td>红茶</td><td>90-95℃</td><td>1:50</td><td>3-5分钟</td><td>白瓷盖碗</td></tr>
+              <tr><td>普洱茶</td><td>100℃</td><td>1:20</td><td>10秒起</td><td>紫砂壶</td></tr>
+            </tbody>
+          </table>
+          <div class="brew-steps" style="margin-top:24px;">
+            <div class="brew-step"><div class="step-num">1</div><div class="step-body"><h5>温杯洁具</h5><p>用沸水冲洗茶具，提高茶具温度，利于茶香散发。</p></div></div>
+            <div class="brew-step"><div class="step-num">2</div><div class="step-body"><h5>投茶闻香</h5><p>将茶叶投入壶中，轻摇壶身，闻干茶香气。</p></div></div>
+            <div class="brew-step"><div class="step-num">3</div><div class="step-body"><h5>润茶醒茶</h5><p>注入少量热水快速倒出，唤醒茶叶，洗去浮尘。</p></div></div>
+            <div class="brew-step"><div class="step-num">4</div><div class="step-body"><h5>正式冲泡</h5><p>按茶类控制水温和时间，沿壶壁缓缓注水，避免直冲茶叶。</p></div></div>
+            <div class="brew-step"><div class="step-num">5</div><div class="step-body"><h5>分茶品饮</h5><p>将茶汤均匀分入品茗杯，先闻香、再观色、后品味。</p></div></div>
+          </div>
+        </div>
+        <div class="art-etiquette anim-right">
+          <h4><i class="fas fa-hand-sparkles"></i> 茶道礼仪与修养</h4>
+          <div class="etiquette-list">
+            <div class="etiquette-item"><i class="fas fa-hand-holding-heart"></i><div><h5>叩指礼</h5><p>主人倒茶时，客人以手指轻叩桌面表示感谢。长辈倒茶用食指单叩，平辈双指，晚辈五指。</p></div></div>
+            <div class="etiquette-item"><i class="fas fa-eye"></i><div><h5>品茶三步</h5><p>一品其香，二品其味，三品其韵。小口慢饮，让茶汤在口腔中回旋，感受层次变化。</p></div></div>
+            <div class="etiquette-item"><i class="fas fa-volume-mute"></i><div><h5>静心安神</h5><p>品茶时保持安静，不喧哗、不评头论足。以茶会友，重在心境交流。</p></div></div>
+            <div class="etiquette-item"><i class="fas fa-hands"></i><div><h5>双手奉茶</h5><p>奉茶时双手托杯，杯口朝外，以示尊重。接茶时也应用双手，点头致谢。</p></div></div>
+            <div class="etiquette-item"><i class="fas fa-balance-scale"></i><div><h5>七分茶满</h5><p>茶倒七分满，留下三分是情谊。太满则烫手，也暗喻"七分茶三分情"。</p></div></div>
+            <div class="etiquette-item"><i class="fas fa-yin-yang"></i><div><h5>和敬清寂</h5><p>茶道精神核心：和为贵、敬为本、清为境、寂为心。在茶中修身养性。</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="teaware">
+    <div class="section-wrap">
+      <h3 class="section-title anim-bot"><span>茶器</span> 文化</h3>
+      <div class="teaware-grid">
+        <div class="teaware-card anim-bot">
+          <div class="tw-img" style="background-image: url('image/紫砂壶.jpg');">
+            <span class="tw-tag">宜兴紫砂</span>
+          </div>
+          <div class="tw-body"><h4>紫砂壶</h4><div class="tw-sub">📍 江苏宜兴 · 透气性佳</div><p>紫砂壶透气不透水，能吸收茶香，越用越润。适合冲泡普洱、乌龙等发酵茶。</p><div class="tw-usage"><span>普洱</span><span>乌龙</span><span>黑茶</span></div></div>
+        </div>
+        <div class="teaware-card anim-bot">
+          <div class="tw-img" style="background-image: url('image/白瓷.jpg');">
+            <span class="tw-tag">景德镇瓷</span>
+          </div>
+          <div class="tw-body"><h4>白瓷盖碗</h4><div class="tw-sub">📍 江西景德镇 · 不吸香</div><p>白瓷不吸茶香，能真实反映茶本身风味。盖碗出汤快捷，适配全品类茶叶品鉴。</p><div class="tw-usage"><span>绿茶</span><span>白茶</span><span>红茶</span><span>岩茶</span></div></div>
+        </div>
+        <div class="teaware-card anim-bot">
+          <div class="tw-img" style="background-image: url('image/玻璃杯.png');">
+            <span class="tw-tag">透明玻璃</span>
+          </div>
+          <div class="tw-body"><h4>玻璃杯</h4><div class="tw-sub">📍 通用器具 · 观形观色</div><p>通透可视，能完整观赏茶叶沉浮舒展姿态，是绿茶、黄茶首选冲泡器具。</p><div class="tw-usage"><span>绿茶</span><span>黄茶</span><span>花草茶</span></div></div>
+        </div>
+        <div class="teaware-card anim-bot">
+          <div class="tw-img" style="background-image: url('image/建盏.jpg');">
+            <span class="tw-tag">建阳建盏</span>
+          </div>
+          <div class="tw-body"><h4>建盏</h4><div class="tw-sub">📍 福建建阳 · 宋代遗风</div><p>宋代斗茶御用器具，釉面自然形成兔毫、油滴纹理，保温聚香，适配岩茶、红茶。</p><div class="tw-usage"><span>点茶</span><span>岩茶</span><span>红茶</span></div></div>
+        </div>
+        <div class="teaware-card anim-bot">
+          <div class="tw-img" style="background-image: url('image/茶盘.png');">
+            <span class="tw-tag">竹木茶盘</span>
+          </div>
+          <div class="tw-body"><h4>茶盘/茶海</h4><div class="tw-sub">📍 通用器具 · 承载茶席</div><p>茶席基础载体，竹木温润自然，分干泡、湿泡两款，承接废水，整洁茶席。</p><div class="tw-usage"><span>干泡台</span><span>湿泡排水</span><span>整套茶席</span></div></div>
+        </div>
+        <div class="teaware-card anim-bot">
+          <div class="tw-img" style="background-image: url('image/茶道配件.jpg');">
+            <span class="tw-tag">茶道六君子</span>
+          </div>
+          <div class="tw-body"><h4>茶道配件六君子</h4><div class="tw-sub">📍 竹制为主 · 实用雅致</div><p>包含茶则、茶夹、茶匙、茶漏、茶针、茶筒，整套辅助取茶、夹杯、疏通壶嘴。</p><div class="tw-usage"><span>取茶</span><span>夹杯</span><span>疏通壶嘴</span><span>收纳</span></div></div>
+        </div>
+      </div>
+      <div class="teaware-guide">
+        <h4><i class="fas fa-shopping-cart"></i> 茶器选购指南</h4>
+        <div class="guide-grid">
+          <div class="guide-item"><h5>🫖 紫砂壶选购</h5><p>一看泥料（原矿紫砂手感温润），二看做工（壶嘴出水流畅），三听声音（轻敲清脆悦耳），四试手感（握持舒适）。新手建议从经典壶型入手。</p></div>
+          <div class="guide-item"><h5>🥣 盖碗选购</h5><p>容量以120-150ml为宜，碗沿要宽防烫手。白瓷盖碗以薄胎为佳，透光性好。注意盖与碗的贴合度，太松则散热快。</p></div>
+          <div class="guide-item"><h5>🍵 品茗杯选购</h5><p>杯口宜小聚香，杯壁宜薄散热。白瓷杯便于观汤色，紫砂杯适合养杯。主人杯可稍大，客杯统一规格。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="heatmap">
+    <div class="section-wrap">
+      <h3 class="section-title anim-bot"><span>中国</span> 茶产地地图</h3>
+      <p class="map-intro anim-bot">点击地图上的茶产地气泡，查看该产区四季采茶热度详情。气泡越大、颜色越深代表该茶区整体热度越高。</p>
+      <div class="map-container anim-bot">
+        <div class="map-main">
+          <figcaption>中国名茶产区分布 · 点击产地查看详情</figcaption>
+          <div id="chart-map"></div>
+        </div>
+        <div class="map-detail" id="mapDetail">
+          <button class="detail-close" onclick="closeDetail()" title="关闭详情"><i class="fas fa-times"></i></button>
+          <div class="detail-empty" id="detailEmpty"><i class="fas fa-map-marker-alt"></i><p>点击左侧地图上的茶产地<br>查看四季采茶热度详情</p></div>
+          <div id="detailContent" style="display:none;">
+            <h4 id="detailCity">产地</h4>
+            <div class="detail-sub" id="detailDesc">描述</div>
+            <div id="seasonBars"></div>
+            <div class="detail-tip" id="detailTip"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="tips">
+    <div class="section-wrap">
+      <h3 class="section-title anim-bot"><span>茶道</span> 攻略锦囊</h3>
+      <div class="tips-grid">
+        <div class="tip-card anim-bot"><div class="tip-icon"><i class="fas fa-mug-hot"></i></div><div class="tip-body"><h4>选茶指南</h4><p>春茶鲜爽、夏茶浓厚、秋茶高扬、冬茶温润。根据自身体质选茶，胃寒人群少饮寒凉绿茶。</p></div></div>
+        <div class="tip-card anim-bot"><div class="tip-icon"><i class="fas fa-tint"></i></div><div class="tip-body"><h4>冲泡技巧</h4><p>绿茶80℃低温，乌龙、普洱必须沸水；先温杯再投茶，沿杯壁缓慢注水，避免直冲茶芽。</p></div></div>
+        <div class="tip-card anim-bot"><div class="tip-icon"><i class="fas fa-shopping-basket"></i></div><div class="tip-body"><h4>购茶避坑</h4><p>认准地理标志与SC生产资质，不盲目追捧"古树、野生"噱头；明前茶价高，雨前茶性价比更高。</p></div></div>
+        <div class="tip-card anim-bot"><div class="tip-icon"><i class="fas fa-box-archive"></i></div><div class="tip-body"><h4>存茶方法</h4><p>绿茶密封冷藏；普洱、白茶通风避光常温存放；所有茶叶远离厨房、香水等异味源头。</p></div></div>
+        <div class="tip-card anim-bot"><div class="tip-icon"><i class="fas fa-hiking"></i></div><div class="tip-body"><h4>茶山出行装备</h4><p>茶山多雾潮湿，备防滑鞋、薄外套；携带保温杯随时试茶，随身小本子记录茶农制茶经验。</p></div></div>
+        <div class="tip-card anim-bot"><div class="tip-icon"><i class="fas fa-handshake"></i></div><div class="tip-body"><h4>茶山礼仪</h4><p>不随意踩踏茶树、采摘鲜叶；品茶静心不随意贬低；购买茶叶支持本地茶农，尊重当地民俗。</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="footer">
+    <div class="section-wrap">
+      <div class="social-links">
+        <i class="fab fa-weixin"></i>
+        <i class="fab fa-weibo"></i>
+        <i class="fas fa-mug-hot"></i>
+        <i class="fab fa-google"></i>
+      </div>
+      <p class="copyright">© 2026 茶韵 · 中国茶旅规划 | 寻香问茶，品味中国</p>
+    </div>
+  </section>
+  <!-- 全局交互脚本 -->
+  <script>
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+    function switchSeason(id, btn) {
+      document.querySelectorAll('.season-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.season-tab').forEach(el => el.classList.remove('active'));
+      document.getElementById('season-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+
+  <!-- 智能问卷脚本 -->
+  <script>
+    const quizData = [
+      {
+        q: '你最喜欢的茶类是什么？',
+        key: 'style',
+        options: [
+          { value: 'green', label: '🍃 绿茶', desc: '龙井、碧螺春、毛峰，清香鲜爽' },
+          { value: 'black', label: '🍂 红茶', desc: '祁门、滇红、正山小种，醇厚甘甜' },
+          { value: 'oolong', label: '🍵 乌龙茶', desc: '铁观音、大红袍、单丛，香气馥郁' },
+          { value: 'puer', label: '🌿 普洱茶', desc: '生普、熟普，陈香厚重' },
+          { value: 'white', label: '☁️ 白茶', desc: '白毫银针、白牡丹，毫香蜜韵' }
+        ]
+      },
+      {
+        q: '你的预算范围是？',
+        key: 'budget',
+        options: [
+          { value: 'budget', label: '💰 经济实惠', desc: '1000-3000元' },
+          { value: 'mid', label: '💵 中等预算', desc: '3000-8000元' },
+          { value: 'luxury', label: '💎 高端品质', desc: '8000元以上' }
+        ]
+      },
+      {
+        q: '你计划出行多长时间？',
+        key: 'duration',
+        options: [
+          { value: 'weekend', label: '📅 周末短途', desc: '1-2天' },
+          { value: 'short', label: '📅 短期旅行', desc: '3-5天' },
+          { value: 'week', label: '📅 一周左右', desc: '5-7天' },
+          { value: 'long', label: '📅 深度漫游', desc: '7天以上' }
+        ]
+      },
+      {
+        q: '你更喜欢哪个季节采茶？',
+        key: 'season',
+        options: [
+          { value: 'spring', label: '🌱 春茶', desc: '3-5月，明前雨前鲜爽甘甜' },
+          { value: 'summer', label: '☀️ 夏茶', desc: '5-7月，茶味浓厚耐泡' },
+          { value: 'autumn', label: '🍂 秋茶', desc: '9-10月，香气高扬' },
+          { value: 'winter', label: '❄️ 冬藏', desc: '品鉴老茶、熟普养生' }
+        ]
+      },
+      {
+        q: '你通常和谁一起茶旅？',
+        key: 'companion',
+        options: [
+          { value: 'solo', label: '🧑 独自品茶', desc: '独享安静茶山时光' },
+          { value: 'couple', label: '💑 伴侣同行', desc: '浪漫双人茶山之旅' },
+          { value: 'family', label: '👨‍👩‍👧 家庭出游', desc: '带孩子体验茶文化' },
+          { value: 'friends', label: '👫 茶友结伴', desc: '同好交流品茶心得' }
+        ]
+      }
+    ];
+    let currentQ = 0;
+    let answers = {};
+    const totalQ = quizData.length;
+
+    function renderProgress() {
+      const progressWrap = document.getElementById('quizProgress');
+      let html = '';
+      for (let i = 0; i < totalQ; i++) {
+        let cls = 'quiz-dot';
+        if (i < currentQ) cls += ' done';
+        if (i === currentQ) cls += ' active';
+        html += `<div class="${cls}"></div>`;
+      }
+      progressWrap.innerHTML = html;
+    }
+    function renderQuestion() {
+      const item = quizData[currentQ];
+      document.getElementById('quizQuestion').textContent = item.q;
+      const optWrap = document.getElementById('quizOptions');
+      let optHtml = '';
+      item.options.forEach(opt => {
+        const selected = answers[item.key] === opt.value ? 'selected' : '';
+        optHtml += `
+          <button class="quiz-opt ${selected}" onclick="selectOpt('${item.key}','${opt.value}',this)">
+            <div style="font-weight:600;">${opt.label}</div>
+            <div style="font-size:0.82rem;color:var(--ink-dim);margin-top:4px;">${opt.desc}</div>
+          </button>
+        `;
+      });
+      optWrap.innerHTML = optHtml;
+      document.getElementById('quizCounter').textContent = `${currentQ + 1} / ${totalQ}`;
+      document.getElementById('btnNext').disabled = !answers[item.key];
+      renderProgress();
+    }
+    function selectOpt(key, val, btn) {
+      answers[key] = val;
+      document.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('btnNext').disabled = false;
+    }
+    function prevQuestion() {
+      if (currentQ <= 0) return;
+      currentQ--;
+      renderQuestion();
+    }
+    function nextQuestion() {
+      const nowKey = quizData[currentQ].key;
+      if (!answers[nowKey]) {
+        showToast('请先选择一个选项');
+        return;
+      }
+      if (currentQ < totalQ - 1) {
+        currentQ++;
+        renderQuestion();
+      } else {
+        generateResult();
+      }
+    }
+    function generateResult() {
+      const style = answers.style || 'green';
+      const budget = answers.budget || 'mid';
+      const season = answers.season || 'spring';
+      const mapName = {
+        green: '绿茶', black: '红茶', oolong: '乌龙茶', puer: '普洱茶', white: '白茶',
+        budget: '经济实惠', mid: '中等预算', luxury: '高端品质',
+        spring: '春茶', summer: '夏茶', autumn: '秋茶', winter: '冬藏',
+        solo: '独自出行', couple: '情侣同行', family: '家庭出游', friends: '茶友结伴'
+      };
+      const routeDB = {
+        green: [
+          { name: '杭州西湖龙井3日寻源', desc: '走进龙井村、梅家坞，体验手工炒茶，明前龙井采摘', tags: ['明前茶', '炒茶体验', '西湖风光'] },
+          { name: '苏州洞庭碧螺春2日游', desc: '太湖洞庭山，花果茶园，现采现制碧螺春', tags: ['花果香', '太湖', '短途'] },
+          { name: '黄山毛峰高山茶园4日游', desc: '徽州高山云雾茶园，沉浸式采茶研学', tags: ['高山茶', '徽州古村'] }
+        ],
+        oolong: [
+          { name: '福建武夷岩茶4日探秘', desc: '母树大红袍、天心永乐禅寺，岩茶全流程制作体验', tags: ['大红袍', '岩韵', '山水'] },
+          { name: '安溪铁观音3日寻根', desc: '感德镇发源地，摇青、包揉传统工艺实操', tags: ['铁观音', '摇青工艺'] },
+          { name: '潮州凤凰单丛3日游', desc: '凤凰山古茶树，品鉴蜜兰香、鸭屎香单丛', tags: ['单丛', '多香型乌龙'] }
+        ],
+        puer: [
+          { name: '云南普洱6日古茶之旅', desc: '景迈山千年古茶林、西双版纳茶厂发酵观摩', tags: ['古茶树', '熟茶发酵'] },
+          { name: '临沧冰岛昔归5日寻茶', desc: '勐库大叶种，冰糖甜古树普洱', tags: ['冰岛茶', '小众产区'] },
+          { name: '易武正山4日慢游', desc: '七村八寨原始茶山，传统手工压饼体验', tags: ['易武', '七子饼'] }
+        ],
+        white: [
+          { name: '福鼎太姥山白茶4日溯源', desc: '白毫银针原产地，白茶自然萎凋工艺学习', tags: ['白毫银针', '萎凋工艺'] },
+          { name: '政和高山白茶3日游', desc: '高山荒野白茶，老白茶煮茶品鉴', tags: ['荒野白茶', '煮茶'] }
+        ],
+        black: [
+          { name: '祁门红茶3日原产地游', desc: '历口红茶工坊，全程观摩萎凋、发酵、烘干', tags: ['祁门香', '红茶工艺'] },
+          { name: '云南凤庆滇红4日游', desc: '滇红鼻祖产地，金螺、金针手工制作', tags: ['滇红', '金毫'] },
+          { name: '桐木关正山小种4日游', desc: '世界红茶发源地，传统松烟香小种', tags: ['正山小种', '松烟香'] }
+        ]
+      };
+      let list = [...routeDB[style]];
+      if (budget === 'budget') list = list.slice(0, 2);
+      const seasonSort = {
+        spring: ['杭州西湖龙井3日寻源', '苏州洞庭碧螺春2日游', '黄山毛峰高山茶园4日游'],
+        autumn: ['安溪铁观音3日寻根', '潮州凤凰单丛3日游', '福建武夷岩茶4日探秘'],
+        winter: ['云南普洱6日古茶之旅', '福鼎太姥山白茶4日溯源', '祁门红茶3日原产地游'],
+        summer: ['六安瓜片原产地2日游', '恩施玉露蒸青茶研学']
+      };
+      const priority = seasonSort[season] || [];
+      list.sort((a, b) => {
+        const aIdx = priority.indexOf(a.name);
+        const bIdx = priority.indexOf(b.name);
+        if (aIdx >= 0 && bIdx < 0) return -1;
+        if (bIdx >= 0 && aIdx < 0) return 1;
+        if (aIdx >= 0 && bIdx >= 0) return aIdx - bIdx;
+        return 0;
+      });
+      list = list.slice(0, 3);
+      document.getElementById('resultEmpty').style.display = 'none';
+      const cardWrap = document.getElementById('resultCard');
+      cardWrap.style.display = 'block';
+      document.getElementById('resultTitle').innerHTML = `<i class="fas fa-check-circle" style="color:var(--primary-light)"></i> 专属${mapName[style]}茶旅方案`;
+      document.getElementById('resultSubtitle').textContent =
+        `偏好：${mapName[style]} | 预算：${mapName[budget]} | 适宜季节：${mapName[season]}`;
+      let listHtml = '';
+      const rankClass = ['gold', 'silver', 'bronze'];
+      list.forEach((item, idx) => {
+        listHtml += `
+          <div class="rec-item">
+            <div class="rank ${rankClass[idx]}">${idx + 1}</div>
+            <div class="info">
+              <h5>${item.name}</h5>
+              <p>${item.desc}</p>
+              <div class="tags">
+                ${item.tags.map(t => `<span>${t}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      document.getElementById('resultList').innerHTML = listHtml;
+      showToast('🎉 专属茶旅线路已生成！');
+    }
+    function resetQuiz() {
+      currentQ = 0;
+      answers = {};
+      document.getElementById('resultEmpty').style.display = 'flex';
+      document.getElementById('resultCard').style.display = 'none';
+      renderQuestion();
+      showToast('已清空选择，重新开始规划');
+    }
+    renderQuestion();
+  </script>
+    <!-- 名茶百科详情脚本 -->
+  <script>
+    const teaDetailData = {
+      longjing: {
+        name: '西湖龙井',
+        origin: '浙江省杭州市西湖狮龙云虎梅五大核心产区',
+        history: '始于唐代，清代列为贡茶。乾隆四次到访龙井，钦点十八棵御茶树，是中国十大名茶之首。',
+        feature: '四绝：色绿、香郁、味甘、形美。扁平挺直，嫩绿鲜润，清香鲜爽回甘。',
+        craft: '采摘单芽/一芽一叶 → 摊放 → 手工辉锅定型，十大炒制手法塑造扁平外形。',
+        brew: '水温80-85℃，玻璃杯上投法，茶水比1:50，冲泡2分钟，可观茶叶沉浮茶舞。',
+        tip: '明前龙井稀有价高，雨前龙井性价比优秀；认准西湖地理标志防伪标。'
+      },
+      biluochun: {
+        name: '洞庭碧螺春',
+        origin: '江苏苏州太湖洞庭东山、西山',
+        history: '原名吓煞人香，康熙南巡赐名碧螺春，距今千年历史，花果间作种植独树一帜。',
+        feature: '卷曲如螺，满身白毫，银绿隐翠；自带花果蜜香，鲜醇柔和。',
+        craft: '采摘细嫩单芽 → 拣剔 → 杀青 → 揉捻搓团显毫 → 文火烘干。',
+        brew: '80℃温水，上投法先倒水后投茶，避免烫坏嫩芽，适合玻璃杯观赏。',
+        tip: '正宗碧螺春生长在果树间，干茶自带淡果香；无花香大概率外地仿制。'
+      },
+      dahongpao: {
+        name: '武夷大红袍',
+        origin: '福建武夷山正岩核心景区九龙窠',
+        history: '明代得名，母树大红袍仅6株，2006年停止采摘，如今市面均为无性繁殖后代。',
+        feature: '岩骨花香，醇厚顺滑，回甘持久；茶汤橙黄透亮，七泡仍有余香。',
+        craft: '晒青→摇青发酵→杀青→揉捻→炭焙慢烘，摇青形成绿叶红镶边。',
+        brew: '100℃沸水，紫砂/120ml盖碗，5秒快出汤，逐泡延长出汤时间。',
+        tip: '正岩、半岩、洲茶风味差距极大，炭焙足火大红袍适合秋冬饮用。'
+      },
+      tieguanyin: {
+        name: '安溪铁观音',
+        origin: '福建安溪县西坪镇',
+        history: '清雍正年间发现，观音托梦寻得茶树，因茶重如铁、美如观音得名，闽南乌龙代表。',
+        feature: '砂绿紧结，蜻蜓头外形；清香型兰花香高扬，浓烘焙醇厚温润。',
+        craft: '晒青、凉青、反复摇青、杀青、揉捻、包揉塑形、烘干。',
+        brew: '沸水盖碗冲泡，第一泡洗茶弃掉，第二泡开始品鉴，可连续冲泡7-8道。',
+        tip: '新清香铁观音需放置半个月退火；陈年老铁温润养胃适合老人。'
+      },
+      puer: {
+        name: '云南普洱茶',
+        origin: '云南普洱、西双版纳、临沧茶区',
+        history: '始于商周，兴盛茶马古道；分生茶、熟茶，熟茶1973年渥堆工艺研发成功。',
+        feature: '生普清冽蜜甜，苦涩转化回甘；熟普温润醇厚，枣香陈香明显。',
+        craft: '生普：鲜叶杀青揉捻日晒，蒸压成饼；熟普额外渥堆人工加速发酵。',
+        brew: '100℃沸水紫砂壶，洗茶2遍，生普前10秒快出，熟普可适当闷泡。',
+        tip: '存茶需干燥通风无异味；生普长期存放转化更佳，熟普现饮友好。'
+      },
+      baihao: {
+        name: '白毫银针',
+        origin: '福建福鼎、政和',
+        history: '清代嘉庆年间创制，只采单芽，是白茶最高等级，出口海外百年。',
+        feature: '满披白毫，色白如银；毫香清甜，汤感柔和，久煮可作养生老茶。',
+        craft: '最简工艺：自然日光萎凋，不炒不揉，低温烘干，最大保留氨基酸。',
+        brew: '85℃温水盖碗，30秒出汤，老白茶可加水文火煮饮。',
+        tip: '一年茶、三年药、七年宝；存放三年以上药性更温和，适合体虚人群。'
+      },
+      qimen: {
+        name: '祁门红茶',
+        origin: '安徽祁门、东至、石台',
+        history: '1875年创制，巴拿马万国博览会金奖，世界三大高香红茶之一。',
+        feature: '紧细金毫，汤色红艳；独特祁门香，融合花香、果香、蜜糖香。',
+        craft: '室内萎凋、揉捻、全发酵、分段烘干，精细分拣分级。',
+        brew: '90℃温水白瓷杯，可搭配牛奶、蜂蜜调饮，下午茶首选。',
+        tip: '明前祁红金毫多香气更高；碎红茶适合做奶茶，完整条索适合清饮。'
+      },
+      dancong: {
+        name: '凤凰单丛',
+        origin: '广东潮州凤凰山',
+        history: '南宋宋种茶树传承至今，单株单独采制，一丛一味，香型百余种。',
+        feature: '条索挺直肥硕，香气高扬穿透力强；蜜兰香、鸭屎香是大众经典香型。',
+        craft: '晒青、多次摇青、杀青、揉捻、分段炭焙，单株分开加工不混堆。',
+        brew: '100℃沸水盖碗，快速洗茶，香气瞬间释放，可冲泡10道以上。',
+        tip: '鸭屎香本名银花香，茶农为防偷盗取俗名；蜜兰香甜度高新手友好。'
+      }
+    };
+    function showTeaDetail(key) {
+      const data = teaDetailData[key];
+      document.getElementById('encyGrid').style.display = 'none';
+      document.getElementById('teaDetail').classList.add('active');
+      document.getElementById('detailTeaName').textContent = data.name;
+      document.getElementById('detailTeaBody').innerHTML = `
+        <div class="detail-col">
+          <h5><i class="fas fa-map-marker-alt" style="color:var(--primary-light)"></i> 产地</h5>
+          <p>${data.origin}</p>
+          <h5><i class="fas fa-history" style="color:var(--primary-light)"></i> 历史渊源</h5>
+          <p>${data.history}</p>
+          <h5><i class="fas fa-star" style="color:var(--primary-light)"></i> 品质特征</h5>
+          <p>${data.feature}</p>
+        </div>
+        <div class="detail-col">
+          <h5><i class="fas fa-cogs" style="color:var(--primary-light)"></i> 制作工艺</h5>
+          <p>${data.craft}</p>
+          <h5><i class="fas fa-mug-hot" style="color:var(--primary-light)"></i> 标准冲泡</h5>
+          <p>${data.brew}</p>
+          <h5><i class="fas fa-lightbulb" style="color:var(--gold)"></i> 选购储存贴士</h5>
+          <p>${data.tip}</p>
+        </div>
+      `;
+      document.getElementById('encyclopedia').scrollIntoView({ behavior: 'smooth' });
+    }
+    function hideTeaDetail() {
+      document.getElementById('encyGrid').style.display = 'grid';
+      document.getElementById('teaDetail').classList.remove('active');
+    }
+  </script>
+
+  <!-- 行程规划弹窗 -->
+  <div class="modal-overlay" id="routeModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">行程规划</h3>
+        <button class="modal-close" onclick="closeRouteModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="modal-btn secondary" onclick="closeRouteModal()">返回列表</button>
+        <button class="modal-btn success" id="confirmPlanBtn" onclick="confirmRoutePlan()"><i class="fas fa-check"></i> 确认并保存行程</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 行程规划详细数据脚本 -->
+  <script>
+    const routePlanData = {
+      longjing: {
+        title: '杭州本地"西湖龙井"深度体验游（3天2夜）',
+        intro: '这条路线结合了杭州的山水美景与深厚的茶文化，非常适合周末或短假出行。',
+        days: [
+          {
+            title: '西湖寻茶，感受禅茶一味',
+            blocks: [
+              { time: '上午', content: '前往西湖风景区，开启"龙井问茶"之旅，漫步梅坞春早，欣赏连绵的茶园风光。' },
+              { time: '下午', content: '前往余杭径山，体验"径山问禅"，感受源远流长的禅茶文化；或探访瑶琳茶苑，品茗云雾茶香。' },
+              { time: '晚上', content: '入住茶园周边的特色茶宿，在茶香中放松身心。' }
+            ]
+          },
+          {
+            title: '深入茶乡，沉浸式采茶制茶',
+            blocks: [
+              { time: '上午', content: '前往桐庐或建德（如鸠坑寻踪、西乡探春），或者在富阳、萧山一带（如安顶云雾、寺坞岭茶园）体验茶园风光。' },
+              { time: '下午', content: '跟随当地茶农学习采茶技巧，亲自背上竹篓采摘鲜叶；随后参观茶厂，了解从鲜叶到成品的加工过程，并尝试亲手制作一份属于自己的茶叶。' }
+            ]
+          },
+          {
+            title: '茶市寻味，满载而归',
+            blocks: [
+              { time: '上午', content: '睡到自然醒，在茶园周边的观景台俯瞰茶海，呼吸富含负氧离子的清新空气。' },
+              { time: '下午', content: '前往当地的茶叶市场或特色茶庄，挑选心仪的茶叶作为伴手礼，随后愉快返程。' }
+            ]
+          }
+        ],
+        tips: [
+          '住宿选择：强烈建议预订茶园附近的民宿或茶主题度假酒店，清晨能在鸟鸣与茶香中醒来，体验感极佳。',
+          '交通规划：杭州公共交通便利，可地铁+公交或打车前往龙井村；建议绿色出行。',
+          '体验预约：春季采茶旺季（3-4月），龙井村炒茶体验需提前向当地茶农或民宿预约。',
+          '最佳时节：3月下旬至4月中旬是明前龙井采摘黄金期，茶香最浓、体验最丰富。'
+        ]
+      },
+      wuyi: {
+        title: '福建武夷山"岩骨花香"经典游（3天2夜）',
+        intro: '武夷山是体验乌龙茶（大红袍、肉桂）的绝佳目的地，山水与茶文化完美交融。',
+        days: [
+          {
+            title: '自然奇观与山水茶文化',
+            blocks: [
+              { time: '上午', content: '早起登天游峰，俯瞰九曲溪如银链缠绕群山，感受晨雾中的仙境之美。' },
+              { time: '下午', content: '乘坐九曲溪竹筏漂流，听艄公讲述民间传说，下筏后可步行至宋街，购买武夷岩茶。' },
+              { time: '晚上', content: '观看《印象大红袍》山水实景演出，360°沉浸式感受武夷茶的千年故事。' }
+            ]
+          },
+          {
+            title: '茶香探秘，慢品人文',
+            blocks: [
+              { time: '上午', content: '探访大红袍景区，观赏350年树龄的大红袍母树。随后沿"岩骨花香漫游道"徒步，穿茶园、过古刹，沿途品饮正山小种。' },
+              { time: '下午', content: '前往星村镇（武夷岩茶第一镇），体验采茶、制茶、吃茶的乐趣；或去下梅村体验建盏制作，逛明清风格的古民居。' },
+              { time: '晚上', content: '品尝武夷山特色茶宴（如大红袍炖鸡、茶香牛肉），感受茶叶入菜的独特风味。' }
+            ]
+          },
+          {
+            title: '小众秘境，听风煮茶',
+            blocks: [
+              { time: '上午', content: '前往白云禅寺徒步，看日出云海，在寺里吃斋饭；或去遇林亭窑址访宋代古窑古迹，听泉品茶。' },
+              { time: '下午', content: '在崇阳溪畔体验户外露营，带上茶具，在山水间过一个听风煮茶的闲适下午，随后返程。' }
+            ]
+          }
+        ],
+        tips: [
+          '住宿选择：建议预订武夷山景区内的茶主题民宿，清晨可漫步茶园，感受云雾缭绕的茶山仙境。',
+          '交通规划：高铁到武夷山北站后，建议包车或打车前往景区，景区内可乘坐观光车。',
+          '体验预约：星村镇的采茶制茶体验和下梅村建盏制作需提前一天向当地民宿或工坊预约。',
+          '最佳时节：春秋两季（3-5月、9-11月）气候宜人，秋茶季岩韵更足。'
+        ]
+      },
+      puer: {
+        title: '云南普洱古茶山深度游（6天5夜）',
+        intro: '走进云南古茶山，探访千年古茶树，体验从采摘到压饼的普洱茶完整制作过程。',
+        days: [
+          {
+            title: '昆明集结，初识普洱',
+            blocks: [
+              { time: '上午', content: '抵达昆明，前往雄达茶城或康乐茶文化城，感受云南浓厚的茶文化氛围，品尝各类普洱茶。' },
+              { time: '下午', content: '参观云南普洱茶博物馆，了解普洱茶的历史渊源、茶马古道故事和六大茶山分布。' },
+              { time: '晚上', content: '入住昆明市区茶文化主题酒店，参加酒店举办的新品品鉴会。' }
+            ]
+          },
+          {
+            title: '前往普洱，探访茶园',
+            blocks: [
+              { time: '上午', content: '乘高铁或包车前往普洱市（约3.5小时），沿途欣赏滇南红土地与茶园交错的美景。' },
+              { time: '下午', content: '前往普洱营盘山茶园，参观万亩生态茶园，了解普洱茶种植管理和鲜叶采摘标准。' },
+              { time: '晚上', content: '入住普洱市区酒店，品尝当地普洱茶宴和特色傣族美食。' }
+            ]
+          },
+          {
+            title: '景迈山古茶林探秘',
+            blocks: [
+              { time: '上午', content: '前往世界文化遗产——景迈山古茶林文化景观，徒步穿越千年古茶树林，探访最古老的栽培型茶树。' },
+              { time: '下午', content: '探访布朗族、傣族古寨，了解少数民族与茶共生的千年文化，品尝古树茶。' },
+              { time: '晚上', content: '入住景迈山民宿，在星空下围炉煮茶，听当地茶农讲述古茶树的传奇故事。' }
+            ]
+          },
+          {
+            title: '茶厂体验，亲手制茶',
+            blocks: [
+              { time: '上午', content: '参观当地知名茶厂，跟随制茶师傅学习普洱茶的杀青、揉捻、日光干燥等传统工艺流程。' },
+              { time: '下午', content: '亲手体验蒸压成饼的过程，制作一块属于自己的普洱茶饼，封存作为纪念。' }
+            ]
+          },
+          {
+            title: '勐海茶区，品味陈香',
+            blocks: [
+              { time: '上午', content: '前往勐海县（普洱茶核心产区），参观老班章、南糯山等著名茶山。' },
+              { time: '下午', content: '在南糯山哈尼族村寨品鉴不同年份的老班章，感受"茶王"的霸气与醇厚。' },
+              { time: '晚上', content: '入住勐海茶山民宿，体验以茶入菜的布朗族风味晚餐。' }
+            ]
+          },
+          {
+            title: '西双版纳收尾，满载而归',
+            blocks: [
+              { time: '上午', content: '前往西双版纳告庄夜市或当地茶叶市场，挑选心仪的普洱茶作为伴手礼（生普、熟普、七子饼均可）。' },
+              { time: '下午', content: '游览中科院西双版纳热带植物园或曼听公园，感受热带雨林与茶山的截然不同，随后返程。' }
+            ]
+          }
+        ],
+        tips: [
+          '住宿选择：景迈山、勐海等地住宿条件相对简朴但有特色茶山民宿，建议提前预订。',
+          '交通规划：昆明至普洱可乘高铁；普洱至景迈山需包车（约3小时山路），建议SUV。',
+          '体验预约：景迈山古茶林讲解、茶厂制茶体验建议提前2-3天预约。',
+          '最佳时节：3-5月春茶季最佳，古树春茶品质最优；秋季9-11月气候宜人。',
+          '注意事项：茶区多在山区，海拔较高（1200-1800米），注意防晒和高反。'
+        ]
+      },
+      tieguanyin: {
+        title: '安溪铁观音寻根之旅（3天2夜）',
+        intro: '前往铁观音发源地福建安溪，沉浸式体验摇青、包揉等独特制茶工艺，品鉴正宗兰花香。',
+        days: [
+          {
+            title: '抵达安溪，探访茶都',
+            blocks: [
+              { time: '上午', content: '从泉州出发前往安溪县城（约1.5小时），先到中国茶都博览馆，了解安溪铁观音的发展历史与文化传承。' },
+              { time: '下午', content: '前往清水岩景区，这座千年古刹与铁观音的传说密切相关，沿途欣赏茶山风光。' },
+              { time: '晚上', content: '入住安溪县城茶主题酒店，参加酒店安排的铁观音品鉴入门课程。' }
+            ]
+          },
+          {
+            title: '深入产区，体验工艺',
+            blocks: [
+              { time: '上午', content: '前往感德镇或祥华乡（铁观音核心产区），参观海拔800米以上的高山茶园，体验鲜叶采摘。' },
+              { time: '下午', content: '在当地茶农的指导下，亲手体验铁观音独特的"摇青"工艺，感受叶片边缘碰撞红变的奇妙过程；随后学习"包揉"塑形技法。' },
+              { time: '晚上', content: '品尝安溪特色茶餐（茶香排骨、铁观音炖鸡汤），夜逛茶都夜市。' }
+            ]
+          },
+          {
+            title: '品茶购茶，回味悠长',
+            blocks: [
+              { time: '上午', content: '前往西坪镇铁观音发源地，探访传说中的"魏说"和"王说"母树遗址，了解铁观音得名的故事。' },
+              { time: '下午', content: '到安溪茶叶批发市场或品牌茶庄挑选铁观音，清香型适合新手，浓香型醇厚养胃，陈香型越陈越香。随后愉快返程。' }
+            ]
+          }
+        ],
+        tips: [
+          '住宿选择：安溪县城住宿条件较好，建议选择茶文化主题酒店，部分酒店可提供茶艺体验。',
+          '交通规划：高铁到泉州站后打车或乘坐班车前往安溪；茶区山路较多建议包车。',
+          '体验预约：制茶体验需提前联系当地茶农或茶叶合作社预约，春秋茶季最为繁忙。',
+          '最佳时节：秋茶季（9-10月）铁观音香气最高扬，春茶季（4-5月）品质也不错。',
+          '选购建议：清香型当年饮用，浓香型可存放1-2年，陈年铁观音需密封冷藏保存。'
+        ]
+      },
+      fuding: {
+        title: '福鼎白茶溯源之旅（4天3夜）',
+        intro: '前往白茶核心产区福建福鼎，探访白毫银针原产地，学习白茶自然萎凋工艺，品鉴毫香蜜韵。',
+        days: [
+          {
+            title: '抵达福鼎，初识白茶',
+            blocks: [
+              { time: '上午', content: '抵达福鼎市区，前往福鼎白茶博物馆，系统了解白茶的分类（白毫银针、白牡丹、寿眉）及千年历史。' },
+              { time: '下午', content: '到福鼎白茶交易市场逛逛，品鉴不同年份的白茶，感受"一年茶、三年药、七年宝"的变化。' },
+              { time: '晚上', content: '入住太姥山脚下的茶主题民宿，品尝福鼎特色小吃与白茶晚宴。' }
+            ]
+          },
+          {
+            title: '太姥山云海，茶园仙境',
+            blocks: [
+              { time: '上午', content: '游览太姥山风景区（海上仙都），在云雾缭绕的山间感受白茶生长的独特自然环境，相传太姥娘娘在此发现白茶。' },
+              { time: '下午', content: '下山后前往翠郊古民居或白茶庄园，参观传统白茶制作工坊，了解日晒萎凋的工艺流程。' }
+            ]
+          },
+          {
+            title: '点头镇白毫银针溯源',
+            blocks: [
+              { time: '上午', content: '前往点头镇（白毫银针核心产区），参观高标准白茶茶园，在茶农指导下体验单芽采摘的精细工序。' },
+              { time: '下午', content: '在白茶工坊亲手参与白茶的自然萎凋和干燥过程，了解不炒不揉的极简工艺如何保留茶叶最本真的味道。' },
+              { time: '晚上', content: '围炉煮老白茶，品鉴3年、5年、7年不同年份白茶的汤色与口感变化。' }
+            ]
+          },
+          {
+            title: '磻溪荒野，满载而归',
+            blocks: [
+              { time: '上午', content: '前往磻溪镇探访荒野白茶园（高山生态茶园，不打农药不施化肥），品鉴荒野银针的独特野韵。' },
+              { time: '下午', content: '到福鼎市区的白茶品牌旗舰店选购心仪的白茶（新茶宜存、老茶宜饮），随后愉快返程。' }
+            ]
+          }
+        ],
+        tips: [
+          '住宿选择：太姥山脚下有特色茶宿，体验感好；点头镇也有茶农自营民宿。',
+          '交通规划：高铁到太姥山站或福鼎站后打车前往；磻溪镇山路较远需包车。',
+          '体验预约：白茶采摘和制作体验建议提前联系点头镇白茶合作社预约。',
+          '最佳时节：3月中旬至4月中旬是白毫银针采摘季；秋冬适合品鉴老白茶。',
+          '选购建议：白毫银针最贵但品质最高，白牡丹性价比最佳，寿眉适合日常煮饮。'
+        ]
+      },
+      qimen: {
+        title: '祁门红茶原产地之旅（3天2夜）',
+        intro: '探访世界三大高香红茶之一——祁门红茶的发源地，全程观摩红茶制作工艺，品鉴独特的"祁门香"。',
+        days: [
+          {
+            title: '抵达祁门，探访红茶之乡',
+            blocks: [
+              { time: '上午', content: '从黄山出发前往祁门县（约2小时），先到祁门红茶博物馆，了解"祁门香"的百年辉煌历史和出口海外的传奇故事。' },
+              { time: '下午', content: '漫步祁门老街，感受徽州古建筑与茶文化的融合，在老茶馆品一杯正宗祁红工夫。' },
+              { time: '晚上', content: '入住祁门县城酒店，品尝徽菜名菜与红茶主题晚宴（如祁红炖肘子）。' }
+            ]
+          },
+          {
+            title: '历口茶区，体验红茶工艺',
+            blocks: [
+              { time: '上午', content: '前往历口镇或平里镇（祁红核心产区），参观红茶生态茶园，体验春茶鲜叶采摘。' },
+              { time: '下午', content: '在红茶工坊全程观摩并体验萎凋、揉捻、发酵、烘干四大核心工序，亲手制作一批祁红毛茶，感受全发酵茶的独特魅力。' },
+              { time: '晚上', content: '在茶农家品鉴不同等级的祁门红茶（礼茶、特茗、一级），学习专业的红茶品鉴方法。' }
+            ]
+          },
+          {
+            title: '牯牛降风光，满载茶香',
+            blocks: [
+              { time: '上午', content: '游览牯牛降自然保护区（祁门段），在原始森林和瀑布间感受祁红茶区优越的生态环境，理解"高山出好茶"的道理。' },
+              { time: '下午', content: '到祁门红茶集散市场选购茶叶，祁红工夫适合清饮，祁红碎茶适合调饮奶茶，随后愉快返程。' }
+            ]
+          }
+        ],
+        tips: [
+          '住宿选择：祁门县城有舒适酒店；历口镇可住茶农民宿，体验更地道的茶山生活。',
+          '交通规划：黄山北站乘高铁到祁门站约1小时；茶区之间建议包车出行。',
+          '体验预约：红茶制作体验需提前联系历口镇红茶合作社或当地茶厂预约。',
+          '最佳时节：春茶季（4-5月）祁红金毫最多、香气最高；秋冬适合品饮暖胃。',
+          '选购建议：祁红特茗性价比最高，金针和毛峰适合送礼；可搭配牛奶做英式奶茶。'
+        ]
+      }
+    };
+
+    let currentRouteKey = '';
+
+    function showRoutePlan(key) {
+      currentRouteKey = key;
+      const data = routePlanData[key];
+      if (!data) return;
+      document.getElementById('modalTitle').textContent = data.title;
+      let bodyHtml = `<div class="modal-intro">${data.intro}</div>`;
+      data.days.forEach((day, idx) => {
+        bodyHtml += `<div class="day-section">`;
+        bodyHtml += `<div class="day-title"><span class="day-badge">D${idx + 1}</span> ${day.title}</div>`;
+        day.blocks.forEach(block => {
+          bodyHtml += `
+            <div class="time-block">
+              <div class="time-label">${block.time}</div>
+              <div class="time-content">${block.content}</div>
+            </div>
+          `;
+        });
+        bodyHtml += `</div>`;
+      });
+      bodyHtml += `<div class="tips-box"><h4><i class="fas fa-lightbulb"></i> 行程小贴士</h4><ul>`;
+      data.tips.forEach(tip => {
+        bodyHtml += `<li>${tip}</li>`;
+      });
+      bodyHtml += `</ul></div>`;
+      document.getElementById('modalBody').innerHTML = bodyHtml;
+
+      // 检查是否已保存
+      const savedPlans = JSON.parse(localStorage.getItem('teaTravelPlans_mccy') || '[]');
+      const alreadySaved = savedPlans.find(p => p.key === key);
+      const confirmBtn = document.getElementById('confirmPlanBtn');
+      if (alreadySaved) {
+        confirmBtn.innerHTML = '<i class="fas fa-check"></i> 已保存至我的行程';
+        confirmBtn.className = 'modal-btn primary';
+        confirmBtn.disabled = true;
+        confirmBtn.style.opacity = '0.7';
+      } else {
+        confirmBtn.innerHTML = '<i class="fas fa-check"></i> 确认并保存行程';
+        confirmBtn.className = 'modal-btn success';
+        confirmBtn.disabled = false;
+        confirmBtn.style.opacity = '1';
+      }
+
+      document.getElementById('routeModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeRouteModal() {
+      document.getElementById('routeModal').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    function confirmRoutePlan() {
+      const data = routePlanData[currentRouteKey];
+      if (!data) return;
+      const savedPlans = JSON.parse(localStorage.getItem('teaTravelPlans_mccy') || '[]');
+      const alreadySaved = savedPlans.find(p => p.key === currentRouteKey);
+      if (alreadySaved) {
+        showToast('该行程已保存过了');
+        return;
+      }
+      const plan = {
+        key: currentRouteKey,
+        title: data.title,
+        intro: data.intro,
+        savedAt: new Date().toLocaleString('zh-CN'),
+        days: data.days,
+        tips: data.tips
+      };
+      savedPlans.push(plan);
+      localStorage.setItem('teaTravelPlans_mccy', JSON.stringify(savedPlans));
+
+      const confirmBtn = document.getElementById('confirmPlanBtn');
+      confirmBtn.innerHTML = '<i class="fas fa-check"></i> 已保存至我的行程';
+      confirmBtn.className = 'modal-btn primary';
+      confirmBtn.disabled = true;
+      confirmBtn.style.opacity = '0.7';
+      showToast('行程已保存，可在"我的茶空间"中查看');
+    }
+
+    // 点击遮罩关闭弹窗
+    document.getElementById('routeModal').addEventListener('click', function(e) {
+      if (e.target === this) closeRouteModal();
+    });
+    // ESC关闭弹窗
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeRouteModal();
+    });
+  </script>
+
+  <!-- 全国茶产地地图ECharts脚本 -->
+  <script>
+    const cityData = [
+      { name: '杭州', value: [120.1551, 30.2741, 92], desc: '西湖龙井核心产区，明前茶全国闻名，3-4月最佳采茶季。' },
+      { name: '苏州', value: [120.5853, 31.2989, 88], desc: '洞庭碧螺春原产地，果树茶园共生，春茶花果香气突出。' },
+      { name: '黄山', value: [118.3173, 30.2092, 85], desc: '黄山毛峰、太平猴魁产地，高山云雾，兰香清雅持久。' },
+      { name: '武夷山', value: [117.9423, 27.7492, 90], desc: '正岩大红袍、肉桂核心产区，岩骨花香，春秋两季均可采茶。' },
+      { name: '安溪', value: [118.1865, 25.0544, 87], desc: '铁观音发源地，秋茶香气最高，9-10月为最佳体验时段。' },
+      { name: '福鼎', value: [120.2138, 27.3248, 84], desc: '白毫银针、白牡丹白茶产区，全年可采，老白茶适合冬季品鉴。' },
+      { name: '普洱', value: [100.9872, 22.0203, 86], desc: '云南普洱茶集散地，景迈山千年古茶树，秋冬谷花茶风味优秀。' },
+      { name: '西双版纳', value: [100.8017, 22.0174, 82], desc: '勐海、易武古茶山，大叶种普洱，春茶鲜爽、秋茶甜润。' },
+      { name: '信阳', value: [114.0682, 32.1248, 80], desc: '信阳毛尖，江北绿茶代表，高山云雾，3-4月明前茶稀缺。' },
+      { name: '安吉', value: [119.6833, 30.6339, 78], desc: '安吉白茶，白化茶树氨基酸极高，春季采摘最佳。' },
+      { name: '潮州', value: [116.6616, 23.6551, 83], desc: '凤凰单丛产区，百种香型，秋茶香气高扬，9-10月适宜旅游。' },
+      { name: '祁门', value: [117.7214, 29.8627, 81], desc: '祁门红茶原产地，全年可制红茶，秋冬品茶暖胃舒适。' }
+    ];
+    const seasonHeat = {
+      '杭州': [95, 60, 70, 55],
+      '苏州': [92, 58, 68, 52],
+      '黄山': [90, 62, 75, 60],
+      '武夷山': [88, 65, 92, 70],
+      '安溪': [85, 60, 90, 55],
+      '福鼎': [88, 55, 70, 65],
+      '普洱': [82, 70, 85, 80],
+      '西双版纳': [80, 75, 82, 78],
+      '信阳': [90, 58, 65, 45],
+      '安吉': [92, 55, 62, 48],
+      '潮州': [78, 70, 88, 60],
+      '祁门': [85, 60, 75, 70]
+    };
+    const seasonNameArr = ['春茶 (3-5月)', '夏茶 (6-8月)', '秋茶 (9-10月)', '冬藏 (11-2月)'];
+    const seasonColorArr = ['#8fbc8f', '#5d8c5d', '#3d6b3d', '#2d3b2d'];
+
+    const mapChart = echarts.init(document.getElementById('chart-map'));
+    fetch('https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json')
+      .then(res => res.json())
+      .then(chinaGeo => {
+        echarts.registerMap('china', chinaGeo);
+        const option = {
+          tooltip: {
+            trigger: 'item',
+            formatter: params => {
+              if (params.seriesType === 'scatter') {
+                return `<strong>${params.name}</strong><br>全年综合热度：${params.value[2]}`;
+              }
+              return params.name;
+            }
+          },
+          geo: {
+            map: 'china',
+            zoom: 1.22,
+            center: [105, 36],
+            roam: false,
+            label: { show: false },
+            itemStyle: {
+              areaColor: 'rgba(143,188,143,0.18)',
+              borderColor: 'rgba(93,140,93,0.4)',
+              borderWidth: 1
+            },
+            emphasis: {
+              itemStyle: { areaColor: 'rgba(143,188,143,0.35)' }
+            }
+          },
+          series: [
+            {
+              name: '茶产地',
+              type: 'scatter',
+              coordinateSystem: 'geo',
+              data: cityData.map(item => ({
+                name: item.name,
+                value: item.value,
+                desc: item.desc
+              })),
+              symbolSize: val => val[2] / 2.8,
+              itemStyle: {
+                color: params => {
+                  const hot = params.value[2];
+                  if (hot >= 88) return '#3d6b3d';
+                  if (hot >= 82) return '#5d8c5d';
+                  return '#8fbc8f';
+                }
+              },
+              label: {
+                show: true,
+                position: 'top',
+                fontSize: 10,
+                color: '#2d3b2d',
+                formatter: '{b}'
+              }
+            }
+          ]
+        };
+        mapChart.setOption(option);
+        mapChart.on('click', params => {
+          if (params.seriesName === '茶产地') {
+            showCityDetail(params.name);
+          }
+        });
+      });
+    window.addEventListener('resize', () => mapChart.resize());
+
+    function showCityDetail(cityName) {
+      const target = cityData.find(item => item.name === cityName);
+      const heatArr = seasonHeat[cityName];
+      document.querySelector('.map-container').classList.add('has-detail');
+      const detailWrap = document.getElementById('mapDetail');
+      detailWrap.classList.add('show');
+      document.getElementById('detailEmpty').style.display = 'none';
+      const contentWrap = document.getElementById('detailContent');
+      contentWrap.style.display = 'block';
+      document.getElementById('detailCity').textContent = cityName;
+      document.getElementById('detailDesc').textContent = target.desc;
+      let barHtml = '';
+      heatArr.forEach((num, idx) => {
+        barHtml += `
+          <div class="season-bar">
+            <div class="label">
+              <span>${seasonNameArr[idx]}</span>
+              <span>${num} 分</span>
+            </div>
+            <div class="track">
+              <div class="fill" style="width:${num}%;background:${seasonColorArr[idx]}"></div>
+            </div>
+          </div>
+        `;
+      });
+      document.getElementById('seasonBars').innerHTML = barHtml;
+      let maxScore = Math.max(...heatArr);
+      let bestIdx = heatArr.findIndex(v => v === maxScore);
+      document.getElementById('detailTip').innerHTML = `
+        <i class="fas fa-lightbulb" style="color:var(--gold)"></i>
+        <strong>推荐出行季节：${seasonNameArr[bestIdx]}</strong>
+        <br>全年综合热度评分：${target.value[2]}
+      `;
+      setTimeout(() => mapChart.resize(), 420);
+    }
+    function closeDetail() {
+      document.querySelector('.map-container').classList.remove('has-detail');
+      document.getElementById('mapDetail').classList.remove('show');
+      setTimeout(() => mapChart.resize(), 420);
+    }
+  </script>
+<script>
+(function(){
+  var el=document.getElementById('navAvatar');
+  if(!el)return;
+  var loginUser=localStorage.getItem('loginUser');
+  if(loginUser){
+    try{
+      var user=JSON.parse(loginUser);
+      var username=user.username||'用户';
+      var firstChar=username.charAt(0);
+      var avatarData=localStorage.getItem('teaSpace_avatar');
+      if(avatarData){
+        el.innerHTML='<img src="'+avatarData+'" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.3);" alt="头像"><span style="white-space:nowrap;">'+username+'</span>';
+      }else{
+        el.innerHTML='<div style="width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7a8a7a,#4a5f4a);display:flex;align-items:center;justify-content:center;font-size:14px;color:#f0e8d8;border:2px solid rgba(255,255,255,0.2);">'+firstChar+'</div><span style="white-space:nowrap;">'+username+'</span>';
+      }
+    }catch(e){el.innerHTML='';}
+  }else{
+    el.innerHTML='<a href="login_mccy.html" style="color:inherit;text-decoration:none;white-space:nowrap;font-size:13px;">登录</a>';
+  }
+})();
+</script>
+
+</body>
+</html>

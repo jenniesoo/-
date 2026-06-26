@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>茶礼茶仪 — 茶韵·非遗</title>
+    <style>
+        /* ===== 绿色淡雅主题变量 ===== */
+        
+         :root {
+            --primary: #5a8f6e;
+            --primary-light: #7aad8c;
+            --primary-dark: #3d6b4f;
+            --accent: #8fb996;
+            --ink-black: #2c3e2d;
+            --ink-gray: #5a6b5c;
+            --paper: #f8faf6;
+            --paper-dark: #eef3ec;
+            --card-bg: #ffffff;
+            --border: #d4e0d4;
+            --shadow: rgba(90, 143, 110, 0.08);
+            --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+            --font-title: "Noto Serif SC", "SimSun", serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--paper);
+            color: var(--ink-black);
+            line-height: 1.8;
+        }
+        
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        a:hover {
+            color: var(--primary-dark);
+        }
+        /* Navigation */
+        
+        .nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        
+        .nav-logo {
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+        
+        .nav-logo span {
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-links a {
+            font-size: 0.88rem;
+            color: var(--ink-gray);
+            padding: 0.4rem 0;
+            position: relative;
+        }
+        
+        .nav-links a.active,
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 1px;
+        }
+        
+        .nav-hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .nav-hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--ink-black);
+            margin: 5px 0;
+            border-radius: 1px;
+        }
+        /* Page Header */
+        
+        .page-header {
+            background: linear-gradient(135deg, #e8f0e8 0%, #d4e8d4 100%);
+            padding: 4rem 2rem 3rem;
+            text-align: center;
+        }
+        
+        .breadcrumb {
+            font-size: 0.82rem;
+            color: var(--ink-gray);
+            margin-bottom: 1rem;
+        }
+        
+        .breadcrumb a {
+            color: var(--ink-gray);
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb span {
+            margin: 0 0.4rem;
+        }
+        
+        .page-header h1 {
+            font-family: var(--font-title);
+            font-size: 2.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+        }
+        
+        .page-header p {
+            color: var(--ink-gray);
+            font-size: 1.05rem;
+        }
+        /* Sections */
+        
+        .section {
+            padding: 4rem 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 1.6rem;
+            color: var(--primary-dark);
+            text-align: center;
+            margin-bottom: 0.6rem;
+        }
+        
+        .section-divider {
+            width: 48px;
+            height: 3px;
+            background: var(--primary);
+            margin: 0 auto 1rem;
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--ink-gray);
+            font-size: 0.95rem;
+            margin-bottom: 2.5rem;
+        }
+        /* Video Player (HTML5 video) */
+        
+        .video-player {
+            background: #1a2e1a;
+            border-radius: 12px;
+            aspect-ratio: 16/9;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px var(--shadow);
+        }
+        
+        .video-player video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* Canvas Demo Player */
+        .canvas-demo {
+            background: #1a2e1a;
+            border-radius: 12px;
+            aspect-ratio: 16/9;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px var(--shadow);
+            cursor: pointer;
+        }
+
+        .canvas-demo canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        
+        .canvas-demo .video-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 72px;
+            height: 72px;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        
+        .canvas-demo .video-play-btn::after {
+            content: "▶";
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-left: 4px;
+        }
+        
+        .canvas-demo .video-play-btn:hover {
+            transform: translate(-50%, -50%) scale(1.08);
+            background: #fff;
+        }
+        
+        .canvas-demo .video-play-btn.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+        
+        .canvas-demo .video-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+            padding: 1.2rem 1rem 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            z-index: 5;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .canvas-demo:hover .video-controls,
+        .canvas-demo.show-controls .video-controls {
+            opacity: 1;
+        }
+        
+        .vc-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            transition: background 0.3s;
+            flex-shrink: 0;
+        }
+        
+        .vc-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+        
+        .video-progress-wrap {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+            transition: height 0.15s;
+        }
+        
+        .video-progress-wrap:hover {
+            height: 10px;
+        }
+        
+        .video-progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 3px;
+            width: 0%;
+            position: relative;
+            pointer-events: none;
+        }
+        
+        .video-progress-fill::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 12px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 4px rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.15s;
+        }
+        
+        .video-progress-wrap:hover .video-progress-fill::after {
+            opacity: 1;
+        }
+        
+        .video-time {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.78rem;
+            white-space: nowrap;
+            min-width: 80px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        
+        .speed-selector {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        
+        .speed-selector option {
+            color: #333;
+            background: #fff;
+        }
+        
+        /* Chapter Buttons */
+        
+        .chapter-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+        
+        .chapter-btn {
+            padding: 0.5rem 1.2rem;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--ink-gray);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        .chapter-btn:hover {
+            border-color: var(--primary-light);
+            color: var(--primary);
+            background: var(--paper);
+        }
+        
+        .chapter-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        /* Buttons */
+        
+        .btn {
+            padding: 0.6rem 1.4rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+            font-family: inherit;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+        
+        .btn-primary.bookmarked {
+            background: #e8a040;
+            border-color: #e8a040;
+        }
+        
+        .btn-primary.bookmarked:hover {
+            background: #d08a30;
+            border-color: #d08a30;
+        }
+        
+        .btn-ghost {
+            background: transparent;
+            color: var(--ink-gray);
+            border-color: var(--border);
+        }
+        
+        .btn-ghost:hover {
+            border-color: var(--primary-light);
+            color: var(--primary);
+        }
+        
+        .btn-ghost.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        
+        .btn-sm {
+            padding: 0.4rem 1rem;
+            font-size: 0.82rem;
+        }
+        /* Bookmark toast */
+        .bookmark-toast {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: rgba(0,0,0,0.78);
+            color: #fff;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.35s;
+        }
+        .bookmark-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        /* Accordion */
+        
+        .accordion-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 0.8rem;
+            overflow: hidden;
+            box-shadow: 0 2px 8px var(--shadow);
+            transition: border-color 0.3s;
+        }
+        
+        .accordion-item.highlight {
+            border-color: var(--primary);
+            box-shadow: 0 2px 12px rgba(90, 143, 110, 0.15);
+        }
+        
+        .accordion-header {
+            padding: 1rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--ink-black);
+            transition: background 0.3s;
+        }
+        
+        .accordion-header:hover {
+            background: var(--paper);
+        }
+        
+        .accordion-header .arrow {
+            font-size: 0.75rem;
+            color: var(--ink-gray);
+            transition: transform 0.3s;
+        }
+        
+        .accordion-item.open .arrow {
+            transform: rotate(180deg);
+        }
+        
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        
+        .accordion-item.open .accordion-body {
+            max-height: 300px;
+        }
+        
+        .accordion-content {
+            padding: 0 1.2rem 1.2rem;
+            color: var(--ink-gray);
+            font-size: 0.92rem;
+            line-height: 1.9;
+        }
+        /* Cards */
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 28px var(--shadow);
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .card-title {
+            font-family: var(--font-title);
+            font-size: 1.15rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+        }
+        
+        .card-text {
+            color: var(--ink-gray);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+        /* Canvas Layout */
+        .canvas-layout {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .canvas-left {
+            flex: 1;
+            min-width: 320px;
+        }
+        .canvas-right {
+            flex: 1;
+            min-width: 300px;
+        }
+        /* Footer */
+        
+        .footer {
+            background: var(--ink-black);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 3rem 2rem 1.5rem;
+        }
+        
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .footer-brand {
+            font-family: var(--font-title);
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-brand span {
+            color: var(--accent);
+        }
+        
+        .footer h4 {
+            color: #fff;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .footer ul {
+            list-style: none;
+        }
+        
+        .footer li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer a {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+        }
+        
+        .footer a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.45);
+        }
+        /* Responsive */
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .nav-hamburger {
+                display: block;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            .canvas-demo .video-controls {
+                opacity: 1;
+                padding: 0.5rem 0.6rem;
+            }
+            .canvas-layout {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Bookmark Toast -->
+    <div class="bookmark-toast" id="bookmarkToast"></div>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index_mccy.html">首页</a>
+                <span>/</span>
+                <span>茶礼茶仪</span>
+            </div>
+            <h1>茶礼茶仪</h1>
+            <p>学茶道礼仪，修心养性</p>
+        </div>
+    <div id="navAvatar" style="margin-left:auto; display:flex; align-items:center; gap:6px; cursor:pointer; font-size:13px; color:inherit; text-decoration:none;" onclick="location.href='tea-space.html'" title="我的茶空间"></div>
+    </header>
+
+    <!-- Video Tutorial Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">茶道教程</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">跟随视频学习完整的茶道流程</p>
+
+            <div class="video-player">
+                <video controls poster="image/tea_ceremony_1280x720.jpg">
+                    <source src="video/茶道.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放。
+                </video>
+            </div>
+
+            <div style="margin-top:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+                <div style="flex:1;"></div>
+                <button class="btn btn-primary btn-sm" id="btnBookmark">🔖 收藏教程</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Canvas Animation Demo Section -->
+    <section class="section" style="background:var(--paper-dark);">
+        <div class="container">
+            <h2 class="section-title">茶道动画演示</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">点击播放，跟随动画了解每个步骤的动作细节</p>
+
+            <div class="canvas-layout">
+                <!-- Left: Canvas Player -->
+                <div class="canvas-left">
+                    <div class="canvas-demo" id="canvasPlayer">
+                        <canvas id="videoCanvas"></canvas>
+                        <div class="video-play-btn" id="bigPlayBtn"></div>
+                        <div class="video-controls">
+                            <button class="vc-btn" id="playPauseBtn" title="播放/暂停">▶</button>
+                            <div class="video-progress-wrap" id="progressBar">
+                                <div class="video-progress-fill" id="progressFill"></div>
+                            </div>
+                            <span class="video-time" id="videoTime">00:00 / 03:36</span>
+                            <select class="speed-selector" id="speedSelector" title="播放速度">
+                                <option value="0.5">0.5x</option>
+                                <option value="0.75">0.75x</option>
+                                <option value="1" selected>1.0x</option>
+                                <option value="1.5">1.5x</option>
+                                <option value="2">2.0x</option>
+                            </select>
+                            <button class="vc-btn" id="fullscreenBtn" title="全屏">⛶</button>
+                        </div>
+                    </div>
+                    <div class="chapter-list" style="margin-top:1rem;">
+                        <button class="chapter-btn active" data-chapter="0">净手</button>
+                        <button class="chapter-btn" data-chapter="1">温杯</button>
+                        <button class="chapter-btn" data-chapter="2">投茶</button>
+                        <button class="chapter-btn" data-chapter="3">注水</button>
+                        <button class="chapter-btn" data-chapter="4">出汤</button>
+                        <button class="chapter-btn" data-chapter="5">品饮</button>
+                    </div>
+                    <div style="margin-top:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+                        <button class="btn btn-ghost btn-sm" id="btnPlay">&#9654; 播放</button>
+                        <button class="btn btn-ghost btn-sm" id="btnPause">&#9198; 暂停</button>
+                        <button class="btn btn-ghost btn-sm" id="btnFullscreen">&#128259; 全屏</button>
+                    </div>
+                </div>
+
+                <!-- Right: Accordion Steps -->
+                <div class="canvas-right">
+                    <h3 style="font-family:var(--font-title);font-size:1.1rem;margin-bottom:1rem;color:var(--ink-black);">动作拆解</h3>
+
+                    <div class="accordion-item open highlight" data-step="0">
+                        <div class="accordion-header">
+                            <span>第一步：净手</span>
+                            <span class="arrow">&#9660;</span>
+                        </div>
+                        <div class="accordion-body">
+                            <div class="accordion-content">
+                                以清水净手，擦拭干净。净手不仅是卫生之需，更是以恭敬之心对待茶事，体现茶道"清"的精神。双手合十，静心片刻，进入茶道状态。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item" data-step="1">
+                        <div class="accordion-header">
+                            <span>第二步：温杯</span>
+                            <span class="arrow">&#9660;</span>
+                        </div>
+                        <div class="accordion-body">
+                            <div class="accordion-content">
+                                以沸水浇淋茶杯、茶壶，使器具温热。温杯可以提升茶汤温度，同时清洁器具，去除异味。将温杯的水倒入茶盘中，动作轻柔优雅。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item" data-step="2">
+                        <div class="accordion-header">
+                            <span>第三步：投茶</span>
+                            <span class="arrow">&#9660;</span>
+                        </div>
+                        <div class="accordion-body">
+                            <div class="accordion-content">
+                                用茶匙将适量茶叶拨入茶壶或盖碗中。投茶量因茶类而异，一般绿茶3克、乌龙茶7克、普洱茶5克。投茶时动作轻缓，体现对茶叶的珍视。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item" data-step="3">
+                        <div class="accordion-header">
+                            <span>第四步：注水</span>
+                            <span class="arrow">&#9660;</span>
+                        </div>
+                        <div class="accordion-body">
+                            <div class="accordion-content">
+                                以适温热水注入茶器。绿茶用80°C水，乌龙茶用95°C水，普洱茶用100°C沸水。注水时水柱细而稳，沿杯壁缓缓注入，使茶叶均匀受热。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item" data-step="4">
+                        <div class="accordion-header">
+                            <span>第五步：出汤</span>
+                            <span class="arrow">&#9660;</span>
+                        </div>
+                        <div class="accordion-body">
+                            <div class="accordion-content">
+                                浸泡适当时间后，将茶汤倒入公道杯，再分入各品茗杯。出汤要快，避免浸泡过久导致苦涩。分茶时各杯茶汤均匀，体现"和"的精神。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item" data-step="5">
+                        <div class="accordion-header">
+                            <span>第六步：品饮</span>
+                            <span class="arrow">&#9660;</span>
+                        </div>
+                        <div class="accordion-body">
+                            <div class="accordion-content">
+                                先闻茶香，再观汤色，三口品饮。第一口试茶温，第二口品茶香，第三口回味韵。品茶时心静神宁，细细体会茶汤在口中的变化，感受"真"的境界。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">茶道礼仪要点</h2>
+            <div class="section-divider"></div>
+            <div class="grid-3 reveal">
+                <div class="card">
+                    <div class="card-body" style="text-align:center;padding:2rem;">
+                        <div style="font-size:2rem;margin-bottom:1rem;">&#129309;</div>
+                        <div class="card-title">叩指礼</div>
+                        <div class="card-text">他人为你斟茶时，以食指中指轻叩桌面三下，表示感谢。此礼源于清代乾隆微服私访的典故。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body" style="text-align:center;padding:2rem;">
+                        <div style="font-size:2rem;margin-bottom:1rem;">&#129489;</div>
+                        <div class="card-title">持杯礼</div>
+                        <div class="card-text">品茶时以拇指食指捏杯沿，中指托杯底，称为"三龙护鼎"。持杯时手不遮杯面，以示对客人的尊重。</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body" style="text-align:center;padding:2rem;">
+                        <div style="font-size:2rem;margin-bottom:1rem;">&#127758;</div>
+                        <div class="card-title">回转礼</div>
+                        <div class="card-text">斟茶时壶嘴应向内回转，避免壶嘴朝向客人。倒茶七分满，留下三分是人情，体现茶道中"和敬清寂"的精神。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">茶韵·<span>非遗</span></div>
+                <p style="font-size:0.88rem;line-height:1.9;color:rgba(255,255,255,0.5);">传承千年茶文化，让世界品味中国茶之韵味。探索非物质文化遗产的精髓，感受茶道的宁静与美好。</p>
+            </div>
+            <div>
+                <h4>茶道学习</h4>
+                <ul>
+                    <li><a href="courses_mccy.html">基础入门</a></li>
+                    <li><a href="tea-ceremony_mccy.html">茶礼茶仪</a></li>
+                    <li><a href="paocha_mccy.html">品鉴技巧</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>茶类百科</h4>
+                <ul>
+                    <li><a href="sixtea_mccy.html">绿茶</a></li>
+                    <li><a href="moresixtea_mccy.html">乌龙茶</a></li>
+                    <li><a href="moresixtea_mccy.html">普洱茶</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>关于我们</h4>
+                <ul>
+                    <li><a href="about_mccy.html">项目介绍</a></li>
+                    <li><a href="about_mccy.html">联系方式</a></li>
+                    <li><a href="about_mccy.html">加入我们</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 茶韵·非遗 — 中国非物质文化遗产茶文化传播平台
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        'use strict';
+
+        // ========== 常量与状态 ==========
+        const TOTAL_DURATION = 216; // 总时长 3分36秒
+        const CHAPTER_COUNT = 6;
+        const CHAPTER_DURATION = TOTAL_DURATION / CHAPTER_COUNT; // 每章36秒
+        const BOOKMARK_KEY = 'bookmarks_mccy';
+        const TUTORIAL_ID = 'tea-ceremony';
+
+        let isPlaying = false;
+        let playbackSpeed = 1.0;
+        let currentTime = 0;
+        let lastFrameTime = 0;
+        let animFrameId = null;
+
+        // DOM 引用 — Canvas 播放器
+        const canvas = document.getElementById('videoCanvas');
+        const ctx = canvas.getContext('2d');
+        const player = document.getElementById('canvasPlayer');
+        const bigPlayBtn = document.getElementById('bigPlayBtn');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const progressBar = document.getElementById('progressBar');
+        const progressFill = document.getElementById('progressFill');
+        const videoTime = document.getElementById('videoTime');
+        const speedSelector = document.getElementById('speedSelector');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        const btnPlay = document.getElementById('btnPlay');
+        const btnPause = document.getElementById('btnPause');
+        const btnFullscreen = document.getElementById('btnFullscreen');
+        const btnBookmark = document.getElementById('btnBookmark');
+        const bookmarkToast = document.getElementById('bookmarkToast');
+        const chapterBtns = document.querySelectorAll('.chapter-btn');
+        const accordionItems = document.querySelectorAll('.accordion-item');
+
+        // 粒子系统
+        let particles = [];
+        let steamParticles = [];
+        let waterDrops = [];
+        let teaLeaves = [];
+        let currentChapter = 0;
+
+        // ========== Canvas 尺寸 ==========
+        function resizeCanvas() {
+            const rect = player.getBoundingClientRect();
+            canvas.width = rect.width * window.devicePixelRatio;
+            canvas.height = rect.height * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // ========== 工具函数 ==========
+        function formatTime(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = Math.floor(seconds % 60);
+            return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        }
+
+        function getChapterForTime(t) {
+            return Math.min(Math.floor(t / CHAPTER_DURATION), CHAPTER_COUNT - 1);
+        }
+
+        function showToast(msg) {
+            bookmarkToast.textContent = msg;
+            bookmarkToast.classList.add('show');
+            setTimeout(() => bookmarkToast.classList.remove('show'), 2000);
+        }
+
+        function lerpColor(a, b, t) {
+            // a,b: [r,g,b]
+            return [
+                Math.round(a[0] + (b[0] - a[0]) * t),
+                Math.round(a[1] + (b[1] - a[1]) * t),
+                Math.round(a[2] + (b[2] - a[2]) * t)
+            ];
+        }
+
+        // ========== 绘制函数 ==========
+        function getCanvasSize() {
+            return {
+                w: canvas.width / window.devicePixelRatio,
+                h: canvas.height / window.devicePixelRatio
+            };
+        }
+
+        // 背景渐变
+        function drawBackground(chapter, progress) {
+            const { w, h } = getCanvasSize();
+            const gradients = [
+                ['#1a3a2a', '#0d2818'], // 净手 - 深绿
+                ['#2a2a1a', '#1a1808'], // 温杯 - 暖黄棕
+                ['#1a2a1a', '#0a180a'], // 投茶 - 墨绿
+                ['#1a2a3a', '#0a1828'], // 注水 - 深蓝绿
+                ['#2a2a1a', '#1a1508'], // 出汤 - 琥珀棕
+                ['#2a1a2a', '#180a18']  // 品饮 - 紫茶色
+            ];
+            const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w * 0.7);
+            g.addColorStop(0, gradients[chapter][0]);
+            g.addColorStop(1, gradients[chapter][1]);
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, w, h);
+
+            // 装饰光晕
+            const glowX = w * 0.5 + Math.sin(progress * Math.PI * 2) * w * 0.15;
+            const glowY = h * 0.4 + Math.cos(progress * Math.PI * 2) * h * 0.08;
+            const glow = ctx.createRadialGradient(glowX, glowY, 0, glowX, glowY, w * 0.35);
+            glow.addColorStop(0, 'rgba(143,185,150,0.06)');
+            glow.addColorStop(1, 'rgba(143,185,150,0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, w, h);
+        }
+
+        // 章节标题
+        function drawChapterTitle(chapter, progress) {
+            const { w, h } = getCanvasSize();
+            const titles = ['净手', '温杯', '投茶', '注水', '出汤', '品饮'];
+            const subtitles = [
+                '清手洁心，以敬茶事',
+                '温器涤盏，去除浊气',
+                '择茶入器，量宜适中',
+                '注水入壶，温尽茶香',
+                '分汤匀杯，以和为贵',
+                '三口品韵，回味悠长'
+            ];
+            const alpha = Math.min(progress * 4, 1) * Math.min((1 - progress) * 4, 1);
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.textAlign = 'center';
+
+            // 主标题
+            ctx.font = `bold ${Math.max(28, w * 0.06)}px "Noto Serif SC", serif`;
+            ctx.fillStyle = 'rgba(200,220,200,0.9)';
+            ctx.fillText(titles[chapter], w / 2, h * 0.22);
+
+            // 步骤标识
+            ctx.font = `${Math.max(13, w * 0.022)}px "Noto Sans SC", sans-serif`;
+            ctx.fillStyle = 'rgba(143,185,150,0.6)';
+            ctx.fillText(`第${['一','二','三','四','五','六'][chapter]}步 / 共六步`, w / 2, h * 0.22 + w * 0.05);
+
+            // 副标题
+            ctx.font = `${Math.max(14, w * 0.025)}px "Noto Sans SC", sans-serif`;
+            ctx.fillStyle = 'rgba(180,200,180,0.5)';
+            ctx.fillText(subtitles[chapter], w / 2, h * 0.22 + w * 0.09);
+            ctx.restore();
+        }
+
+        // ===== 各章节场景绘制 =====
+
+        // 0: 净手 - 水滴落入碗中
+        function drawScene0(progress) {
+            const { w, h } = getCanvasSize();
+            const cx = w / 2, cy = h * 0.55;
+            const bowlW = w * 0.22, bowlH = h * 0.15;
+
+            // 碗
+            ctx.save();
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, bowlW, bowlH * 0.3, 0, 0, Math.PI);
+            ctx.lineTo(cx - bowlW, cy - bowlH * 0.6);
+            ctx.quadraticCurveTo(cx, cy - bowlH * 0.8, cx + bowlW, cy - bowlH * 0.6);
+            ctx.closePath();
+            const bowlGrad = ctx.createLinearGradient(cx - bowlW, cy - bowlH, cx + bowlW, cy);
+            bowlGrad.addColorStop(0, '#8a7a5a');
+            bowlGrad.addColorStop(0.5, '#c4b494');
+            bowlGrad.addColorStop(1, '#8a7a5a');
+            ctx.fillStyle = bowlGrad;
+            ctx.fill();
+            ctx.strokeStyle = '#6a5a3a';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            // 水面
+            ctx.beginPath();
+            ctx.ellipse(cx, cy - bowlH * 0.15, bowlW * 0.85, bowlH * 0.18, 0, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(100,160,200,0.25)';
+            ctx.fill();
+
+            // 水滴动画
+            const dropCount = 3;
+            for (let i = 0; i < dropCount; i++) {
+                const phase = (progress * 3 + i * 0.33) % 1;
+                const dropX = cx + Math.sin(i * 2.1) * bowlW * 0.3;
+                const dropY = cy - bowlH * 1.5 + phase * bowlH * 1.2;
+                const dropAlpha = Math.min(phase * 3, 1) * Math.min((1 - phase) * 2, 1);
+                ctx.beginPath();
+                // 水滴形状
+                ctx.moveTo(dropX, dropY - 8);
+                ctx.quadraticCurveTo(dropX + 5, dropY, dropX, dropY + 5);
+                ctx.quadraticCurveTo(dropX - 5, dropY, dropX, dropY - 8);
+                ctx.fillStyle = `rgba(140,200,240,${dropAlpha * 0.8})`;
+                ctx.fill();
+
+                // 涟漪
+                if (phase > 0.85) {
+                    const rippleP = (phase - 0.85) / 0.15;
+                    ctx.beginPath();
+                    ctx.ellipse(cx, cy - bowlH * 0.15, bowlW * 0.3 * rippleP, bowlH * 0.08 * rippleP, 0, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(140,200,240,${(1 - rippleP) * 0.5})`;
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                }
+            }
+            ctx.restore();
+        }
+
+        // 1: 温杯 - 蒸汽上升 + 杯子
+        function drawScene1(progress) {
+            const { w, h } = getCanvasSize();
+
+            // 茶壶
+            const kx = w * 0.35, ky = h * 0.58;
+            ctx.save();
+            // 壶身
+            ctx.beginPath();
+            ctx.ellipse(kx, ky, w * 0.12, h * 0.13, 0, 0, Math.PI * 2);
+            const potGrad = ctx.createRadialGradient(kx - w * 0.03, ky - h * 0.03, 0, kx, ky, w * 0.12);
+            potGrad.addColorStop(0, '#a05030');
+            potGrad.addColorStop(1, '#6a2a15');
+            ctx.fillStyle = potGrad;
+            ctx.fill();
+            ctx.strokeStyle = '#4a1a08';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            // 壶盖
+            ctx.beginPath();
+            ctx.ellipse(kx, ky - h * 0.13, w * 0.06, h * 0.02, 0, Math.PI, Math.PI * 2);
+            ctx.fillStyle = '#8a3a20';
+            ctx.fill();
+            ctx.stroke();
+            // 壶嘴
+            ctx.beginPath();
+            ctx.moveTo(kx + w * 0.11, ky - h * 0.05);
+            ctx.quadraticCurveTo(kx + w * 0.18, ky - h * 0.1, kx + w * 0.2, ky - h * 0.02);
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#7a3020';
+            ctx.stroke();
+            // 壶把
+            ctx.beginPath();
+            ctx.arc(kx - w * 0.14, ky, h * 0.08, -0.8, 0.8);
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#7a3020';
+            ctx.stroke();
+
+            // 茶杯 x2
+            for (let ci = 0; ci < 2; ci++) {
+                const cupX = w * 0.58 + ci * w * 0.15;
+                const cupY = h * 0.62;
+                ctx.beginPath();
+                ctx.moveTo(cupX - w * 0.04, cupY - h * 0.1);
+                ctx.quadraticCurveTo(cupX - w * 0.05, cupY + h * 0.02, cupX - w * 0.03, cupY + h * 0.04);
+                ctx.lineTo(cupX + w * 0.03, cupY + h * 0.04);
+                ctx.quadraticCurveTo(cupX + w * 0.05, cupY + h * 0.02, cupX + w * 0.04, cupY - h * 0.1);
+                ctx.closePath();
+                const cupG = ctx.createLinearGradient(cupX - w * 0.05, cupY, cupX + w * 0.05, cupY);
+                cupG.addColorStop(0, '#ddd8cc');
+                cupG.addColorStop(0.5, '#f0ece0');
+                cupG.addColorStop(1, '#ddd8cc');
+                ctx.fillStyle = cupG;
+                ctx.fill();
+                ctx.strokeStyle = '#b0a890';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            }
+
+            // 蒸汽粒子
+            for (let i = 0; i < 8; i++) {
+                const sp = (progress * 2 + i * 0.125) % 1;
+                const sx = kx + Math.sin(i * 1.5 + progress * 3) * w * 0.06;
+                const sy = ky - h * 0.2 - sp * h * 0.25;
+                const sa = (1 - sp) * 0.35;
+                const sr = 4 + sp * 8;
+                ctx.beginPath();
+                ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(220,220,210,${sa})`;
+                ctx.fill();
+            }
+
+            // 热水水流从壶嘴到杯子的动画
+            const pourProgress = (progress * 1.5) % 1;
+            if (pourProgress < 0.7) {
+                const pourAlpha = Math.sin(pourProgress / 0.7 * Math.PI) * 0.6;
+                ctx.beginPath();
+                ctx.moveTo(kx + w * 0.2, ky - h * 0.02);
+                ctx.quadraticCurveTo(w * 0.52, h * 0.45, w * 0.58, h * 0.52);
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = `rgba(180,200,220,${pourAlpha})`;
+                ctx.stroke();
+            }
+
+            ctx.restore();
+        }
+
+        // 2: 投茶 - 茶叶落入盖碗
+        function drawScene2(progress) {
+            const { w, h } = getCanvasSize();
+            const cx = w / 2, cy = h * 0.55;
+
+            // 盖碗
+            ctx.save();
+            // 碗托
+            ctx.beginPath();
+            ctx.ellipse(cx, cy + h * 0.06, w * 0.16, h * 0.02, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#b0a890';
+            ctx.fill();
+            // 碗身
+            ctx.beginPath();
+            ctx.moveTo(cx - w * 0.13, cy - h * 0.12);
+            ctx.quadraticCurveTo(cx - w * 0.15, cy + h * 0.04, cx - w * 0.1, cy + h * 0.05);
+            ctx.lineTo(cx + w * 0.1, cy + h * 0.05);
+            ctx.quadraticCurveTo(cx + w * 0.15, cy + h * 0.04, cx + w * 0.13, cy - h * 0.12);
+            ctx.closePath();
+            const bwGrad = ctx.createLinearGradient(cx - w * 0.15, cy, cx + w * 0.15, cy);
+            bwGrad.addColorStop(0, '#e8e0d0');
+            bwGrad.addColorStop(0.3, '#f5f0e8');
+            bwGrad.addColorStop(0.7, '#f5f0e8');
+            bwGrad.addColorStop(1, '#e8e0d0');
+            ctx.fillStyle = bwGrad;
+            ctx.fill();
+            ctx.strokeStyle = '#c0b8a0';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+            // 碗盖 (半开)
+            const lidAngle = Math.sin(progress * Math.PI * 2) * 0.15 + 0.2;
+            ctx.save();
+            ctx.translate(cx - w * 0.12, cy - h * 0.12);
+            ctx.rotate(-lidAngle);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, w * 0.14, h * 0.015, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#f0ece0';
+            ctx.fill();
+            ctx.strokeStyle = '#c0b8a0';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            // 盖钮
+            ctx.beginPath();
+            ctx.arc(0, -h * 0.015, w * 0.012, 0, Math.PI * 2);
+            ctx.fillStyle = '#d0c8b0';
+            ctx.fill();
+            ctx.restore();
+
+            // 茶匙
+            ctx.save();
+            ctx.translate(cx + w * 0.2, cy - h * 0.25);
+            const spoonAngle = Math.sin(progress * Math.PI * 4) * 0.1;
+            ctx.rotate(spoonAngle);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-w * 0.15, h * 0.18);
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#8a7a5a';
+            ctx.stroke();
+            // 匙头
+            ctx.beginPath();
+            ctx.ellipse(-w * 0.17, h * 0.2, w * 0.02, h * 0.025, 0.3, 0, Math.PI * 2);
+            ctx.fillStyle = '#a09070';
+            ctx.fill();
+            ctx.restore();
+
+            // 茶叶飘落
+            for (let i = 0; i < 12; i++) {
+                const tp = (progress * 2.5 + i * 0.083) % 1;
+                const tx = cx + Math.sin(i * 2.3 + progress * 2) * w * 0.08;
+                const ty = cy - h * 0.3 + tp * h * 0.25;
+                const ta = (1 - tp) * 0.9;
+                const rot = tp * Math.PI * 3 + i;
+                ctx.save();
+                ctx.translate(tx, ty);
+                ctx.rotate(rot);
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 3, 1.5, 0, 0, Math.PI * 2);
+                ctx.fillStyle = i % 3 === 0
+                    ? `rgba(60,90,40,${ta})`
+                    : `rgba(80,110,50,${ta})`;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // 茶罐
+            const jarX = w * 0.2, jarY = cy - h * 0.05;
+            ctx.beginPath();
+            ctx.roundRect(jarX - w * 0.04, jarY - h * 0.1, w * 0.08, h * 0.15, 4);
+            const jarG = ctx.createLinearGradient(jarX - w * 0.04, jarY, jarX + w * 0.04, jarY);
+            jarG.addColorStop(0, '#6a5030');
+            jarG.addColorStop(0.5, '#8a7050');
+            jarG.addColorStop(1, '#6a5030');
+            ctx.fillStyle = jarG;
+            ctx.fill();
+            ctx.strokeStyle = '#4a3018';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            // 标签
+            ctx.fillStyle = '#d0c8a0';
+            ctx.fillRect(jarX - w * 0.025, jarY - h * 0.04, w * 0.05, h * 0.05);
+            ctx.fillStyle = '#4a3018';
+            ctx.font = `${Math.max(9, w * 0.016)}px "Noto Serif SC", serif`;
+            ctx.textAlign = 'center';
+            ctx.fillText('茶', jarX, jarY);
+
+            ctx.restore();
+        }
+
+        // 3: 注水 - 水柱注入壶中
+        function drawScene3(progress) {
+            const { w, h } = getCanvasSize();
+            const cx = w / 2, cy = h * 0.55;
+
+            // 茶壶 (大)
+            ctx.save();
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, w * 0.14, h * 0.15, 0, 0, Math.PI * 2);
+            const potG = ctx.createRadialGradient(cx - w * 0.03, cy - h * 0.03, 0, cx, cy, w * 0.14);
+            potG.addColorStop(0, '#8a5535');
+            potG.addColorStop(1, '#5a2a15');
+            ctx.fillStyle = potG;
+            ctx.fill();
+            ctx.strokeStyle = '#3a1a08';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            // 壶口
+            ctx.beginPath();
+            ctx.ellipse(cx, cy - h * 0.15, w * 0.06, h * 0.015, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#6a3a20';
+            ctx.fill();
+            ctx.stroke();
+
+            // 水壶 (注水用)
+            const phx = cx + w * 0.15, phy = cy - h * 0.35;
+            ctx.beginPath();
+            ctx.roundRect(phx - w * 0.04, phy, w * 0.08, h * 0.12, 3);
+            const phG = ctx.createLinearGradient(phx - w * 0.04, phy, phx + w * 0.04, phy);
+            phG.addColorStop(0, '#999');
+            phG.addColorStop(0.5, '#ccc');
+            phG.addColorStop(1, '#999');
+            ctx.fillStyle = phG;
+            ctx.fill();
+            ctx.strokeStyle = '#777';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            // 水壶嘴
+            ctx.beginPath();
+            ctx.moveTo(phx - w * 0.04, phy + h * 0.01);
+            ctx.quadraticCurveTo(phx - w * 0.1, phy + h * 0.08, phx - w * 0.12, phy + h * 0.05);
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#aaa';
+            ctx.stroke();
+
+            // 水柱
+            const streamPhase = (progress * 1.8) % 1;
+            const streamAlpha = Math.sin(streamPhase * Math.PI) * 0.7;
+            ctx.beginPath();
+            ctx.moveTo(phx - w * 0.12, phy + h * 0.05);
+            ctx.quadraticCurveTo(cx + w * 0.03, cy - h * 0.2, cx, cy - h * 0.15);
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = `rgba(160,200,230,${streamAlpha + 0.2})`;
+            ctx.stroke();
+
+            // 水花
+            if (streamPhase > 0.3 && streamPhase < 0.8) {
+                for (let i = 0; i < 6; i++) {
+                    const splashA = (streamPhase - 0.3) / 0.5;
+                    const splashR = splashA * w * 0.06;
+                    const splashAngle = (i / 6) * Math.PI * 2 + progress * 5;
+                    const sx = cx + Math.cos(splashAngle) * splashR;
+                    const sy = cy - h * 0.14 + Math.sin(splashAngle) * splashR * 0.3;
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, 1.5, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(160,200,230,${(1 - splashA) * 0.6})`;
+                    ctx.fill();
+                }
+            }
+
+            // 蒸汽
+            for (let i = 0; i < 5; i++) {
+                const sp = (progress * 1.5 + i * 0.2) % 1;
+                const sx = cx + Math.sin(i * 1.7 + progress * 2) * w * 0.04;
+                const sy = cy - h * 0.2 - sp * h * 0.15;
+                ctx.beginPath();
+                ctx.arc(sx, sy, 3 + sp * 6, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(200,200,190,${(1 - sp) * 0.3})`;
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        // 4: 出汤 - 倒茶入杯
+        function drawScene4(progress) {
+            const { w, h } = getCanvasSize();
+            const cx = w / 2, cy = h * 0.5;
+
+            // 公道杯 (居中上方)
+            const gx = cx, gy = cy - h * 0.08;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(gx - w * 0.05, gy - h * 0.08);
+            ctx.quadraticCurveTo(gx - w * 0.06, gy + h * 0.03, gx - w * 0.04, gy + h * 0.04);
+            ctx.lineTo(gx + w * 0.04, gy + h * 0.04);
+            ctx.quadraticCurveTo(gx + w * 0.06, gy + h * 0.03, gx + w * 0.05, gy - h * 0.08);
+            ctx.closePath();
+            const gxG = ctx.createLinearGradient(gx - w * 0.06, gy, gx + w * 0.06, gy);
+            gxG.addColorStop(0, 'rgba(200,180,120,0.7)');
+            gxG.addColorStop(0.5, 'rgba(220,200,150,0.7)');
+            gxG.addColorStop(1, 'rgba(200,180,120,0.7)');
+            ctx.fillStyle = gxG;
+            ctx.fill();
+            ctx.strokeStyle = '#b0a070';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            // 茶汤
+            ctx.beginPath();
+            ctx.ellipse(gx, gy - h * 0.04, w * 0.04, h * 0.01, 0, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(180,140,60,0.5)';
+            ctx.fill();
+
+            // 三个品茗杯
+            const cupPositions = [
+                { x: cx - w * 0.18, y: cy + h * 0.14 },
+                { x: cx, y: cy + h * 0.16 },
+                { x: cx + w * 0.18, y: cy + h * 0.14 }
+            ];
+
+            cupPositions.forEach((pos, idx) => {
+                // 杯子
+                ctx.beginPath();
+                ctx.moveTo(pos.x - w * 0.025, pos.y - h * 0.06);
+                ctx.quadraticCurveTo(pos.x - w * 0.03, pos.y + h * 0.015, pos.x - w * 0.02, pos.y + h * 0.02);
+                ctx.lineTo(pos.x + w * 0.02, pos.y + h * 0.02);
+                ctx.quadraticCurveTo(pos.x + w * 0.03, pos.y + h * 0.015, pos.x + w * 0.025, pos.y - h * 0.06);
+                ctx.closePath();
+                ctx.fillStyle = '#f0ece0';
+                ctx.fill();
+                ctx.strokeStyle = '#c0b8a0';
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+
+                // 倒茶动画 - 依次倒满
+                const pourStart = idx * 0.2;
+                const pourP = Math.max(0, Math.min(1, (progress - pourStart) / 0.5));
+                if (pourP > 0 && pourP < 1) {
+                    // 水流
+                    ctx.beginPath();
+                    ctx.moveTo(gx, gy + h * 0.04);
+                    ctx.quadraticCurveTo(pos.x, pos.y - h * 0.02, pos.x, pos.y - h * 0.05);
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeStyle = `rgba(180,140,60,${0.5 * (1 - Math.abs(pourP - 0.5) * 2)})`;
+                    ctx.stroke();
+                }
+                if (pourP >= 1) {
+                    // 茶汤
+                    ctx.beginPath();
+                    ctx.ellipse(pos.x, pos.y - h * 0.03, w * 0.02, h * 0.008, 0, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(180,140,60,0.6)';
+                    ctx.fill();
+                    // 蒸汽
+                    for (let si = 0; si < 3; si++) {
+                        const stp = (progress * 1.5 + si * 0.33) % 1;
+                        const stx = pos.x + Math.sin(si + progress * 3) * 4;
+                        const sty = pos.y - h * 0.08 - stp * h * 0.06;
+                        ctx.beginPath();
+                        ctx.arc(stx, sty, 2 + stp * 3, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(220,220,210,${(1 - stp) * 0.2})`;
+                        ctx.fill();
+                    }
+                }
+            });
+            ctx.restore();
+        }
+
+        // 5: 品饮 - 端杯闻香 + 品饮
+        function drawScene5(progress) {
+            const { w, h } = getCanvasSize();
+            const cx = w / 2, cy = h * 0.55;
+
+            // 手持茶杯
+            ctx.save();
+
+            // 简化的手
+            const handX = cx, handY = cy + h * 0.05;
+            ctx.fillStyle = '#e8d5c0';
+            ctx.beginPath();
+            ctx.ellipse(handX - w * 0.02, handY + h * 0.02, w * 0.035, h * 0.05, -0.2, 0, Math.PI * 2);
+            ctx.fill();
+            // 手指
+            for (let f = 0; f < 3; f++) {
+                ctx.beginPath();
+                const fx = handX - w * 0.05 + f * w * 0.02;
+                ctx.ellipse(fx, handY - h * 0.01, w * 0.007, h * 0.025, -0.1 + f * 0.08, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 茶杯 (被手托起)
+            const cupFloat = Math.sin(progress * Math.PI * 2) * 4;
+            const cupY = cy - h * 0.05 + cupFloat;
+            ctx.beginPath();
+            ctx.moveTo(cx - w * 0.04, cupY - h * 0.08);
+            ctx.quadraticCurveTo(cx - w * 0.045, cupY + h * 0.02, cx - w * 0.03, cupY + h * 0.025);
+            ctx.lineTo(cx + w * 0.03, cupY + h * 0.025);
+            ctx.quadraticCurveTo(cx + w * 0.045, cupY + h * 0.02, cx + w * 0.04, cupY - h * 0.08);
+            ctx.closePath();
+            const cupG = ctx.createLinearGradient(cx - w * 0.04, cupY, cx + w * 0.04, cupY);
+            cupG.addColorStop(0, '#ddd8cc');
+            cupG.addColorStop(0.5, '#f5f0e8');
+            cupG.addColorStop(1, '#ddd8cc');
+            ctx.fillStyle = cupG;
+            ctx.fill();
+            ctx.strokeStyle = '#b0a890';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            // 茶汤
+            ctx.beginPath();
+            ctx.ellipse(cx, cupY - h * 0.04, w * 0.03, h * 0.01, 0, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(160,120,40,0.6)';
+            ctx.fill();
+
+            // 蒸汽 (品饮时更多)
+            for (let i = 0; i < 10; i++) {
+                const sp = (progress * 2 + i * 0.1) % 1;
+                const sx = cx + Math.sin(i * 1.3 + progress * 3) * w * 0.03;
+                const sy = cupY - h * 0.1 - sp * h * 0.2;
+                const sr = 2 + sp * 5;
+                ctx.beginPath();
+                ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(220,215,200,${(1 - sp) * 0.25})`;
+                ctx.fill();
+            }
+
+            // 香气飘散文字
+            const textAlpha = Math.sin(progress * Math.PI * 3) * 0.3 + 0.4;
+            ctx.font = `${Math.max(12, w * 0.02)}px "Noto Serif SC", serif`;
+            ctx.textAlign = 'center';
+            ctx.fillStyle = `rgba(200,190,160,${textAlpha})`;
+            const aromaTexts = ['茶香', '清雅', '回甘', '余韵'];
+            for (let i = 0; i < aromaTexts.length; i++) {
+                const at = (progress * 0.8 + i * 0.25) % 1;
+                const ax = cx + Math.sin(i * 1.8 + progress * 2) * w * 0.15;
+                const ay = cupY - h * 0.2 - at * h * 0.15;
+                ctx.globalAlpha = (1 - at) * textAlpha;
+                ctx.fillText(aromaTexts[i], ax, ay);
+            }
+            ctx.globalAlpha = 1;
+
+            ctx.restore();
+        }
+
+        // 浮动粒子（通用背景装饰）
+        function drawFloatingParticles(progress, chapter) {
+            const { w, h } = getCanvasSize();
+            for (let i = 0; i < 15; i++) {
+                const pp = (progress * 0.3 + i * 0.067) % 1;
+                const px = (Math.sin(i * 2.7 + progress) * 0.5 + 0.5) * w;
+                const py = (Math.cos(i * 1.9 + progress * 0.7) * 0.5 + 0.5) * h;
+                const pa = Math.sin(pp * Math.PI) * 0.12;
+                const ps = 1 + pp * 2;
+                ctx.beginPath();
+                ctx.arc(px, py, ps, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(143,185,150,${pa})`;
+                ctx.fill();
+            }
+        }
+
+        // 进度指示弧线
+        function drawChapterProgressArc(progress, chapter) {
+            const { w, h } = getCanvasSize();
+            const arcR = Math.min(w, h) * 0.38;
+            const arcCx = w / 2;
+            const arcCy = h * 0.55;
+
+            // 背景弧
+            ctx.beginPath();
+            ctx.arc(arcCx, arcCy, arcR, -Math.PI * 0.75, Math.PI * 0.75);
+            ctx.strokeStyle = 'rgba(143,185,150,0.1)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // 进度弧
+            const startAngle = -Math.PI * 0.75;
+            const endAngle = startAngle + Math.PI * 1.5 * progress;
+            ctx.beginPath();
+            ctx.arc(arcCx, arcCy, arcR, startAngle, endAngle);
+            ctx.strokeStyle = 'rgba(143,185,150,0.35)';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+        }
+
+        // 主绘制帧
+        function drawFrame(time) {
+            const { w, h } = getCanvasSize();
+            ctx.clearRect(0, 0, w, h);
+
+            const chapter = getChapterForTime(time);
+            const chapterStart = chapter * CHAPTER_DURATION;
+            const chapterProgress = (time - chapterStart) / CHAPTER_DURATION;
+            const clampedProgress = Math.max(0, Math.min(1, chapterProgress));
+
+            drawBackground(chapter, clampedProgress);
+            drawFloatingParticles(clampedProgress, chapter);
+            drawChapterProgressArc(clampedProgress, chapter);
+            drawChapterTitle(chapter, clampedProgress);
+
+            // 绘制对应章节场景
+            switch(chapter) {
+                case 0: drawScene0(clampedProgress); break;
+                case 1: drawScene1(clampedProgress); break;
+                case 2: drawScene2(clampedProgress); break;
+                case 3: drawScene3(clampedProgress); break;
+                case 4: drawScene4(clampedProgress); break;
+                case 5: drawScene5(clampedProgress); break;
+            }
+        }
+
+        // ========== 播放控制 ==========
+        function play() {
+            if (isPlaying) return;
+            if (currentTime >= TOTAL_DURATION) currentTime = 0;
+            isPlaying = true;
+            lastFrameTime = performance.now();
+            bigPlayBtn.classList.add('hidden');
+            playPauseBtn.textContent = '⏸';
+            btnPlay.classList.add('active');
+            btnPause.classList.remove('active');
+            tick();
+        }
+
+        function pause() {
+            isPlaying = false;
+            bigPlayBtn.classList.remove('hidden');
+            playPauseBtn.textContent = '▶';
+            btnPlay.classList.remove('active');
+            btnPause.classList.add('active');
+            if (animFrameId) cancelAnimationFrame(animFrameId);
+            animFrameId = null;
+        }
+
+        function togglePlay() {
+            if (isPlaying) pause();
+            else play();
+        }
+
+        function seekTo(time) {
+            currentTime = Math.max(0, Math.min(TOTAL_DURATION, time));
+            updateUI();
+            drawFrame(currentTime);
+            if (!isPlaying) {
+                bigPlayBtn.classList.remove('hidden');
+            }
+        }
+
+        function tick() {
+            if (!isPlaying) return;
+            const now = performance.now();
+            const delta = (now - lastFrameTime) / 1000 * playbackSpeed;
+            lastFrameTime = now;
+            currentTime = Math.min(currentTime + delta, TOTAL_DURATION);
+            updateUI();
+            drawFrame(currentTime);
+
+            if (currentTime >= TOTAL_DURATION) {
+                pause();
+                return;
+            }
+            animFrameId = requestAnimationFrame(tick);
+        }
+
+        function updateUI() {
+            // 进度条
+            const pct = (currentTime / TOTAL_DURATION) * 100;
+            progressFill.style.width = pct + '%';
+            videoTime.textContent = formatTime(currentTime) + ' / ' + formatTime(TOTAL_DURATION);
+
+            // 章节高亮
+            const ch = getChapterForTime(currentTime);
+            if (ch !== currentChapter) {
+                currentChapter = ch;
+                chapterBtns.forEach((btn, i) => {
+                    btn.classList.toggle('active', i === ch);
+                });
+                // 同步手风琴
+                accordionItems.forEach((item, i) => {
+                    item.classList.toggle('highlight', i === ch);
+                    if (i === ch && !item.classList.contains('open')) {
+                        accordionItems.forEach(ai => ai.classList.remove('open'));
+                        item.classList.add('open');
+                    }
+                });
+                // 滚动到对应手风琴
+                const target = accordionItems[ch];
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }
+        }
+
+        // ========== 全屏 ==========
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                player.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            setTimeout(resizeCanvas, 100);
+            if (!document.fullscreenElement) {
+                player.classList.remove('show-controls');
+            }
+        });
+
+        // ========== 收藏功能 ==========
+        function getBookmarks() {
+            try {
+                return JSON.parse(localStorage.getItem(BOOKMARK_KEY) || '[]');
+            } catch { return []; }
+        }
+
+        function isBookmarked() {
+            return getBookmarks().includes(TUTORIAL_ID);
+        }
+
+        function toggleBookmark() {
+            let bookmarks = getBookmarks();
+            const idx = bookmarks.indexOf(TUTORIAL_ID);
+            if (idx === -1) {
+                bookmarks.push(TUTORIAL_ID);
+                localStorage.setItem(BOOKMARK_KEY, JSON.stringify(bookmarks));
+                btnBookmark.textContent = '⭐ 已收藏';
+                btnBookmark.classList.add('bookmarked');
+                showToast('已收藏「茶道教程」');
+            } else {
+                bookmarks.splice(idx, 1);
+                localStorage.setItem(BOOKMARK_KEY, JSON.stringify(bookmarks));
+                btnBookmark.textContent = '🔖 收藏教程';
+                btnBookmark.classList.remove('bookmarked');
+                showToast('已取消收藏「茶道教程」');
+            }
+        }
+
+        function initBookmarkState() {
+            if (isBookmarked()) {
+                btnBookmark.textContent = '⭐ 已收藏';
+                btnBookmark.classList.add('bookmarked');
+            }
+        }
+
+        // ========== 事件绑定 ==========
+        bigPlayBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            togglePlay();
+        });
+
+        player.addEventListener('click', (e) => {
+            if (e.target === canvas) togglePlay();
+        });
+
+        playPauseBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            togglePlay();
+        });
+
+        btnPlay.addEventListener('click', () => play());
+        btnPause.addEventListener('click', () => pause());
+        btnFullscreen.addEventListener('click', toggleFullscreen);
+        fullscreenBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleFullscreen();
+        });
+
+        speedSelector.addEventListener('change', (e) => {
+            playbackSpeed = parseFloat(e.target.value);
+            if (isPlaying) lastFrameTime = performance.now();
+        });
+
+        btnBookmark.addEventListener('click', toggleBookmark);
+
+        // 进度条点击拖拽
+        let isDragging = false;
+
+        function seekFromEvent(e) {
+            const rect = progressBar.getBoundingClientRect();
+            const x = (e.clientX || (e.touches && e.touches[0].clientX) || 0) - rect.left;
+            const pct = Math.max(0, Math.min(1, x / rect.width));
+            seekTo(pct * TOTAL_DURATION);
+        }
+
+        progressBar.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            seekFromEvent(e);
+        });
+        progressBar.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            seekFromEvent(e);
+        }, { passive: true });
+
+        document.addEventListener('mousemove', (e) => {
+            if (isDragging) seekFromEvent(e);
+        });
+        document.addEventListener('touchmove', (e) => {
+            if (isDragging) seekFromEvent(e);
+        }, { passive: true });
+
+        document.addEventListener('mouseup', () => isDragging = false);
+        document.addEventListener('touchend', () => isDragging = false);
+
+        // 章节按钮
+        chapterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const ch = parseInt(btn.dataset.chapter);
+                seekTo(ch * CHAPTER_DURATION);
+                if (!isPlaying) play();
+            });
+        });
+
+        // 手风琴点击
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                const isOpen = item.classList.contains('open');
+                document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+                if (!isOpen) item.classList.add('open');
+            });
+        });
+
+        // 控制栏自动隐藏
+        let hideTimer;
+        player.addEventListener('mousemove', () => {
+            player.classList.add('show-controls');
+            clearTimeout(hideTimer);
+            hideTimer = setTimeout(() => {
+                if (isPlaying) player.classList.remove('show-controls');
+            }, 3000);
+        });
+
+        // 键盘控制
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+            switch(e.key) {
+                case ' ':
+                    e.preventDefault();
+                    togglePlay();
+                    break;
+                case 'ArrowLeft':
+                    e.preventDefault();
+                    seekTo(currentTime - 5);
+                    break;
+                case 'ArrowRight':
+                    e.preventDefault();
+                    seekTo(currentTime + 5);
+                    break;
+                case 'f':
+                case 'F':
+                    toggleFullscreen();
+                    break;
+                case 'Escape':
+                    if (document.fullscreenElement) document.exitFullscreen();
+                    break;
+            }
+        });
+
+        // ========== 初始化 ==========
+        initBookmarkState();
+        drawFrame(0);
+        updateUI();
+
+    })();
+    </script>
+<script>
+(function(){
+  var el=document.getElementById('navAvatar');
+  if(!el)return;
+  var loginUser=localStorage.getItem('loginUser');
+  if(loginUser){
+    try{
+      var user=JSON.parse(loginUser);
+      var username=user.username||'用户';
+      var firstChar=username.charAt(0);
+      var avatarData=localStorage.getItem('teaSpace_avatar');
+      if(avatarData){
+        el.innerHTML='<img src="'+avatarData+'" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.3);" alt="头像"><span style="white-space:nowrap;">'+username+'</span>';
+      }else{
+        el.innerHTML='<div style="width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7a8a7a,#4a5f4a);display:flex;align-items:center;justify-content:center;font-size:14px;color:#f0e8d8;border:2px solid rgba(255,255,255,0.2);">'+firstChar+'</div><span style="white-space:nowrap;">'+username+'</span>';
+      }
+    }catch(e){el.innerHTML='';}
+  }else{
+    el.innerHTML='<a href="login_mccy.html" style="color:inherit;text-decoration:none;white-space:nowrap;font-size:13px;">登录</a>';
+  }
+})();
+</script>
+
+</body>
+
+</html>

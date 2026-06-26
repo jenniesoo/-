@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>非遗保护基金 — 非遗茶韵</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink-deep: #1a1a2e;
+            --ink-dark: #2a3a2e;
+            --ink-medium: #3d5a40;
+            --jade-light: #7aaa8a;
+            --jade-pale: #a8d8b8;
+            --jade-mist: #d8e8dc;
+            --jade-cloud: #e8f2ec;
+            --gold-primary: #94c47d;
+            --gold-light: #b4d48e;
+            --gold-dark: #73a85a;
+            --cream: #faf8f5;
+            --warm-white: #fefdfb;
+            --text-primary: #2a3a2e;
+            --text-secondary: #5a6a5e;
+            --text-muted: #8a9a8e;
+            --shadow-soft: 0 8px 32px rgba(0,0,0,0.06);
+            --shadow-medium: 0 16px 48px rgba(0,0,0,0.08);
+            --transition-smooth: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--cream);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero */
+        .page-hero {
+            position: relative;
+            height: 60vh;
+            min-height: 420px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(160deg, #0d1b12 0%, #1a3320 40%, #2d4a32 70%, #1a2e20 100%);
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('image/heritage-hero.jpg') center center / cover no-repeat;
+            opacity: 0.25;
+            filter: saturate(0.6);
+        }
+        .page-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(13,27,18,0.5) 0%, rgba(26,51,32,0.6) 100%);
+        }
+        .page-hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 20px;
+        }
+        .page-hero-content h1 {
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 3rem;
+            color: var(--warm-white);
+            letter-spacing: 8px;
+            margin-bottom: 16px;
+        }
+        .page-hero-content p {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.75);
+            max-width: 560px;
+            margin: 0 auto;
+            line-height: 2;
+        }
+        .breadcrumb {
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+        }
+        .breadcrumb a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .breadcrumb a:hover { color: var(--gold-light); }
+        .breadcrumb span { margin: 0 8px; }
+
+        /* Sections */
+        .section { padding: 100px 0; }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title h2 {
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 2.2rem;
+            color: var(--ink-dark);
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+        .section-title p {
+            font-family: 'Noto Serif SC', serif;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+        }
+
+        /* Intro Cards */
+        .intro-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+            margin-bottom: 60px;
+        }
+        .intro-card {
+            background: var(--warm-white);
+            border-radius: 4px;
+            padding: 40px 28px;
+            text-align: center;
+            border: 1px solid rgba(148,196,125,0.15);
+            transition: var(--transition-smooth);
+        }
+        .intro-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-medium);
+            border-color: rgba(148,196,125,0.3);
+        }
+        .intro-card .icon {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+        }
+        .intro-card h3 {
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 1.15rem;
+            color: var(--ink-dark);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        .intro-card p {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Fund Uses */
+        .uses-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .use-card {
+            background: var(--warm-white);
+            border-radius: 4px;
+            padding: 36px;
+            border: 1px solid rgba(148,196,125,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        .use-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+        }
+        .use-card h3 {
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 1.25rem;
+            color: var(--ink-dark);
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+        }
+        .use-card p {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 2;
+        }
+        .use-card .amount {
+            margin-top: 16px;
+            font-size: 1.4rem;
+            color: var(--gold-dark);
+            font-weight: 700;
+        }
+        .use-card .amount .unit {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        /* Donate Section */
+        .donate-section {
+            background: linear-gradient(180deg, var(--jade-snow) 0%, var(--jade-cloud) 100%);
+        }
+        .donate-container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .amount-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .amount-option {
+            padding: 16px;
+            background: var(--warm-white);
+            border: 2px solid rgba(148,196,125,0.2);
+            border-radius: 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        .amount-option:hover,
+        .amount-option.active {
+            border-color: var(--gold-primary);
+            background: linear-gradient(135deg, rgba(148,196,125,0.08), rgba(148,196,125,0.15));
+        }
+        .amount-option .num {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+        }
+        .amount-option .desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .custom-amount {
+            margin-bottom: 24px;
+        }
+        .custom-amount input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid rgba(148,196,125,0.3);
+            border-radius: 2px;
+            background: var(--warm-white);
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+        .custom-amount input:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 0 3px rgba(148,196,125,0.1);
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 24px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            color: var(--ink-dark);
+            margin-bottom: 10px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid rgba(148,196,125,0.3);
+            border-radius: 2px;
+            background: var(--warm-white);
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            transition: var(--transition-smooth);
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 0 3px rgba(148,196,125,0.1);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .btn-submit {
+            display: inline-block;
+            padding: 16px 56px;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
+            color: var(--warm-white);
+            border: none;
+            border-radius: 2px;
+            font-size: 1rem;
+            letter-spacing: 4px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        .btn-submit:hover {
+            box-shadow: 0 12px 36px rgba(148,196,125,0.3);
+            transform: translateY(-2px);
+        }
+        .form-note {
+            margin-top: 20px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-family: 'Noto Serif SC', serif;
+            text-align: center;
+        }
+
+        /* Records */
+        .records-section {
+            background: var(--warm-white);
+        }
+        .record-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .record-table th,
+        .record-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid rgba(148,196,125,0.15);
+            font-size: 0.9rem;
+        }
+        .record-table th {
+            font-weight: 500;
+            color: var(--ink-dark);
+            background: var(--jade-cloud);
+            letter-spacing: 1px;
+        }
+        .record-table td {
+            color: var(--text-secondary);
+        }
+        .record-empty {
+            text-align: center;
+            padding: 48px;
+            color: var(--text-muted);
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        /* Impact numbers */
+        .impact-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+            text-align: center;
+        }
+        .impact-item .num {
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 2.8rem;
+            color: var(--gold-dark);
+            line-height: 1;
+        }
+        .impact-item .label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--ink-dark);
+            color: var(--warm-white);
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-size: 0.92rem;
+            z-index: 1000;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .intro-cards { grid-template-columns: repeat(2, 1fr); }
+            .uses-grid { grid-template-columns: 1fr; }
+            .amount-options { grid-template-columns: repeat(2, 1fr); }
+            .form-row { grid-template-columns: 1fr; }
+            .impact-bar { grid-template-columns: 1fr; gap: 24px; }
+        }
+        @media (max-width: 768px) {
+            .page-hero-content h1 { font-size: 2rem; letter-spacing: 4px; }
+            .container { padding: 0 24px; }
+            .section { padding: 64px 0; }
+            .intro-cards { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Hero -->
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <div class="breadcrumb">
+                <a href="index_mccy.html">首页</a>
+                <span>/</span>
+                <a href="about_mccy.html">关于我们</a>
+                <span>/</span>
+                <span>非遗保护基金</span>
+            </div>
+            <h1>非遗保护基金</h1>
+            <p>汇聚每一份爱心，守护千年茶韵<br>让传统制茶技艺在新时代永续传承</p>
+        </div>
+    </section>
+
+    <!-- Fund Intro -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>基金简介</h2>
+                <p>非遗茶韵平台设立专项保护基金</p>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto 60px; text-align: center;">
+                <p style="font-family: 'Noto Serif SC', serif; font-size: 1.05rem; color: var(--text-secondary); line-height: 2.2; text-align: justify;">
+                    非遗茶韵平台设立专项保护基金，用于支持传统制茶技艺的记录、研究与传播。基金秉承公开透明的原则，每一笔善款都将用于非遗保护的实际工作。我们相信，每一份微薄的贡献，汇聚起来就是守护传统茶文化的磅礴力量。
+                </p>
+            </div>
+            <div class="intro-cards">
+                <div class="intro-card">
+                    <div class="icon">&#127909;</div>
+                    <h3>技艺记录</h3>
+                    <p>为非遗传承人拍摄技艺纪录片，建立数字化档案</p>
+                </div>
+                <div class="intro-card">
+                    <div class="icon">&#127891;</div>
+                    <h3>青年培养</h3>
+                    <p>资助青年茶人学习传统技艺，发放专项奖学金</p>
+                </div>
+                <div class="intro-card">
+                    <div class="icon">&#127795;</div>
+                    <h3>生态保护</h3>
+                    <p>开展古茶树生态保护与修复工程</p>
+                </div>
+                <div class="intro-card">
+                    <div class="icon">&#127979;</div>
+                    <h3>公益教育</h3>
+                    <p>推动茶文化进校园公益教育活动</p>
+                </div>
+            </div>
+
+            <div class="impact-bar">
+                <div class="impact-item">
+                    <div class="num">¥ 128万</div>
+                    <div class="label">累计筹集善款</div>
+                </div>
+                <div class="impact-item">
+                    <div class="num">3,600+</div>
+                    <div class="label">爱心捐赠人次</div>
+                </div>
+                <div class="impact-item">
+                    <div class="num">86</div>
+                    <div class="label">已支持非遗项目</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fund Uses -->
+    <section class="section" style="background: linear-gradient(180deg, var(--jade-snow) 0%, var(--jade-cloud) 100%);">
+        <div class="container">
+            <div class="section-title">
+                <h2>资金用途</h2>
+                <p>每一分善款都有明确去向</p>
+            </div>
+            <div class="uses-grid">
+                <div class="use-card">
+                    <h3>非遗传承人技艺数字化记录</h3>
+                    <p>为国家级、省级非遗传承人拍摄技艺全流程纪录片，建立可永久保存的数字化档案，供后人学习研究。</p>
+                    <div class="amount">35%<span class="unit"> 基金占比</span></div>
+                </div>
+                <div class="use-card">
+                    <h3>青年茶人培养与奖学金</h3>
+                    <p>资助有志于传承传统制茶技艺的青年茶人，提供学费、生活费及拜师学艺的专项补贴。</p>
+                    <div class="amount">25%<span class="unit"> 基金占比</span></div>
+                </div>
+                <div class="use-card">
+                    <h3>古茶树生态保护与修复</h3>
+                    <p>开展古茶树生长环境改善、病虫害防治、土壤修复等保护工作，建立古茶树健康监测体系。</p>
+                    <div class="amount">25%<span class="unit"> 基金占比</span></div>
+                </div>
+                <div class="use-card">
+                    <h3>茶文化进校园公益教育</h3>
+                    <p>开发茶文化启蒙教材，培训公益讲师，在中小学开展茶文化体验课程，培养下一代茶文化传承人。</p>
+                    <div class="amount">15%<span class="unit"> 基金占比</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donate Form -->
+    <section class="section donate-section" id="donate">
+        <div class="container">
+            <div class="section-title">
+                <h2>爱心捐赠</h2>
+                <p>选择捐赠金额，为非遗保护贡献一份力量</p>
+            </div>
+            <div class="donate-container">
+                <form id="donateForm">
+                    <div class="form-group">
+                        <label>选择捐赠金额</label>
+                        <div class="amount-options">
+                            <div class="amount-option" data-amount="50" onclick="selectAmount(this)">
+                                <div class="num">¥50</div>
+                                <div class="desc">一份心意</div>
+                            </div>
+                            <div class="amount-option" data-amount="100" onclick="selectAmount(this)">
+                                <div class="num">¥100</div>
+                                <div class="desc">助力传承</div>
+                            </div>
+                            <div class="amount-option" data-amount="500" onclick="selectAmount(this)">
+                                <div class="num">¥500</div>
+                                <div class="desc">守护技艺</div>
+                            </div>
+                            <div class="amount-option" data-amount="1000" onclick="selectAmount(this)">
+                                <div class="num">¥1000</div>
+                                <div class="desc">益路同行</div>
+                            </div>
+                        </div>
+                        <div class="custom-amount">
+                            <input type="number" id="customAmount" placeholder="或输入自定义金额（元）" min="1" onfocus="clearAmountOptions()">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="donorName">捐赠人姓名 *</label>
+                            <input type="text" id="donorName" placeholder="请输入您的姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="donorPhone">联系电话 *</label>
+                            <input type="tel" id="donorPhone" placeholder="请输入11位手机号码" required maxlength="11">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="donorEmail">电子邮箱</label>
+                        <input type="email" id="donorEmail" placeholder="用于接收捐赠证书">
+                    </div>
+                    <div class="form-group">
+                        <label for="donorMessage">捐赠留言</label>
+                        <textarea id="donorMessage" placeholder="写下您的祝福或期望（选填）"></textarea>
+                    </div>
+                    <div style="text-align:center;">
+                        <button type="submit" class="btn-submit">确认捐赠</button>
+                    </div>
+                    <p class="form-note">提交后，我们将通过短信和邮件发送捐赠确认信息及电子证书。</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Records -->
+    <section class="section records-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>我的捐赠记录</h2>
+                <p>感谢您为非遗保护事业付出的每一份爱心</p>
+            </div>
+            <div id="recordsContainer">
+                <div class="record-empty">暂无捐赠记录</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div id="payModal" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.6); z-index:2000; align-items:center; justify-content:center;">
+        <div style="background:var(--warm-white); border-radius:8px; padding:40px 32px; max-width:380px; width:90%; text-align:center; box-shadow:0 16px 48px rgba(0,0,0,0.2); position:relative;">
+            <button onclick="closePayModal()" style="position:absolute; top:12px; right:16px; background:none; border:none; font-size:20px; cursor:pointer; color:var(--text-muted);">&times;</button>
+            <div style="font-family: 'ZCOOL XiaoWei', serif; font-size:1.4rem; color:var(--ink-dark); margin-bottom:8px; letter-spacing:2px;">扫码支付</div>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:20px;">请使用微信或支付宝扫描下方二维码完成捐赠</p>
+            <div style="width:200px; height:200px; margin:0 auto 20px; background:var(--warm-white); border:2px solid var(--jade-mist); border-radius:8px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">
+                <div id="payQrCode" style="width:180px; height:180px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--text-muted);">
+                    <!-- QR Code placeholder -->
+                    <svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="160" height="160" fill="white"/>
+                        <rect x="10" y="10" width="40" height="40" fill="#1a1a2e"/>
+                        <rect x="15" y="15" width="30" height="30" fill="white"/>
+                        <rect x="20" y="20" width="20" height="20" fill="#1a1a2e"/>
+                        <rect x="110" y="10" width="40" height="40" fill="#1a1a2e"/>
+                        <rect x="115" y="15" width="30" height="30" fill="white"/>
+                        <rect x="120" y="20" width="20" height="20" fill="#1a1a2e"/>
+                        <rect x="10" y="110" width="40" height="40" fill="#1a1a2e"/>
+                        <rect x="15" y="115" width="30" height="30" fill="white"/>
+                        <rect x="20" y="120" width="20" height="20" fill="#1a1a2e"/>
+                        <rect x="60" y="10" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="80" y="10" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="60" y="30" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="70" y="20" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="90" y="20" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="80" y="30" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="60" y="60" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="70" y="70" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="80" y="60" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="90" y="70" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="100" y="60" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="60" y="80" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="80" y="80" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="100" y="80" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="70" y="90" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="90" y="90" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="60" y="100" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="80" y="100" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="100" y="100" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="10" y="60" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="30" y="70" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="20" y="80" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="40" y="90" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="10" y="100" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="30" y="100" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="110" y="60" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="130" y="70" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="120" y="80" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="140" y="90" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="110" y="100" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="130" y="100" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="60" y="110" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="80" y="110" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="100" y="110" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="70" y="120" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="90" y="120" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="110" y="120" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="60" y="130" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="80" y="130" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="100" y="130" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="120" y="130" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="70" y="140" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="90" y="140" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="110" y="140" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="130" y="140" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="140" y="110" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="140" y="120" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="140" y="140" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="130" y="130" width="10" height="10" fill="#1a1a2e"/>
+                        <rect x="140" y="130" width="10" height="10" fill="#1a1a2e"/>
+                    </svg>
+                </div>
+            </div>
+            <div id="payAmountDisplay" style="font-size:1.6rem; color:var(--gold-dark); font-weight:700; margin-bottom:8px;"></div>
+            <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:24px;">非遗茶韵 · 非遗保护基金</div>
+            <button onclick="confirmPay()" style="padding:14px 48px; background:linear-gradient(135deg, var(--gold-dark), var(--gold-primary)); color:var(--warm-white); border:none; border-radius:2px; font-size:1rem; letter-spacing:3px; cursor:pointer; transition:all 0.3s;">确认已支付</button>
+            <button onclick="closePayModal()" style="display:block; margin:12px auto 0; background:none; border:none; color:var(--text-muted); font-size:0.85rem; cursor:pointer;">取消支付</button>
+        </div>
+    </div>
+
+    <script>
+        // Toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Amount selection
+        let selectedAmount = 0;
+        function selectAmount(el) {
+            document.querySelectorAll('.amount-option').forEach(opt => opt.classList.remove('active'));
+            el.classList.add('active');
+            selectedAmount = parseInt(el.dataset.amount);
+            document.getElementById('customAmount').value = '';
+        }
+        function clearAmountOptions() {
+            document.querySelectorAll('.amount-option').forEach(opt => opt.classList.remove('active'));
+            selectedAmount = 0;
+        }
+
+        // Check login
+        function checkLogin() {
+            const currentUser = localStorage.getItem('currentUser_mccy') || localStorage.getItem('loginUser');
+            if (!currentUser) {
+                showToast('请先登录后再进行捐赠');
+                setTimeout(() => {
+                    localStorage.setItem('returnUrl_mccy', window.location.href);
+                    window.location.href = 'login_mccy.html';
+                }, 2000);
+                return false;
+            }
+            return JSON.parse(currentUser);
+        }
+
+        // Payment flow
+        let pendingRecord = null;
+
+        function openPayModal(amount) {
+            document.getElementById('payAmountDisplay').textContent = '¥' + amount.toLocaleString();
+            document.getElementById('payModal').style.display = 'flex';
+        }
+        function closePayModal() {
+            document.getElementById('payModal').style.display = 'none';
+            pendingRecord = null;
+        }
+        function confirmPay() {
+            if (!pendingRecord) return;
+            const records = JSON.parse(localStorage.getItem('donations_mccy') || '[]');
+            records.unshift(pendingRecord);
+            localStorage.setItem('donations_mccy', JSON.stringify(records));
+            closePayModal();
+            showToast('感谢您的捐赠 ¥' + pendingRecord.amount + '，爱心已记录！');
+            document.getElementById('donateForm').reset();
+            selectedAmount = 0;
+            document.querySelectorAll('.amount-option').forEach(opt => opt.classList.remove('active'));
+            renderRecords();
+        }
+
+        // Submit form -> open pay modal
+        document.getElementById('donateForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = checkLogin();
+            if (!user) return;
+
+            let amount = selectedAmount;
+            const custom = document.getElementById('customAmount').value;
+            if (custom) amount = parseInt(custom);
+            if (!amount || amount <= 0) {
+                showToast('请选择或输入捐赠金额');
+                return;
+            }
+
+            const phone = document.getElementById('donorPhone').value;
+            if (!/^1[3-9]\d{9}$/.test(phone)) {
+                showToast('请输入有效的11位手机号码');
+                return;
+            }
+
+            pendingRecord = {
+                id: 'DONATE_' + Date.now(),
+                amount: amount,
+                donorName: document.getElementById('donorName').value,
+                phone: phone,
+                email: document.getElementById('donorEmail').value,
+                message: document.getElementById('donorMessage').value,
+                userId: user.phone || user.id || user.username,
+                status: '已完成',
+                createTime: new Date().toLocaleString('zh-CN')
+            };
+
+            openPayModal(amount);
+        });
+
+        // Render records
+        function renderRecords() {
+            const user = JSON.parse(localStorage.getItem('currentUser_mccy') || localStorage.getItem('loginUser') || '{}');
+            const allRecords = JSON.parse(localStorage.getItem('donations_mccy') || '[]');
+            const currentUserId = user.phone || user.id || user.username;
+            const records = allRecords.filter(r => r.userId === currentUserId);
+            const container = document.getElementById('recordsContainer');
+
+            if (records.length === 0) {
+                container.innerHTML = '<div class="record-empty">暂无捐赠记录</div>';
+                return;
+            }
+
+            const total = records.reduce((sum, r) => sum + r.amount, 0);
+            let html = '<div style="text-align:center;margin-bottom:24px;font-family: Noto Serif SC, serif; color: var(--text-muted);">累计捐赠：<span style="color:var(--gold-dark);font-size:1.4rem;font-weight:700;">¥' + total.toLocaleString() + '</span></div>';
+            html += '<table class="record-table"><thead><tr>' +
+                '<th>捐赠金额</th><th>捐赠人</th><th>留言</th><th>状态</th><th>时间</th>' +
+                '</tr></thead><tbody>';
+            records.forEach(r => {
+                html += '<tr>' +
+                    '<td>¥' + r.amount.toLocaleString() + '</td>' +
+                    '<td>' + r.donorName + '</td>' +
+                    '<td>' + (r.message || '-') + '</td>' +
+                    '<td>' + r.status + '</td>' +
+                    '<td>' + r.createTime + '</td>' +
+                    '</tr>';
+            });
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        // Auto refresh records when user comes back from login page
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) {
+                renderRecords();
+            }
+        });
+
+        // Init
+        renderRecords();
+    </script>
+<!-- 浮动用户头像 -->
+<div id="floatAvatar" style="position:fixed;bottom:24px;right:24px;z-index:9999;cursor:pointer;transition:transform 0.3s ease,box-shadow 0.3s ease;display:flex;align-items:center;gap:8px;" onclick="location.href='tea-space.html'" title="我的茶空间"></div>
+<style>
+#floatAvatar:hover{transform:scale(1.08);box-shadow:0 4px 16px rgba(0,0,0,0.25);}
+</style>
+<script>
+(function(){
+  var el=document.getElementById('floatAvatar');
+  if(!el)return;
+  var loginUser=localStorage.getItem('loginUser');
+  if(loginUser){
+    try{
+      var user=JSON.parse(loginUser);
+      var username=user.username||'用户';
+      var firstChar=username.charAt(0);
+      var avatarData=localStorage.getItem('teaSpace_avatar');
+      if(avatarData){
+        el.innerHTML='<img src="'+avatarData+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.4);box-shadow:0 2px 8px rgba(0,0,0,0.2);" alt="头像"><span style="background:rgba(58,79,95,0.9);color:#f0e8d8;padding:4px 12px;border-radius:12px;font-size:12px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.15);">'+username+'</span>';
+      }else{
+        el.innerHTML='<div style="width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7a8a7a,#4a5f4a);display:flex;align-items:center;justify-content:center;font-size:18px;color:#f0e8d8;border:2px solid rgba(255,255,255,0.3);box-shadow:0 2px 8px rgba(0,0,0,0.2);">'+firstChar+'</div><span style="background:rgba(58,79,95,0.9);color:#f0e8d8;padding:4px 12px;border-radius:12px;font-size:12px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.15);">'+username+'</span>';
+      }
+    }catch(e){el.style.display='none';}
+  }else{
+    el.innerHTML='<a href="login_mccy.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;background:rgba(58,79,95,0.9);color:#f0e8d8;padding:8px 16px;border-radius:20px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,0.2);white-space:nowrap;">登录</a>';
+  }
+})();
+</script>
+</body>
+</html>

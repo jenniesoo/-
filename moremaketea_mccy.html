@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国六大茶系 | 传统制茶工艺科普</title>
+    <!-- 引入图标字体 -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* 色彩系统 */
+            --apple-bg: #d9f3e4;
+            --apple-text: #1d1d1f;
+            --apple-gray: #6e6e73;
+            --apple-light: #f0f0f2;
+            --apple-blue: #2a998c;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(0, 0, 0, 0.08);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.16);
+            --radius-sm: 12px;
+            --radius-md: 18px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--apple-bg);
+            color: var(--apple-text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* 容器通用样式 */
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 滚动渐入动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== 导航栏 - 固定顶部 玻璃质感 ========== */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 64px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 999;
+        }
+
+        .nav-inner {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-left-group {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            background: var(--apple-blue);
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .nav-back-home:hover {
+            background: #20746a;
+            transform: translateY(-2px);
+        }
+
+        .nav-logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--apple-text);
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-menu a {
+            color: var(--apple-gray);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--apple-blue);
+        }
+
+        /* 移动端导航隐藏 */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .nav-back-home span {
+                display: none;
+            }
+        }
+
+        /* ========== 顶部全屏横幅 视差效果 ========== */
+        .hero-banner {
+            margin-top: 64px;
+            width: 94%;
+            max-width: 1240px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 100vh;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow-md);
+        }
+
+        .banner-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.05);
+            transition: transform 6s ease;
+        }
+
+        .hero-banner:hover .banner-img {
+            transform: scale(1.1);
+        }
+
+        .banner-content {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            padding: 60px 48px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: #fff;
+        }
+
+        .banner-content h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 600;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .banner-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-bottom: 32px;
+        }
+
+        /* 液态玻璃按钮 通用样式 */
+        .glass-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: var(--radius-full);
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            color: var(--apple-text);
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .glass-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .glass-btn.primary {
+            background: var(--apple-blue);
+            color: #fff;
+            border: none;
+        }
+
+        .glass-btn.primary:hover {
+            background: #20746a;
+        }
+
+        /* ========== 通用区块标题 ========== */
+        .section-heading {
+            text-align: center;
+            margin: 80px 0 48px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: var(--apple-gray);
+            font-size: 1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ========== 八大基础制茶工序 ========== */
+        .process-wrap {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            margin-bottom: 100px;
+        }
+
+        .process-card {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            padding: 28px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.35s ease;
+        }
+
+        .process-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .process-img {
+            width: 260px;
+            height: 180px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            flex-shrink: 0;
+            transition: transform 0.4s ease;
+        }
+
+        .process-card:hover .process-img {
+            transform: scale(1.03);
+        }
+
+        .process-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--apple-blue);
+            color: #fff;
+            font-weight: 600;
+            margin-right: 12px;
+        }
+
+        .process-text h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .process-text p {
+            color: var(--apple-gray);
+            font-size: 0.98rem;
+            line-height: 1.8;
+        }
+
+        /* ========== 六大茶系卡片 可展开交互 ========== */
+        .tea-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+            margin-bottom: 100px;
+        }
+
+        .tea-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.35s ease;
+        }
+
+        .tea-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .tea-top-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .tea-card:hover .tea-top-img {
+            transform: scale(1.02);
+        }
+
+        .tea-header {
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .tea-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .tea-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--apple-gray);
+            transition: all 0.3s ease;
+        }
+
+        .tea-header:hover .tea-toggle {
+            background: var(--apple-blue);
+            color: #fff;
+        }
+
+        /* 展开内容区域 */
+        .tea-content {
+            padding: 0 32px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.7s cubic-bezier(0, 1, 0, 1), padding 0.7s ease;
+        }
+
+        .tea-content.active {
+            padding: 0 32px 32px;
+            max-height: 4000px;
+            transition: max-height 0.7s ease-in-out;
+        }
+
+        .tea-desc {
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+            border-bottom: 1px dashed var(--glass-border);
+            color: var(--apple-gray);
+            font-size: 1.05rem;
+        }
+
+        .tea-step {
+            display: flex;
+            gap: 16px;
+            padding: 18px;
+            border-radius: var(--radius-sm);
+            background: rgba(0, 0, 0, 0.02);
+            margin-bottom: 16px;
+            transition: background 0.3s ease;
+        }
+
+        .tea-step:hover {
+            background: rgba(0, 0, 0, 0.04);
+        }
+
+        .step-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--apple-blue);
+            color: #fff;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .step-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .step-info p {
+            color: var(--apple-gray);
+            font-size: 0.96rem;
+        }
+
+        /* ========== 对比表格板块 ========== */
+        .table-block {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 100px;
+        }
+        .table-wrap {
+            overflow-x: auto;
+        }
+        .tea-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            min-width: 680px;
+        }
+
+        .tea-table th,
+        .tea-table td {
+            padding: 18px 12px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            font-size: 0.98rem;
+        }
+
+        .tea-table th {
+            background: rgba(0, 113, 227, 0.08);
+            font-weight: 600;
+        }
+
+        .tea-table td {
+            color: var(--apple-gray);
+        }
+
+        .tea-table tr:hover td {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        /* ========== 回到顶部 悬浮玻璃按钮 ========== */
+        .back-top {
+            position: fixed;
+            right: 28px;
+            bottom: 28px;
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .back-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ========== 页脚 ========== */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--apple-gray);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* ========== 移动端适配 ========== */
+        @media (max-width: 900px) {
+            .process-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .process-img {
+                width: 100%;
+                height: 220px;
+            }
+            .hero-banner {
+                height: 50vh;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .banner-content {
+                padding: 40px 24px;
+            }
+            .tea-top-img {
+                height: 200px;
+            }
+            .tea-header {
+                padding: 18px 20px;
+            }
+            .tea-content.active {
+                padding: 0 20px 24px;
+            }
+            .tea-table th, .tea-table td {
+                padding: 10px 4px;
+                font-size: 0.82rem;
+            }
+            .back-top {
+                right: 16px;
+                bottom: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部固定导航栏 -->
+    <nav class="nav-bar">
+        <div class="container nav-inner">
+            <!-- 左侧：返回首页 + 标题 -->
+            <div class="nav-left-group">
+                <a href="index_mccy.html" class="nav-back-home">
+                    <i class="fa-solid fa-house"></i>
+                    <span>返回首页</span>
+                </a>
+                <a href="#" class="nav-logo">中国六大茶系</a>
+            </div>
+            <div class="nav-menu">
+                <a href="#process">八大工序</a>
+                <a href="#tealist">六大茶类</a>
+                <a href="#compare">工艺对比</a>
+            </div>
+        </div>
+    <div id="navAvatar" style="margin-left:auto; display:flex; align-items:center; gap:6px; cursor:pointer; font-size:13px; color:inherit; text-decoration:none;" onclick="location.href='tea-space.html'" title="我的茶空间"></div>
+    </nav>
+
+    <!-- 顶部全屏横幅 -->
+    <section class="hero-banner" id="home">
+        <a href="howtomaketea_mccy.html"><img class="banner-img" src="image/quanjing.png" alt="体验制茶工艺"></a>
+        <div class="banner-content">
+            <h1>中国六大茶系 · 千年制茶工艺</h1>
+            <p>绿茶、白茶、黄茶、青茶、红茶、黑茶，详解八大基础工序与各类茶品特色制作流程</p>
+            <a href="howtomaketea_mccy.html" class="glass-btn primary">
+                体验
+            </a>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- 八大通用基础制茶工序 -->
+        <section id="process" class="fade-in">
+            <div class="section-heading">
+                <h2>茶叶通用八大基础制茶工序</h2>
+                <p>所有茶类制作的核心基础流程，不同茶类在此之上延伸专属工艺，造就风味差异</p>
+            </div>
+
+            <div class="process-wrap">
+                <!-- 1 采摘 -->
+                <div class="process-card">
+                    <img class="process-img" src="image/caizhai.PNG" alt="茶叶采摘">
+                    <div class="process-text">
+                        <h3><span class="process-num">1</span> 采摘</h3>
+                        <p>制茶的第一步是采摘茶叶，通常选择嫩芽或叶片作为原料。采摘时间以中午12时至下午3时为佳，采摘方式可为手工或机械。手工采茶时，用食指和拇指夹住叶梗中部，将茶叶摘断，常见采摘标准有“一芽一叶”、“一芽二叶”等。</p>
+                    </div>
+                </div>
+                <!-- 2 萎凋 -->
+                <div class="process-card">
+                    <img class="process-img" src="image/weidiao.PNG" alt="茶叶萎凋">
+                    <div class="process-text">
+                        <h3><span class="process-num">2</span> 萎凋</h3>
+                        <p>萎凋是使茶叶失去部分水分、叶质柔软、便于后续加工的步骤。可分为日光萎凋和室内萎凋：日光萎凋将茶叶摊晒失水，散去青草气；室内萎凋静置搅拌，轻微破损叶缘，为发酵打下基础。</p>
+                    </div>
+                </div>
+                <!-- 3 杀青 -->
+                <div class="process-card">
+                    <img class="process-img" src="image/shaqing.PNG" alt="茶叶杀青">
+                    <div class="process-text">
+                        <h3><span class="process-num">3</span> 杀青</h3>
+                        <p>杀青是通过高温破坏茶叶中的酶活性，停止发酵并固定茶叶色香味。方法包括炒青、烘青、蒸青等。绿茶通常直接杀青，而红茶则不杀青，让茶叶持续自然发酵。</p>
+                    </div>
+                </div>
+                <!-- 4 揉捻 -->
+                <div class="process-card">
+                    <img class="process-img" src="image/rounian.PNG" alt="茶叶揉捻">
+                    <div class="process-text">
+                        <h3><span class="process-num">4</span> 揉捻</h3>
+                        <p>揉捻是将茶叶细胞揉破，使茶汁易于浸出，同时塑造茶叶外形。可手工或机械操作，揉捻程度根据茶类不同而调整，轻揉、中揉、重揉对应不同茶品风格。</p>
+                    </div>
+                </div>
+                <!-- 5 发酵 -->
+                <div class="process-card">
+                    <img class="process-img" src="image/fajiao.PNG" alt="茶叶发酵">
+                    <div class="process-text">
+                        <h3><span class="process-num">5</span> 发酵</h3>
+                        <p>发酵是茶叶与空气接触发生氧化反应的过程，直接决定茶类风格。红茶为完全发酵，乌龙茶属于半发酵，黄茶、白茶轻微发酵，黑茶则采用后期渥堆微生物发酵。</p>
+                    </div>
+                </div>
+                <!-- 6 干燥 -->
+                <div class="process-card">
+                    <img class="process-img" src="image/ganzao.PNG" alt="茶叶干燥">
+                    <div class="process-text">
+                        <h3><span class="process-num">6</span> 干燥</h3>
+                        <p>干燥将茶叶水分降至3%~5%，延长保存时间。主流方式分为炒干、烘干、晒干。部分高端茶品还会搭配炭焙工艺，进一步提升香气与口感。</p>
+                    </div>
+                </div>
+                <!-- 7 特殊工艺 -->
+                <div class="process-card">
+                    <img class="process-img" src="image/teshugongyi.PNG" alt="茶叶特色工艺">
+                    <div class="process-text">
+                        <h3><span class="process-num">7</span> 特殊工艺</h3>
+                        <p>黄茶核心为闷黄，黑茶主打渥堆发酵，乌龙茶独有晒青、做青工序。专属工艺是区分六大茶类、塑造独特风味的关键所在。</p>
+                    </div>
+                </div>
+                <!-- 8 成品整理 -->
+                <div class="process-card">
+                    <img class="process-img" src="image/chenpin.PNG" alt="茶叶成品整理">
+                    <div class="process-text">
+                        <h3><span class="process-num">8</span> 成品整理</h3>
+                        <p>最后通过团揉、紧压、筛分等方式规整形态，制成散茶、茶饼、茶砖等成品。现代智能设备大幅提升制茶效率与茶叶品质稳定性。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 六大茶系细分制茶详解 -->
+        <section id="tealist" class="fade-in">
+            <div class="section-heading">
+                <h2>六大茶类细分特色制茶详解</h2>
+                <p>点击卡片展开查看每一类茶叶专属制作流程、工艺特点与代表名茶</p>
+            </div>
+
+            <div class="tea-list">
+                <!-- 绿茶 -->
+                <div class="tea-card">
+                    <img class="tea-top-img" src="image/绿茶图片.PNG" alt="绿茶" id="green-tea">
+                    <div class="tea-header" onclick="toggleTea(this)" >
+                        <div class="tea-title">一、绿茶（不发酵茶 · 发酵度 0%）</div>
+                        <div class="tea-toggle"><i class="fa-solid fa-plus"></i></div>
+                    </div>
+                    <div class="tea-content">
+                        <div class="tea-desc">
+                            <strong>茶类特点：</strong>杀青钝化氧化酶，完全保留茶叶天然翠绿，鲜爽清香；代表名茶：西湖龙井、洞庭碧螺春、信阳毛尖、黄山毛峰。
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">1</div>
+                            <div class="step-info">
+                                <h4>采摘鲜叶</h4>
+                                <p>优选单芽、一芽一叶、一芽二叶嫩梢，晴天清晨采摘，杜绝雨水叶、带露水叶片，保证鲜叶纯净度。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">2</div>
+                            <div class="step-info">
+                                <h4>摊放萎凋</h4>
+                                <p>竹匾薄摊4-12小时，散失表层水分，挥发青草腥气，让茶多酚、氨基酸适度转化，提升鲜爽度。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">3</div>
+                            <div class="step-info">
+                                <h4>高温杀青（核心工序）</h4>
+                                <p>铁锅炒青/滚筒蒸青，200℃以上高温快速灭活氧化酶，终止茶叶发酵，锁住天然绿色。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">4</div>
+                            <div class="step-info">
+                                <h4>揉捻塑形</h4>
+                                <p>轻重揉结合，揉搓破坏叶细胞壁，溢出茶汁，塑造紧细条索，提高茶汤浓度与耐泡度。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">5</div>
+                            <div class="step-info">
+                                <h4>烘干锁香</h4>
+                                <p>烘笼烘干、炒干或日光晒干，含水率降至5%以内，定型封存香气，长期储存不变质。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 白茶 -->
+                <div class="tea-card">
+                    <img class="tea-top-img" src="image/白茶图片.PNG" alt="白茶" id="white-tea">
+                    <div class="tea-header" onclick="toggleTea(this)">
+                        <div class="tea-title">二、白茶（微发酵茶 · 发酵度 5%-10%）</div>
+                        <div class="tea-toggle"><i class="fa-solid fa-plus"></i></div>
+                    </div>
+                    <div class="tea-content">
+                        <div class="tea-desc">
+                            <strong>茶类特点：</strong>不炒不揉，依靠自然萎凋轻微发酵，毫香蜜韵；代表名茶：白毫银针、白牡丹、贡眉、寿眉。
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">1</div>
+                            <div class="step-info">
+                                <h4>精细采叶</h4>
+                                <p>银针只采单芽，白牡丹一芽一二叶，要求芽头布满白毫，高温、雨天不采摘。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">2</div>
+                            <div class="step-info">
+                                <h4>自然萎凋（核心工艺）</h4>
+                                <p>竹席薄摊于通风凉棚，静置30-72小时，依靠自然光和风缓慢失水，自发轻微发酵。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">3</div>
+                            <div class="step-info">
+                                <h4>轻度揉捻（可选）</h4>
+                                <p>银针无揉捻；寿眉轻微轻揉，轻微析出内含物质，转化柔和果香。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">4</div>
+                            <div class="step-info">
+                                <h4>低温文火干燥</h4>
+                                <p>40-60℃低温慢烘，完整保留白色茶毫，锁住天然毫香。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">5</div>
+                            <div class="step-info">
+                                <h4>长期陈化存放</h4>
+                                <p>白茶具备越存越香特性，干茶密封干燥存放，逐年转化枣香、药香、陈香。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 黄茶 -->
+                <div class="tea-card">
+                    <img class="tea-top-img" src="image/黄茶图片.PNG" alt="黄茶" id="yellow-tea">
+                    <div class="tea-header" onclick="toggleTea(this)">
+                        <div class="tea-title">三、黄茶（轻发酵茶 · 发酵度 10%-20%）</div>
+                        <div class="tea-toggle"><i class="fa-solid fa-plus"></i></div>
+                    </div>
+                    <div class="tea-content">
+                        <div class="tea-desc">
+                            <strong>茶类特点：</strong>独有闷黄工序，湿热作用叶片变黄，滋味醇和无青涩；代表名茶：君山银针、霍山黄芽、蒙顶黄芽。
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">1</div>
+                            <div class="step-info">
+                                <h4>细嫩芽叶采摘</h4>
+                                <p>选用饱满单芽、一芽一叶优质嫩芽，原料细嫩度高于多数茶叶。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">2</div>
+                            <div class="step-info">
+                                <h4>摊放散失水汽</h4>
+                                <p>短时间薄摊，散去表面浮水，弱化尖锐青草气。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">3</div>
+                            <div class="step-info">
+                                <h4>杀青定型</h4>
+                                <p>中小火杀青，力度轻柔，保留叶片完整度，初步锁住内质。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">4</div>
+                            <div class="step-info">
+                                <h4>轻揉整形</h4>
+                                <p>轻揉避免破碎芽叶，轻微破坏细胞壁，为闷黄转化做铺垫。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">5</div>
+                            <div class="step-info">
+                                <h4>闷黄（标志性核心工序）</h4>
+                                <p>茶叶堆积盖湿布保温，静置数小时至两日，湿热氧化让叶片由绿转金黄，去除苦涩。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">6</div>
+                            <div class="step-info">
+                                <h4>烘干终止发酵</h4>
+                                <p>分两次烘干，稳定金黄色泽，停止闷黄氧化反应。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 青茶/乌龙茶 -->
+                <div class="tea-card">
+                    <img class="tea-top-img" src="image/青茶图片.PNG" alt="青茶" id="qing-tea">
+                    <div class="tea-header" onclick="toggleTea(this)">
+                        <div class="tea-title">四、青茶（乌龙茶 · 半发酵茶 30%-70%）</div>
+                        <div class="tea-toggle"><i class="fa-solid fa-plus"></i></div>
+                    </div>
+                    <div class="tea-content">
+                        <div class="tea-desc">
+                            <strong>茶类特点：</strong>做青控制半发酵，绿叶红镶边，花香高扬；代表名茶：铁观音、大红袍、凤凰单丛、冻顶乌龙。
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">1</div>
+                            <div class="step-info">
+                                <h4>开面采成熟叶片</h4>
+                                <p>采摘一芽二三叶，顶叶半张开成熟叶片，内含芳香物质丰富，香气基底充足。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">2</div>
+                            <div class="step-info">
+                                <h4>晒青+凉青萎凋</h4>
+                                <p>短时日光晒青失水，再移入阴凉处回软，让叶片柔韧，方便摇青摩擦。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">3</div>
+                            <div class="step-info">
+                                <h4>摇青静置循环（做青核心）</h4>
+                                <p>摇青摩擦叶缘破损氧化，静置恢复水分，循环3-5轮；叶缘变红、叶心青绿，形成独特花香。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">4</div>
+                            <div class="step-info">
+                                <h4>杀青锁香停发酵</h4>
+                                <p>高温杀青快速中止叶缘氧化，牢牢锁住花果香气。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">5</div>
+                            <div class="step-info">
+                                <h4>重压揉捻成型</h4>
+                                <p>球形茶重揉成团，岩茶揉成紧结条索，塑造茶叶外形。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">6</div>
+                            <div class="step-info">
+                                <h4>多次文火烘焙</h4>
+                                <p>分段慢烤，去除青杂味，激发焦糖香、岩韵、奶香。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 红茶 -->
+                <div class="tea-card">
+                    <img class="tea-top-img" src="image/红茶图片.PNG" alt="红茶" id="red-tea">
+                    <div class="tea-header" onclick="toggleTea(this)">
+                        <div class="tea-title">五、红茶（全发酵茶 · 发酵度 80%-100%）</div>
+                        <div class="tea-toggle"><i class="fa-solid fa-plus"></i></div>
+                    </div>
+                    <div class="tea-content">
+                        <div class="tea-desc">
+                            <strong>茶类特点：</strong>茶多酚完全氧化，红汤红叶，甜润蜜香；代表名茶：正山小种、金骏眉、祁门红茶、滇红。
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">1</div>
+                            <div class="step-info">
+                                <h4>优质芽叶采摘</h4>
+                                <p>高端红茶选用单芽、一芽一叶，普通红茶一芽二叶，保证甜度基础。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">2</div>
+                            <div class="step-info">
+                                <h4>热风萎凋</h4>
+                                <p>热风设备或日光萎凋，失水变软，降低青草刺激感。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">3</div>
+                            <div class="step-info">
+                                <h4>揉捻/揉切</h4>
+                                <p>充分揉捻撕裂叶片细胞，茶汁大量溢出；红碎茶采用揉切工艺，加快氧化速度。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">4</div>
+                            <div class="step-info">
+                                <h4>全发酵（核心工序）</h4>
+                                <p>温度22-28℃、高湿度环境堆放2-6小时，茶多酚彻底氧化转化茶红素、茶黄素，形成红茶甜香。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">5</div>
+                            <div class="step-info">
+                                <h4>高温烘干定型</h4>
+                                <p>100℃以上烘干终止发酵，锁住蜜香，降低水分长期存放。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 黑茶 -->
+                <div class="tea-card">
+                    <img class="tea-top-img" src="image/黑茶图片.PNG" alt="黑茶" id="black-tea">
+                    <div class="tea-header" onclick="toggleTea(this)">
+                        <div class="tea-title">六、黑茶（后发酵茶 · 微生物渥堆发酵）</div>
+                        <div class="tea-toggle"><i class="fa-solid fa-plus"></i></div>
+                    </div>
+                    <div class="tea-content">
+                        <div class="tea-desc">
+                            <strong>茶类特点：</strong>杀青揉捻后渥堆微生物后发酵，醇厚陈滑；代表名茶：普洱熟茶、安化黑茶、六堡茶、茯砖。
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">1</div>
+                            <div class="step-info">
+                                <h4>粗老成熟鲜叶采摘</h4>
+                                <p>多用一芽四五叶粗老叶片，粗纤维含量高，耐长期微生物转化。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">2</div>
+                            <div class="step-info">
+                                <h4>大锅高温杀青</h4>
+                                <p>猛火杀青钝化内源酶，先停止茶叶自身酶促氧化。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">3</div>
+                            <div class="step-info">
+                                <h4>初揉褶皱成型</h4>
+                                <p>强力揉捻让叶片褶皱，增大渥堆时与微生物接触面积。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">4</div>
+                            <div class="step-info">
+                                <h4>渥堆发酵（黑茶灵魂工序）</h4>
+                                <p>洒水加湿堆成巨型茶堆，盖麻布保温保湿，微生物发酵数十天，茶汤转褐、口感顺滑醇厚。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">5</div>
+                            <div class="step-info">
+                                <h4>解块复揉</h4>
+                                <p>渥堆茶叶结块，打散后再次揉捻，统一条索形态。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">6</div>
+                            <div class="step-info">
+                                <h4>日晒干燥散茶</h4>
+                                <p>自然日晒烘干，制成散装黑茶，散发渥堆杂味。</p>
+                            </div>
+                        </div>
+                        <div class="tea-step">
+                            <div class="step-icon">7</div>
+                            <div class="step-info">
+                                <h4>蒸压成型（可选）</h4>
+                                <p>蒸汽回软茶叶，模具压制成茶饼、茶砖、茶坨，紧压存放持续缓慢陈化。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 六大茶类工艺对比表格 -->
+        <section id="compare" class="fade-in table-block">
+            <div class="section-heading">
+                <h2>六大茶类工艺核心对比总表</h2>
+                <p>快速区分各类茶叶发酵程度、核心工艺、色泽与代表名茶</p>
+            </div>
+            <div class="table-wrap">
+                <table class="tea-table">
+                    <thead>
+                        <tr>
+                            <th>茶类</th>
+                            <th>发酵类型</th>
+                            <th>核心独有工序</th>
+                            <th>干茶色泽</th>
+                            <th>代表名茶</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>绿茶</td>
+                            <td>不发酵 0%</td>
+                            <td>杀青</td>
+                            <td>翠绿、黄绿</td>
+                            <td>龙井、碧螺春</td>
+                        </tr>
+                        <tr>
+                            <td>白茶</td>
+                            <td>微发酵 5%-10%</td>
+                            <td>长时间自然萎凋</td>
+                            <td>银白、灰绿</td>
+                            <td>白毫银针、寿眉</td>
+                        </tr>
+                        <tr>
+                            <td>黄茶</td>
+                            <td>轻发酵 10%-20%</td>
+                            <td>闷黄</td>
+                            <td>金黄、黄褐</td>
+                            <td>君山银针、霍山黄芽</td>
+                        </tr>
+                        <tr>
+                            <td>青茶(乌龙)</td>
+                            <td>半发酵 30%-70%</td>
+                            <td>摇青做青</td>
+                            <td>青褐、乌润</td>
+                            <td>大红袍、铁观音</td>
+                        </tr>
+                        <tr>
+                            <td>红茶</td>
+                            <td>全发酵 80%-100%</td>
+                            <td>渥红发酵</td>
+                            <td>乌红、金褐</td>
+                            <td>金骏眉、祁红</td>
+                        </tr>
+                        <tr>
+                            <td>黑茶</td>
+                            <td>微生物后发酵</td>
+                            <td>渥堆</td>
+                            <td>黑褐、油亮</td>
+                            <td>普洱熟茶、六堡茶</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- 回到顶部 悬浮玻璃按钮 -->
+    <div class="back-top">
+        <a href="#" class="glass-btn primary">
+            <i class="fa-solid fa-arrow-up"></i> 回到顶部
+        </a>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>中国六大茶系 · 传统制茶工艺科普 | 苹果风交互网页设计</p>
+    </footer>
+
+    <script>
+        // 1. 茶类卡片 展开/收起 交互
+        function toggleTea(el) {
+            const content = el.nextElementSibling;
+            const icon = el.querySelector(".tea-toggle i");
+            content.classList.toggle("active");
+            if (content.classList.contains("active")) {
+                icon.classList.remove("fa-plus");
+                icon.classList.add("fa-minus");
+            } else {
+                icon.classList.remove("fa-minus");
+                icon.classList.add("fa-plus");
+            }
+        }
+
+        // 2. 滚动渐入动画
+        const fadeElements = document.querySelectorAll(".fade-in");
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(item => {
+                if (item.isIntersecting) {
+                    item.target.classList.add("active");
+                }
+            });
+        }, { threshold: 0.15 });
+
+        fadeElements.forEach(el => observer.observe(el));
+
+        // 3. 回到顶部按钮 显示/隐藏
+        const backTop = document.querySelector(".back-top");
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 600) {
+                backTop.classList.add("show");
+            } else {
+                backTop.classList.remove("show");
+            }
+        });
+    </script>
+<script>
+(function(){
+  var el=document.getElementById('navAvatar');
+  if(!el)return;
+  var loginUser=localStorage.getItem('loginUser');
+  if(loginUser){
+    try{
+      var user=JSON.parse(loginUser);
+      var username=user.username||'用户';
+      var firstChar=username.charAt(0);
+      var avatarData=localStorage.getItem('teaSpace_avatar');
+      if(avatarData){
+        el.innerHTML='<img src="'+avatarData+'" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.3);" alt="头像"><span style="white-space:nowrap;">'+username+'</span>';
+      }else{
+        el.innerHTML='<div style="width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7a8a7a,#4a5f4a);display:flex;align-items:center;justify-content:center;font-size:14px;color:#f0e8d8;border:2px solid rgba(255,255,255,0.2);">'+firstChar+'</div><span style="white-space:nowrap;">'+username+'</span>';
+      }
+    }catch(e){el.innerHTML='';}
+  }else{
+    el.innerHTML='<a href="login_mccy.html" style="color:inherit;text-decoration:none;white-space:nowrap;font-size:13px;">登录</a>';
+  }
+})();
+</script>
+
+</body>
+</html>

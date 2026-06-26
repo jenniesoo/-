@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>节气茶笺 — 茶韵·非遗</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 节气主题色变量 - 由JS动态更新 */
+        :root {
+            --term-primary: #00897B;
+            --term-primary-dark: #00695C;
+            --term-primary-light: #4DB6AC;
+            --term-bg: #f8faf5;
+            --term-bg-dark: #f0f4ec;
+            --term-ink: #3a4a3e;
+            --term-muted: #8a9a8e;
+            --term-season-emoji: '\9728';
+        }
+
+        body {
+            background-color: var(--term-bg);
+            color: var(--term-ink);
+        }
+
+        /* 导航栏 */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: var(--nav-height);
+            background: rgba(245,240,235,0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--rule);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+        .nav.scrolled { box-shadow: var(--shadow); }
+        .nav-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo {
+            font-family: var(--font-title);
+            font-size: 1.35rem;
+            color: var(--ink-black);
+            letter-spacing: 0.1em;
+        }
+        .nav-logo span { color: var(--amber); }
+        .nav-links { display: flex; gap: 0.25rem; align-items: center; }
+        .nav-links a {
+            font-size: 0.85rem;
+            color: var(--ink-black);
+            padding: 0.5rem 0.85rem;
+            border-radius: 4px;
+            transition: var(--transition);
+            letter-spacing: 0.05em;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--amber);
+            background: rgba(95,158,138,0.1);
+        }
+        .nav-hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+        .nav-hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--ink-black);
+            margin: 5px 0;
+            transition: var(--transition);
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-hamburger { display: block; }
+        }
+
+        /* 页面头部 */
+        .page-header {
+            padding-top: calc(var(--nav-height) + 3rem);
+            padding-bottom: 2rem;
+            text-align: center;
+            background: var(--term-bg-dark);
+            border-bottom: 1px solid var(--rule);
+            transition: background 0.6s ease;
+        }
+        .page-header h1 {
+            font-family: var(--font-title);
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: var(--term-primary-dark);
+            margin-bottom: 0.5rem;
+            transition: color 0.6s ease;
+        }
+        .page-header p {
+            color: var(--term-muted);
+            font-size: 0.95rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+        .breadcrumb a { color: var(--muted); }
+        .breadcrumb a:hover { color: var(--amber); }
+
+        /* 当前节气展示卡 */
+        .solar-term-card {
+            background: linear-gradient(135deg, var(--term-bg-dark), rgba(255,255,255,0.8));
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 3rem;
+            border: 1px solid var(--rule);
+            transition: all 0.6s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .solar-term-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, var(--term-primary-light) 0%, transparent 70%);
+            opacity: 0.15;
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+            transition: all 0.6s ease;
+        }
+        .term-info { flex: 1; min-width: 280px; position: relative; z-index: 1; }
+        .term-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: var(--term-primary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            transition: color 0.6s ease;
+        }
+        .term-name {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            color: var(--term-ink);
+            margin-bottom: 0.75rem;
+        }
+        .term-desc {
+            font-size: 0.95rem;
+            color: var(--term-ink);
+            line-height: 1.8;
+            margin-bottom: 1.25rem;
+        }
+        .term-meta {
+            font-size: 0.82rem;
+            color: var(--term-muted);
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .term-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .term-visual {
+            flex: 0 0 200px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .term-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--term-primary), var(--term-primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            transition: all 0.6s ease;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+        }
+        .term-circle-text {
+            color: #fff;
+            text-align: center;
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            line-height: 1.2;
+        }
+        .term-season-tag {
+            font-size: 0.82rem;
+            color: var(--term-muted);
+            margin-top: 1rem;
+        }
+
+        /* 实时时间显示 */
+        .live-time {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.7);
+            border: 1px solid var(--rule);
+            border-radius: 20px;
+            padding: 0.35rem 1rem;
+            font-size: 0.82rem;
+            color: var(--term-muted);
+            font-variant-numeric: tabular-nums;
+        }
+        .live-time .dot {
+            width: 6px; height: 6px;
+            background: var(--term-primary);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        /* 茶笺生成按钮 */
+        .btn-term {
+            background: linear-gradient(135deg, var(--term-primary), var(--term-primary-dark));
+            border: none;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        .btn-term:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        /* 茶笺弹窗 */
+        .tea-note-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .tea-note-modal.active { display: flex; }
+        .tea-note-content {
+            background: var(--paper-white);
+            border-radius: var(--radius-lg);
+            max-width: 420px;
+            width: 100%;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            border: 1px solid var(--rule);
+            box-shadow: var(--shadow-lg);
+        }
+        .tea-note-close {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--muted);
+            cursor: pointer;
+        }
+        .tea-note-stamp {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--term-primary), var(--term-primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: #fff;
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+        .tea-note-title {
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            color: var(--ink-black);
+            margin-bottom: 0.5rem;
+        }
+        .tea-note-date {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-bottom: 1.25rem;
+        }
+        .tea-note-body {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            text-align: left;
+            padding: 1rem;
+            background: var(--paper-dark);
+            border-radius: var(--radius);
+        }
+        .tea-note-body p { margin-bottom: 0.5rem; }
+        .tea-note-body strong { color: var(--term-primary-dark); }
+
+        /* 推荐茶品 */
+        .tea-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        @media (max-width: 768px) {
+            .tea-grid { grid-template-columns: 1fr; }
+            .term-visual { flex: 1 1 100%; }
+        }
+        .tea-card-visual {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.6s ease;
+        }
+        .tea-card-visual-inner {
+            text-align: center;
+            color: rgba(255,255,255,0.95);
+        }
+        .tea-card-visual-inner .emoji { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .tea-card-visual-inner .name {
+            font-family: var(--font-title);
+            font-size: 1.1rem;
+        }
+
+        /* 四季指南 */
+        .season-guide-item {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            transition: all 0.3s ease;
+        }
+        .season-guide-item:hover {
+            background: var(--paper-white);
+            box-shadow: var(--shadow);
+            transform: translateY(-4px);
+        }
+        .season-emoji { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .season-name {
+            font-family: var(--font-title);
+            font-size: 1rem;
+            color: var(--ink-black);
+            margin-bottom: 0.25rem;
+        }
+        .season-tip {
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        /* 页脚 */
+        .footer {
+            background: var(--ink-black);
+            color: rgba(245,240,235,0.7);
+            padding: 3rem 0 1.5rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        .footer-brand {
+            font-family: var(--font-title);
+            font-size: 1.2rem;
+            color: var(--paper-white);
+            margin-bottom: 0.75rem;
+        }
+        .footer-brand span { color: var(--amber); }
+        .footer h4 {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            color: var(--paper-white);
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.1em;
+        }
+        .footer ul li { margin-bottom: 0.4rem; }
+        .footer ul a {
+            font-size: 0.82rem;
+            color: rgba(245,240,235,0.6);
+        }
+        .footer ul a:hover { color: var(--amber); }
+        .footer-bottom {
+            border-top: 1px solid rgba(245,240,235,0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.78rem;
+            color: rgba(245,240,235,0.4);
+        }
+    </style>
+</head>
+
+<body>
+
+    
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="./index_mccy.html">首页</a>
+                <span>/</span>
+                <span>节气茶笺</span>
+            </div>
+            <h1>节气茶笺</h1>
+            <p>顺应天时，以茶养生 · 实时更新的节气茶饮指南</p>
+        </div>
+    <div id="navAvatar" style="margin-left:auto; display:flex; align-items:center; gap:6px; cursor:pointer; font-size:13px; color:inherit; text-decoration:none;" onclick="location.href='tea-space.html'" title="我的茶空间"></div>
+    </header>
+
+    <!-- Current Solar Term -->
+    <section class="section">
+        <div class="container">
+            <div class="solar-term-card reveal" id="solarTermCard">
+                <div class="term-info">
+                    <div class="term-label" id="termLabel">当前节气</div>
+                    <h2 class="term-name" id="termName">--</h2>
+                    <p class="term-desc" id="termDesc">正在计算节气信息...</p>
+                    <div class="term-meta">
+                        <span id="termDateRange">📅 --</span>
+                        <span id="termWeather">🌤 --</span>
+                        <span class="live-time" id="liveTime">
+                            <span class="dot"></span>
+                            <span id="timeText">--</span>
+                        </span>
+                    </div>
+                    <button class="btn btn-term" id="btnTeaNote">获取今日茶笺</button>
+                </div>
+                <div class="term-visual">
+                    <div class="term-circle" id="termCircle">
+                        <div class="term-circle-text" id="termCircleText">--</div>
+                    </div>
+                    <p class="term-season-tag" id="termSeasonTag">--</p>
+                </div>
+            </div>
+
+            <!-- Recommended Teas -->
+            <h2 class="section-title" id="recommendTitle">时令茶荐</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle" id="recommendSubtitle">顺应节气，饮一杯应时之茶</p>
+
+            <div class="tea-grid reveal" id="teaGrid">
+                <!-- JS动态填充 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Seasonal Tips -->
+    <section class="section" style="background:var(--paper-dark);">
+        <div class="container">
+            <h2 class="section-title">四季茶饮指南</h2>
+            <div class="section-divider"></div>
+            <div class="grid-4 reveal">
+                <div class="season-guide-item">
+                    <div class="season-emoji">🌸</div>
+                    <div class="season-name">春</div>
+                    <div class="season-tip">花茶、绿茶<br>升阳散寒</div>
+                </div>
+                <div class="season-guide-item">
+                    <div class="season-emoji">☀️</div>
+                    <div class="season-name">夏</div>
+                    <div class="season-tip">绿茶、白茶<br>清热消暑</div>
+                </div>
+                <div class="season-guide-item">
+                    <div class="season-emoji">🍂</div>
+                    <div class="season-name">秋</div>
+                    <div class="season-tip">乌龙茶、普洱<br>润燥生津</div>
+                </div>
+                <div class="season-guide-item">
+                    <div class="season-emoji">❄️</div>
+                    <div class="season-name">冬</div>
+                    <div class="season-tip">红茶、普洱<br>温阳御寒</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">茶韵<span>·</span>非遗</div>
+                    <p style="font-size:0.82rem;color:rgba(245,240,235,0.5);line-height:1.7;">
+                        传承千年茶文化，守护非遗技艺。<br>让每一杯茶都成为文化的延续。
+                    </p>
+                </div>
+                <div>
+                    <h4>探索</h4>
+                    <ul>
+                        <li><a href="./tea-culture_mccy.html">茶文化历史</a></li>
+                        <li><a href="./sixtea_mccy.html">六大茶系</a></li>
+                        <li><a href="./maketea_mccy.html">制茶工艺</a></li>
+                        <li><a href="./solar-terms_mccy.html">节气茶笺</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>互动</h4>
+                    <ul>
+                        <li><a href="./booking_mccy.html">预约体验</a></li>
+                        <li><a href="./community_mccy.html">茶友社区</a></li>
+                        <li><a href="./login_mccy.html">登录 / 注册</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>关于</h4>
+                    <ul>
+                        <li><a href="./about_mccy.html">关于我们</a></li>
+                        <li><a href="./fund_mccy.html">非遗基金</a></li>
+                        <li><a href="./adopt_mccy.html">认养古茶树</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p> 茶韵·非遗 — 中国茶文化数字传承平台</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Tea Note Modal -->
+    <div class="tea-note-modal" id="teaNoteModal">
+        <div class="tea-note-content">
+            <button class="tea-note-close" id="teaNoteClose">&times;</button>
+            <div class="tea-note-stamp" id="teaNoteStamp">茶</div>
+            <div class="tea-note-title" id="teaNoteTitle">今日茶笺</div>
+            <div class="tea-note-date" id="teaNoteDate">--</div>
+            <div class="tea-note-body" id="teaNoteBody">
+                <!-- JS填充 -->
+            </div>
+            <button class="btn btn-primary" id="btnCloseNote" style="width:100%;">收 藏 茶 笺</button>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 茶笺收藏数据 ====================
+        let currentTeaNoteData = null;
+
+        function saveTeaNote() {
+            if (!currentTeaNoteData) {
+                alert('暂无茶笺可收藏');
+                return;
+            }
+            // 检查登录状态
+            const loginUser = localStorage.getItem('loginUser');
+            if (!loginUser) {
+                alert('请先登录后再收藏茶笺');
+                location.href = 'login_mccy.html';
+                return;
+            }
+            // 读取已收藏茶笺
+            let teaNotes = [];
+            try {
+                teaNotes = JSON.parse(localStorage.getItem('teaSpace_teaNotes') || '[]');
+            } catch (e) { teaNotes = []; }
+            // 检查是否已收藏同日同节气茶笺
+            const exists = teaNotes.some(n => n.termName === currentTeaNoteData.termName && n.date === currentTeaNoteData.date);
+            if (exists) {
+                alert(`今日${currentTeaNoteData.termName}茶笺已收藏过，请勿重复收藏`);
+                document.getElementById('teaNoteModal').classList.remove('active');
+                return;
+            }
+            // 保存茶笺
+            teaNotes.unshift(currentTeaNoteData);
+            localStorage.setItem('teaSpace_teaNotes', JSON.stringify(teaNotes));
+            alert(`「${currentTeaNoteData.termName}茶笺」收藏成功！\n\n您可以在个人茶空间「我的茶笺」中查看。`);
+            document.getElementById('teaNoteModal').classList.remove('active');
+        }
+
+        // ==================== 节气数据 ====================
+        const SOLAR_TERMS_DATA = [
+            { name: '小寒', month: 1, day: 5, season: '冬', seasonIndex: 6,
+              desc: '小寒，冷气积久而寒。此时天寒地冻，宜饮温性茶品暖胃驱寒，红茶、普洱熟茶最为适宜。围炉煮茶，暖身亦暖心。',
+              weather: '冷气积久，天寒地冻',
+              color: '#546E7A', colorDark: '#37474F', colorLight: '#90A4AE',
+              teas: [
+                { name: '正山小种', type: '红茶', icon: '🍂', color: '#8D6E63', desc: '世界红茶鼻祖，松烟香桂圆汤，温胃暖身。' },
+                { name: '普洱熟茶', type: '黑茶', icon: '🟤', color: '#5D4037', desc: '渥堆发酵，茶性温和，暖胃养胃，适合寒冬饮用。' },
+                { name: '六堡茶', type: '黑茶', icon: '🍵', color: '#4E342E', desc: '广西六堡茶，红浓陈醇，祛湿暖胃，冬日佳品。' }
+              ]
+            },
+            { name: '大寒', month: 1, day: 20, season: '冬', seasonIndex: 6,
+              desc: '大寒，寒气之逆极。一年中最冷之时，宜饮红茶、黑茶温润养身。茶汤热气氤氲，正是驱寒保暖的最佳选择。',
+              weather: '寒气逆极，冰封大地',
+              color: '#455A64', colorDark: '#263238', colorLight: '#78909C',
+              teas: [
+                { name: '滇红工夫', type: '红茶', icon: '🌹', color: '#A1887F', desc: '云南大叶种红茶，金毫显露，蜜香浓郁，温补养阳。' },
+                { name: '祁门红茶', type: '红茶', icon: '🍂', color: '#8D6E63', desc: '世界三大高香红茶之一，祁门香馥郁持久，暖胃生津。' },
+                { name: '安化黑茶', type: '黑茶', icon: '🟫', color: '#5D4037', desc: '湖南安化黑茶，陈香醇厚，消食解腻，寒冬暖身之选。' }
+              ]
+            },
+            { name: '立春', month: 2, day: 4, season: '春', seasonIndex: 1,
+              desc: '立春，春季之始。阳气初生，万物复苏。此时人体阳气始动，宜饮香气浓郁的花茶，以助阳气发散，疏解冬季郁滞。',
+              weather: '东风解冻，蛰虫始振',
+              color: '#8BC34A', colorDark: '#689F38', colorLight: '#C8E6C9',
+              teas: [
+                { name: '茉莉花茶', type: '花茶', icon: '🌸', color: '#AED581', desc: '香气鲜灵，理气解郁、辟秽开胃，立春饮用可助阳气升发。' },
+                { name: '玫瑰花茶', type: '花茶', icon: '🌹', color: '#CE93D8', desc: '性温味甘，行气解郁、和血散瘀，适合春季疏肝理气。' },
+                { name: '桂花龙井', type: '绿茶', icon: '🍃', color: '#81C784', desc: '桂花与龙井的邂逅，茶香花香交融，清火明目。' }
+              ]
+            },
+            { name: '雨水', month: 2, day: 19, season: '春', seasonIndex: 2,
+              desc: '雨水，降雨开始，雨量渐增。此时湿气渐重，宜饮绿茶利水祛湿。龙井、碧螺春等明前茶即将上市，尝鲜正当时。',
+              weather: '降雨渐增，湿气渐重',
+              color: '#66BB6A', colorDark: '#43A047', colorLight: '#A5D6A7',
+              teas: [
+                { name: '西湖龙井', type: '绿茶', icon: '🍃', color: '#81C784', desc: '十大名茶之首，色绿香郁味甘形美，利水祛湿，清头目。' },
+                { name: '洞庭碧螺春', type: '绿茶', icon: '🌿', color: '#66BB6A', desc: '卷曲如螺，白毫显露，花果香浓郁，提神醒脑。' },
+                { name: '信阳毛尖', type: '绿茶', icon: '🌱', color: '#A5D6A7', desc: '细圆光直，香高味浓，祛湿利水，适合雨水时节。' }
+              ]
+            },
+            { name: '惊蛰', month: 3, day: 6, season: '春', seasonIndex: 3,
+              desc: '惊蛰，春雷响动，惊醒蛰虫。此时肝气旺盛，宜饮白茶清肝火、解春困。白毫银针、白牡丹清淡甘甜，正合时宜。',
+              weather: '春雷响动，万物复苏',
+              color: '#81C784', colorDark: '#66BB6A', colorLight: '#C8E6C9',
+              teas: [
+                { name: '白毫银针', type: '白茶', icon: '🌨️', color: '#E0E0E0', desc: '白茶极品，芽头肥壮，满披白毫，清肝火、解春困。' },
+                { name: '白牡丹', type: '白茶', icon: '🌸', color: '#F5F5F5', desc: '一芽一二叶，形似花朵，滋味清甜，清热润肺。' },
+                { name: '安吉白茶', type: '绿茶', icon: '🍃', color: '#A5D6A7', desc: '虽名白茶实为绿茶，氨基酸含量高，鲜爽甘甜，提神醒脑。' }
+              ]
+            },
+            { name: '春分', month: 3, day: 21, season: '春', seasonIndex: 4,
+              desc: '春分，阴阳平衡，昼夜均分。此时宜饮乌龙茶，性平适中，不寒不热。铁观音、大红袍香气高扬，可解春困、消积滞。',
+              weather: '阴阳平衡，昼夜均分',
+              color: '#4CAF50', colorDark: '#388E3C', colorLight: '#81C784',
+              teas: [
+                { name: '安溪铁观音', type: '乌龙茶', icon: '🍃', color: '#8BC34A', desc: '清香型与浓香型并驾齐驱，香气高扬，解春困、消积滞。' },
+                { name: '武夷大红袍', type: '乌龙茶', icon: '🏔️', color: '#795548', desc: '岩骨花香，茶性平和，不寒不热，适合春分平衡养生。' },
+                { name: '凤凰单丛', type: '乌龙茶', icon: '🌺', color: '#A1887F', desc: '鸭屎香、蜜兰香，一丛一味，香气馥郁，提神醒脑。' }
+              ]
+            },
+            { name: '清明', month: 4, day: 5, season: '春', seasonIndex: 5,
+              desc: '清明，天清地明，万物洁净。此时明前茶刚刚采摘，芽叶细嫩，氨基酸丰富。饮一杯明前龙井，品尝春天最鲜嫩的滋味。',
+              weather: '天清地明，气清景明',
+              color: '#43A047', colorDark: '#2E7D32', colorLight: '#66BB6A',
+              teas: [
+                { name: '明前龙井', type: '绿茶', icon: '🌿', color: '#66BB6A', desc: '清明前采摘，芽叶细嫩，氨基酸丰富，品尝春天最鲜嫩的滋味。' },
+                { name: '黄山毛峰', type: '绿茶', icon: '🏔️', color: '#81C784', desc: '高山云雾出好茶，兰花香馥郁，清火明目。' },
+                { name: '碧螺春', type: '绿茶', icon: '🍃', color: '#A5D6A7', desc: '条索纤细，卷曲成螺，白毫显露，花果香浓郁。' }
+              ]
+            },
+            { name: '谷雨', month: 4, day: 20, season: '春', seasonIndex: 6,
+              desc: '谷雨，春季最后一个节气，雨生百谷。此时春茶萌发，雨水充沛，正是采茶制茶的好时节。古人云"谷雨前后采的茶，清火明目"。',
+              weather: '雨生百谷，春茶萌发',
+              color: '#7FB08A', colorDark: '#5A7D5E', colorLight: '#A8C6AB',
+              teas: [
+                { name: '雨前龙井', type: '绿茶', icon: '🍃', color: '#81C784', desc: '谷雨前采摘，滋味比明前茶更浓，性价比高，清火明目。' },
+                { name: '洞庭碧螺春', type: '绿茶', icon: '🌿', color: '#66BB6A', desc: '雨前碧螺春，茶味更浓，花果香依然馥郁。' },
+                { name: '太平猴魁', type: '绿茶', icon: '🌱', color: '#A5D6A7', desc: '两叶抱一芽，扁平挺直，兰香高爽，谷雨时节正当时。' }
+              ]
+            },
+            { name: '立夏', month: 5, day: 5, season: '夏', seasonIndex: 1,
+              desc: '立夏，夏季之始，万物并秀。气温渐升，宜饮绿茶清热解暑。龙井、毛尖等绿茶性寒，可清心火、除烦躁。',
+              weather: '万物并秀，气温渐升',
+              color: '#26A69A', colorDark: '#00897B', colorLight: '#4DB6AC',
+              teas: [
+                { name: '西湖龙井', type: '绿茶', icon: '🍃', color: '#81C784', desc: '夏季饮用可清心火、除烦躁，清热解暑。' },
+                { name: '黄山毛峰', type: '绿茶', icon: '🏔️', color: '#66BB6A', desc: '高山绿茶，清香持久，消暑解渴，适合立夏饮用。' },
+                { name: '竹叶青', type: '绿茶', icon: '🎋', color: '#A5D6A7', desc: '峨眉山绿茶，形如竹叶，清香高雅，清热降火。' }
+              ]
+            },
+            { name: '小满', month: 5, day: 21, season: '夏', seasonIndex: 2,
+              desc: '小满，小得盈满。麦粒渐满，气温升高。此时宜饮白茶，性清凉，可清热降火。白牡丹、寿眉清淡甘甜，适合夏日品饮。',
+              weather: '麦粒渐满，暑气渐盛',
+              color: '#009688', colorDark: '#00796B', colorLight: '#4DB6AC',
+              teas: [
+                { name: '白牡丹', type: '白茶', icon: '🌸', color: '#E0E0E0', desc: '性清凉，可清热降火，适合小满时节饮用。' },
+                { name: '寿眉', type: '白茶', icon: '🍂', color: '#D7CCC8', desc: '叶片粗大，滋味醇厚，清热解暑，性价比高。' },
+                { name: '君山银针', type: '黄茶', icon: '🌾', color: '#FFF59D', desc: '黄茶极品，芽头肥壮，金黄光亮，清热解暑。' }
+              ]
+            },
+            { name: '芒种', month: 6, day: 6, season: '夏', seasonIndex: 3,
+              desc: '芒种，芒种忙种，麦熟梅黄。此时湿热交蒸，宜饮绿茶清热祛湿。龙井、碧螺春等绿茶，可清心解暑、提神醒脑。',
+              weather: '湿热交蒸，麦熟梅黄',
+              color: '#00897B', colorDark: '#00695C', colorLight: '#4DB6AC',
+              teas: [
+                { name: '碧螺春', type: '绿茶', icon: '🍃', color: '#66BB6A', desc: '清热祛湿，提神醒脑，适合芒种湿热天气。' },
+                { name: '庐山云雾', type: '绿茶', icon: '☁️', color: '#81C784', desc: '高山云雾茶，香高味浓，消暑解渴。' },
+                { name: '都匀毛尖', type: '绿茶', icon: '🌿', color: '#A5D6A7', desc: '贵州名茶，白毫显露，清香持久，清热降火。' }
+              ]
+            },
+            { name: '夏至', month: 6, day: 21, season: '夏', seasonIndex: 4,
+              desc: '夏至，阳极阴生，昼最长夜最短。此时暑热最盛，宜饮绿茶、白茶清热消暑。白毫银针清凉甘甜，可清心火、降暑热。',
+              weather: '阳极阴生，暑热最盛',
+              color: '#00796B', colorDark: '#004D40', colorLight: '#4DB6AC',
+              teas: [
+                { name: '白毫银针', type: '白茶', icon: '🌨️', color: '#E0E0E0', desc: '清凉甘甜，可清心火、降暑热，夏至消暑首选。' },
+                { name: '安吉白茶', type: '绿茶', icon: '🍃', color: '#81C784', desc: '氨基酸含量高，鲜爽甘甜，清热解暑。' },
+                { name: '六安瓜片', type: '绿茶', icon: '🍉', color: '#66BB6A', desc: '无梗无芽，形如瓜子，浓而不苦，清热解暑。' }
+              ]
+            },
+            { name: '小暑', month: 7, day: 7, season: '夏', seasonIndex: 5,
+              desc: '小暑，暑气渐盛，热浪袭人。此时宜饮绿茶，清热解暑、生津止渴。龙井、毛峰等绿茶，可清心火、除烦躁。',
+              weather: '热浪袭人，暑气渐盛',
+              color: '#00695C', colorDark: '#004D40', colorLight: '#4DB6AC',
+              teas: [
+                { name: '西湖龙井', type: '绿茶', icon: '🍃', color: '#66BB6A', desc: '清热解暑、生津止渴，小暑时节的最佳饮品。' },
+                { name: '黄山毛峰', type: '绿茶', icon: '🏔️', color: '#81C784', desc: '高山云雾茶，清香持久，消暑解渴。' },
+                { name: '恩施玉露', type: '绿茶', icon: '🌿', color: '#A5D6A7', desc: '蒸青绿茶，传承唐代工艺，鲜爽甘甜，清热降火。' }
+              ]
+            },
+            { name: '大暑', month: 7, day: 22, season: '夏', seasonIndex: 6,
+              desc: '大暑，一年中最热的时节。此时宜饮白茶、绿茶，清热降火、消暑解渴。白毫银针清凉甘润，可祛暑热、养阳气。',
+              weather: '酷热难耐，湿热交蒸',
+              color: '#004D40', colorDark: '#00251A', colorLight: '#00796B',
+              teas: [
+                { name: '白毫银针', type: '白茶', icon: '🌨️', color: '#E0E0E0', desc: '清凉甘润，祛暑热、养阳气，大暑时节的上品。' },
+                { name: '碧螺春', type: '绿茶', icon: '🍃', color: '#66BB6A', desc: '清热降火，消暑解渴，适合大暑饮用。' },
+                { name: '蒙顶甘露', type: '绿茶', icon: '🏔️', color: '#81C784', desc: '扬子江心水，蒙山顶上茶，鲜爽甘甜，清热解暑。' }
+              ]
+            },
+            { name: '立秋', month: 8, day: 7, season: '秋', seasonIndex: 1,
+              desc: '立秋，秋季之始，秋高气爽。此时暑气未消，秋燥渐起，宜饮乌龙茶润燥生津。铁观音、大红袍性平，可解秋燥。',
+              weather: '秋高气爽，暑气未消',
+              color: '#FF8F00', colorDark: '#E65100', colorLight: '#FFB74D',
+              teas: [
+                { name: '安溪铁观音', type: '乌龙茶', icon: '🍃', color: '#8BC34A', desc: '性平味甘，润燥生津，可解立秋之燥。' },
+                { name: '武夷岩茶', type: '乌龙茶', icon: '🏔️', color: '#795548', desc: '岩骨花香，茶性平和，适合夏秋交替饮用。' },
+                { name: '凤凰单丛', type: '乌龙茶', icon: '🌺', color: '#A1887F', desc: '香气馥郁，回甘持久，润燥生津。' }
+              ]
+            },
+            { name: '处暑', month: 8, day: 23, season: '秋', seasonIndex: 2,
+              desc: '处暑，暑去凉来，秋意渐浓。此时宜饮普洱，消食解腻、温润养胃。熟普洱性温，可暖胃护胃，适合秋季饮用。',
+              weather: '暑去凉来，秋意渐浓',
+              color: '#EF6C00', colorDark: '#BF360C', colorLight: '#FF9800',
+              teas: [
+                { name: '普洱熟茶', type: '黑茶', icon: '🟤', color: '#5D4037', desc: '性温味甘，消食解腻、温润养胃，适合秋季饮用。' },
+                { name: '大红袍', type: '乌龙茶', icon: '🏔️', color: '#795548', desc: '岩茶之王，性温味甘，暖胃生津。' },
+                { name: '铁观音', type: '乌龙茶', icon: '🍃', color: '#8BC34A', desc: '秋香铁观音，香气高扬，润燥生津。' }
+              ]
+            },
+            { name: '白露', month: 9, day: 7, season: '秋', seasonIndex: 3,
+              desc: '白露，露凝而白，秋燥明显。此时宜饮老白茶，清热润肺、滋阴润燥。陈年老白茶性转温和，可解秋燥而不伤胃。',
+              weather: '露凝而白，秋燥明显',
+              color: '#E65100', colorDark: '#BF360C', colorLight: '#FF9800',
+              teas: [
+                { name: '老白茶', type: '白茶', icon: '🍂', color: '#D7CCC8', desc: '陈年老白茶性转温和，清热润肺、滋阴润燥。' },
+                { name: '寿眉', type: '白茶', icon: '🌾', color: '#BCAAA4', desc: '叶片粗大，陈化后滋味醇厚，润肺降火。' },
+                { name: '铁观音', type: '乌龙茶', icon: '🍃', color: '#8BC34A', desc: '秋茶铁观音上市，香气浓郁，回甘持久。' }
+              ]
+            },
+            { name: '秋分', month: 9, day: 23, season: '秋', seasonIndex: 4,
+              desc: '秋分，阴阳平衡，昼夜均分。此时宜饮乌龙茶，性平适中，不寒不热。凤凰单丛、岩茶香气高扬，可解秋乏、消积滞。',
+              weather: '阴阳平衡，昼夜均分',
+              color: '#D84315', colorDark: '#BF360C', colorLight: '#FF7043',
+              teas: [
+                { name: '凤凰单丛', type: '乌龙茶', icon: '🌺', color: '#A1887F', desc: '一丛一味，香气高扬，可解秋乏、消积滞。' },
+                { name: '武夷肉桂', type: '乌龙茶', icon: '🏔️', color: '#8D6E63', desc: '岩茶之极品，桂皮香明显，性温暖胃。' },
+                { name: '冻顶乌龙', type: '乌龙茶', icon: '🍃', color: '#66BB6A', desc: '台湾高山乌龙，香气清雅，回甘持久。' }
+              ]
+            },
+            { name: '寒露', month: 10, day: 8, season: '秋', seasonIndex: 5,
+              desc: '寒露，露气寒冷，将凝结也。此时气温骤降，宜饮红茶温阳御寒。正山小种、祁门红茶性温味甘，可暖胃生津。',
+              weather: '露气寒冷，气温骤降',
+              color: '#BF360C', colorDark: '#870000', colorLight: '#E64A19',
+              teas: [
+                { name: '正山小种', type: '红茶', icon: '🍂', color: '#8D6E63', desc: '世界红茶鼻祖，松烟香桂圆汤，温阳御寒。' },
+                { name: '祁门红茶', type: '红茶', icon: '🌹', color: '#A1887F', desc: '世界三大高香红茶之一，暖胃生津。' },
+                { name: '滇红工夫', type: '红茶', icon: '🟤', color: '#795548', desc: '云南大叶种红茶，金毫显露，温补养阳。' }
+              ]
+            },
+            { name: '霜降', month: 10, day: 23, season: '秋', seasonIndex: 6,
+              desc: '霜降，气肃而凝，露结为霜。此时秋末冬初，宜饮红茶温润养身。红茶全发酵，性温味甘，可暖胃护胃、抵御寒凉。',
+              weather: '气肃而凝，露结为霜',
+              color: '#C62828', colorDark: '#B71C1C', colorLight: '#EF5350',
+              teas: [
+                { name: '滇红', type: '红茶', icon: '🌹', color: '#A1887F', desc: '云南红茶，滋味浓强，温阳御寒，适合霜降饮用。' },
+                { name: '英德红茶', type: '红茶', icon: '🍂', color: '#8D6E63', desc: '金毫茶、英红九号，出口名茶，暖胃养身。' },
+                { name: '九曲红梅', type: '红茶', icon: '🌺', color: '#BCAAA4', desc: '杭州红茶，条索细紧，香气馥郁，温润养胃。' }
+              ]
+            },
+            { name: '立冬', month: 11, day: 7, season: '冬', seasonIndex: 1,
+              desc: '立冬，冬季之始，万物收藏。此时宜饮红茶温阳御寒。正山小种、金骏眉性温味甘，可暖胃生津、抵御寒冷。',
+              weather: '万物收藏，寒气渐盛',
+              color: '#5D4037', colorDark: '#3E2723', colorLight: '#8D6E63',
+              teas: [
+                { name: '正山小种', type: '红茶', icon: '🍂', color: '#8D6E63', desc: '松烟香桂圆汤，温阳御寒，立冬饮用暖胃暖心。' },
+                { name: '金骏眉', type: '红茶', icon: '✨', color: '#A1887F', desc: '红茶新贵，金毫显露，花果蜜香，温补养阳。' },
+                { name: '普洱熟茶', type: '黑茶', icon: '🟤', color: '#5D4037', desc: '渥堆发酵，茶性温和，暖胃养胃。' }
+              ]
+            },
+            { name: '小雪', month: 11, day: 22, season: '冬', seasonIndex: 2,
+              desc: '小雪，气寒而将雪。此时寒意渐浓，宜饮普洱、黑茶温润养身。熟普洱、六堡茶性温味甘，可暖胃护胃、祛湿驱寒。',
+              weather: '气寒将雪，寒意渐浓',
+              color: '#4E342E', colorDark: '#3E2723', colorLight: '#795548',
+              teas: [
+                { name: '普洱熟茶', type: '黑茶', icon: '🟤', color: '#5D4037', desc: '陈香醇厚，暖胃养胃，祛湿驱寒，冬日佳品。' },
+                { name: '六堡茶', type: '黑茶', icon: '🍵', color: '#4E342E', desc: '红浓陈醇，祛湿暖胃，适合小雪时节饮用。' },
+                { name: '安化黑茶', type: '黑茶', icon: '🟫', color: '#3E2723', desc: '千两茶、茯砖茶，陈香醇厚，暖胃养身。' }
+              ]
+            },
+            { name: '大雪', month: 12, day: 7, season: '冬', seasonIndex: 3,
+              desc: '大雪，大雪纷飞，寒冬已至。此时宜饮红茶、黑茶温阳御寒。普洱熟茶、正山小种性温味甘，可暖胃护胃、抵御严寒。',
+              weather: '大雪纷飞，寒冬已至',
+              color: '#3E2723', colorDark: '#261812', colorLight: '#6D4C41',
+              teas: [
+                { name: '普洱熟茶', type: '黑茶', icon: '🟤', color: '#5D4037', desc: '越陈越香，暖胃养身，大雪时节的暖心之选。' },
+                { name: '正山小种', type: '红茶', icon: '🍂', color: '#8D6E63', desc: '松烟香桂圆汤，温阳御寒，暖胃暖心。' },
+                { name: '六堡茶', type: '黑茶', icon: '🍵', color: '#4E342E', desc: '陈香醇厚，祛湿暖胃，适合大雪纷飞的日子。' }
+              ]
+            },
+            { name: '冬至', month: 12, day: 21, season: '冬', seasonIndex: 4,
+              desc: '冬至，阴极阳生，昼最短夜最长。此时宜饮红茶温润养身。祁门红茶、正山小种性温味甘，可暖胃护胃、助阳气初生。',
+              weather: '阴极阳生，昼短夜长',
+              color: '#263238', colorDark: '#101518', colorLight: '#546E7A',
+              teas: [
+                { name: '祁门红茶', type: '红茶', icon: '🌹', color: '#A1887F', desc: '世界三大高香红茶之一，暖胃生津，助阳气初生。' },
+                { name: '正山小种', type: '红茶', icon: '🍂', color: '#8D6E63', desc: '红茶鼻祖，温阳御寒，冬至饮用暖胃暖心。' },
+                { name: '滇红工夫', type: '红茶', icon: '🟤', color: '#795548', desc: '金毫显露，蜜香浓郁，温补养阳。' }
+              ]
+            }
+        ];
+
+        // ==================== 工具函数 ====================
+        function getCurrentSolarTerm(date) {
+            const month = date.getMonth() + 1;
+            const day = date.getDate();
+
+            // 找到当前日期所在的节气
+            for (let i = 0; i < SOLAR_TERMS_DATA.length; i++) {
+                const term = SOLAR_TERMS_DATA[i];
+                const nextTerm = SOLAR_TERMS_DATA[(i + 1) % SOLAR_TERMS_DATA.length];
+
+                const currentDateVal = month * 100 + day;
+                const termDateVal = term.month * 100 + term.day;
+                const nextDateVal = nextTerm.month * 100 + nextTerm.day;
+
+                if (termDateVal <= nextDateVal) {
+                    // 同一年的情况
+                    if (currentDateVal >= termDateVal && currentDateVal < nextDateVal) {
+                        return { current: term, next: nextTerm, index: i };
+                    }
+                } else {
+                    // 跨年的情况（冬至 -> 小寒）
+                    if (currentDateVal >= termDateVal || currentDateVal < nextDateVal) {
+                        return { current: term, next: nextTerm, index: i };
+                    }
+                }
+            }
+
+            // 默认返回冬至后的最后一个
+            return { current: SOLAR_TERMS_DATA[0], next: SOLAR_TERMS_DATA[1], index: 0 };
+        }
+
+        function formatDate(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            const weeks = ['日', '一', '二', '三', '四', '五', '六'];
+            return `${y}年${m}月${d}日 周${weeks[date.getDay()]}`;
+        }
+
+        function formatTime(date) {
+            const h = String(date.getHours()).padStart(2, '0');
+            const m = String(date.getMinutes()).padStart(2, '0');
+            const s = String(date.getSeconds()).padStart(2, '0');
+            return `${h}:${m}:${s}`;
+        }
+
+        function getSeasonEmoji(season) {
+            const map = { '春': '🌸', '夏': '☀️', '秋': '🍂', '冬': '❄️' };
+            return map[season] || '🍵';
+        }
+
+        // ==================== 渲染函数 ====================
+        function updateTheme(term) {
+            const root = document.documentElement;
+            root.style.setProperty('--term-primary', term.color);
+            root.style.setProperty('--term-primary-dark', term.colorDark);
+            root.style.setProperty('--term-primary-light', term.colorLight);
+        }
+
+        function renderSolarTerm() {
+            const now = new Date();
+            const { current, next, index } = getCurrentSolarTerm(now);
+
+            updateTheme(current);
+
+            // 更新节气卡片
+            document.getElementById('termLabel').textContent = '当前节气';
+            document.getElementById('termName').textContent = current.name;
+            document.getElementById('termDesc').textContent = current.desc;
+            document.getElementById('termDateRange').textContent = `📅 ${current.month}月${current.day}日 - ${next.month}月${next.day}日`;
+            document.getElementById('termWeather').textContent = `🌤 ${current.weather}`;
+            document.getElementById('termCircleText').textContent = current.name;
+            document.getElementById('termSeasonTag').textContent = `${current.season}季 · 第${current.seasonIndex}节气`;
+
+            // 更新推荐标题
+            const seasonEmoji = getSeasonEmoji(current.season);
+            document.getElementById('recommendTitle').textContent = `${current.season}茶推荐`;
+            document.getElementById('recommendSubtitle').textContent = `${current.name}时节，宜饮${current.teas[0].type}`;
+
+            // 渲染推荐茶品
+            const teaGrid = document.getElementById('teaGrid');
+            teaGrid.innerHTML = current.teas.map((tea, idx) => `
+                <div class="card" style="animation-delay: ${idx * 0.15}s;">
+                    <div class="tea-card-visual" style="background: linear-gradient(135deg, ${tea.color}, ${current.color});">
+                        <div class="tea-card-visual-inner">
+                            <div class="emoji">${tea.icon}</div>
+                            <div class="name">${tea.name}</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-tag">${tea.type}</div>
+                        <div class="card-title">${tea.name}</div>
+                        <div class="card-text">${tea.desc}</div>
+                        <div style="margin-top:1rem;">
+                            <button class="btn btn-primary btn-sm btn-buy" data-tea="${tea.name}">🛒 一键购买</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // 更新茶笺内容
+            const teaNoteDate = document.getElementById('teaNoteDate');
+            teaNoteDate.textContent = `${formatDate(now)} · ${current.name}`;
+
+            const teaNoteBody = document.getElementById('teaNoteBody');
+            teaNoteBody.innerHTML = `
+                <p><strong>【今日节气】</strong>${current.name} — ${current.season}季第${current.seasonIndex}个节气</p>
+                <p><strong>【气候特点】</strong>${current.weather}</p>
+                <p><strong>【饮茶宜忌】</strong>${current.desc.substring(0, 60)}...</p>
+                <p><strong>【推荐茶品】</strong>${current.teas.map(t => t.name).join('、')}</p>
+                <p style="margin-top:0.75rem;font-size:0.82rem;color:var(--term-muted);">
+                    顺应天时，以茶养生。愿这一杯${current.teas[0].name}，伴您度过${current.name}好时光。
+                </p>
+            `;
+
+            document.getElementById('teaNoteStamp').textContent = current.name.charAt(0);
+            document.getElementById('teaNoteStamp').style.background = `linear-gradient(135deg, ${current.color}, ${current.colorDark})`;
+            document.getElementById('teaNoteTitle').textContent = `${current.name}茶笺`;
+
+            // 保存当前茶笺数据用于收藏
+            currentTeaNoteData = {
+                termName: current.name,
+                season: current.season,
+                seasonIndex: current.seasonIndex,
+                date: formatDate(now),
+                weather: current.weather,
+                desc: current.desc,
+                teas: current.teas.map(t => ({ name: t.name, type: t.type, icon: t.icon, desc: t.desc })),
+                color: current.color,
+                colorDark: current.colorDark,
+                collectedAt: new Date().toISOString()
+            };
+
+            // 绑定购买按钮事件
+            teaGrid.querySelectorAll('.btn-buy').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const teaName = this.dataset.tea;
+                    alert(`已将「${teaName}」加入购物车！\n\n提示：请先登录后再进行购买。`);
+                });
+            });
+
+            return current;
+        }
+
+        // ==================== 实时时钟 ====================
+        function updateClock() {
+            const now = new Date();
+            const timeText = document.getElementById('timeText');
+            timeText.textContent = formatTime(now);
+        }
+
+        // ==================== 页面交互 ====================
+        function init() {
+            // 渲染节气
+            renderSolarTerm();
+
+            // 启动时钟
+            updateClock();
+            setInterval(updateClock, 1000);
+
+            // 每分钟检查一次是否需要更新节气
+            setInterval(() => {
+                renderSolarTerm();
+            }, 60000);
+
+            // 导航栏滚动效果
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 10) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // 滚动显示动画
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            // 茶笺弹窗
+            const modal = document.getElementById('teaNoteModal');
+            const btnOpen = document.getElementById('btnTeaNote');
+            const btnClose = document.getElementById('teaNoteClose');
+            const btnClose2 = document.getElementById('btnCloseNote');
+
+            btnOpen.addEventListener('click', () => {
+                modal.classList.add('active');
+            });
+
+            btnClose.addEventListener('click', () => {
+                modal.classList.remove('active');
+            });
+
+            // 收藏茶笺按钮
+            btnClose2.addEventListener('click', () => {
+                saveTeaNote();
+            });
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+
+            // 移动端菜单
+            const hamburger = document.querySelector('.nav-hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            if (hamburger && navLinks) {
+                hamburger.addEventListener('click', () => {
+                    navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+                    navLinks.style.position = 'absolute';
+                    navLinks.style.top = 'var(--nav-height)';
+                    navLinks.style.left = '0';
+                    navLinks.style.right = '0';
+                    navLinks.style.background = 'rgba(245,240,235,0.98)';
+                    navLinks.style.flexDirection = 'column';
+                    navLinks.style.padding = '1rem';
+                    navLinks.style.boxShadow = 'var(--shadow)';
+                });
+            }
+        }
+
+        // 启动
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+<script>
+(function(){
+  var el=document.getElementById('navAvatar');
+  if(!el)return;
+  var loginUser=localStorage.getItem('loginUser');
+  if(loginUser){
+    try{
+      var user=JSON.parse(loginUser);
+      var username=user.username||'用户';
+      var firstChar=username.charAt(0);
+      var avatarData=localStorage.getItem('teaSpace_avatar');
+      if(avatarData){
+        el.innerHTML='<img src="'+avatarData+'" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.3);" alt="头像"><span style="white-space:nowrap;">'+username+'</span>';
+      }else{
+        el.innerHTML='<div style="width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7a8a7a,#4a5f4a);display:flex;align-items:center;justify-content:center;font-size:14px;color:#f0e8d8;border:2px solid rgba(255,255,255,0.2);">'+firstChar+'</div><span style="white-space:nowrap;">'+username+'</span>';
+      }
+    }catch(e){el.innerHTML='';}
+  }else{
+    el.innerHTML='<a href="login_mccy.html" style="color:inherit;text-decoration:none;white-space:nowrap;font-size:13px;">登录</a>';
+  }
+})();
+</script>
+
+</body>
+
+</html>

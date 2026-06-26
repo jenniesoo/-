@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>云上茶会 — 茶韵·非遗</title>
+  <style>
+    :root {
+      --green-light: #e8f5e9;
+      --green-soft: #c8e6c9;
+      --green-medium: #81c784;
+      --green-primary: #66bb6a;
+      --green-dark: #4caf50;
+      --green-deep: #2e7d32;
+      --green-muted: #a5d6a7;
+      --cream: #f9fbf7;
+      --cream-dark: #f1f8e9;
+      --text-primary: #2e4a3e;
+      --text-secondary: #5a7a6a;
+      --text-muted: #8fa89a;
+      --white: #ffffff;
+      --border: #dcedc8;
+      --radius: 8px;
+      --radius-lg: 12px;
+      --transition: all 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: var(--cream);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    .nav {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--green-deep);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--green-primary); }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      transition: var(--transition);
+      padding: 0.5rem 0;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--green-dark);
+      border-bottom: 2px solid var(--green-primary);
+    }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--text-primary);
+    }
+
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, var(--cream-dark), var(--green-light));
+      padding: 3rem 0;
+      text-align: center;
+    }
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .breadcrumb a {
+      color: var(--green-dark);
+      text-decoration: none;
+    }
+    .page-header h1 {
+      font-size: 2.5rem;
+      color: var(--green-deep);
+      margin-bottom: 0.5rem;
+    }
+    .page-header p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Section */
+    .section {
+      padding: 3rem 0;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+    .btn-sm { padding: 0.4rem 1rem; font-size: 0.8rem; }
+    .btn-primary {
+      background: var(--green-primary);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--green-medium);
+      color: var(--green-dark);
+    }
+    .btn-ghost:hover {
+      background: var(--green-light);
+    }
+    .btn-followed {
+      background: var(--green-light) !important;
+      color: var(--green-deep) !important;
+      border-color: var(--green-medium) !important;
+      cursor: default !important;
+    }
+
+    /* Stream Info Section */
+    .stream-info-bar {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .stream-main {
+      flex: 1;
+      min-width: 280px;
+    }
+    .stream-main h3 {
+      font-size: 1.3rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .stream-main p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .stream-stats {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .stream-stats span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .stream-host {
+      flex: 0 0 200px;
+    }
+    .host-avatar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .host-avatar-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-medium), var(--green-primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .host-name {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+    .host-title {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Title */
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      color: var(--green-deep);
+      margin-bottom: 0.5rem;
+    }
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--green-primary);
+      margin: 0 auto 2rem;
+      border-radius: 2px;
+    }
+
+    /* Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .card:hover {
+      box-shadow: 0 4px 20px rgba(102,187,106,0.15);
+      transform: translateY(-2px);
+    }
+    .card-body {
+      padding: 1.5rem;
+    }
+    .card-tag {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green-deep);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .card-title {
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .card-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--green-deep);
+      color: var(--green-light);
+      padding: 3rem 0 1rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-brand {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .footer-brand span { color: var(--green-medium); }
+    .footer h4 {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      color: var(--white);
+    }
+    .footer ul {
+      list-style: none;
+    }
+    .footer ul li {
+      margin-bottom: 0.5rem;
+    }
+    .footer ul li a {
+      color: var(--green-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+    .footer ul li a:hover {
+      color: var(--white);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--green-muted);
+    }
+
+    /* Gift Panel */
+    .gift-panel {
+      display: none;
+      background: var(--cream-dark);
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+    }
+    .gift-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .gift-item {
+      text-align: center;
+      cursor: pointer;
+      padding: 0.75rem;
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+    .gift-item:hover {
+      background: var(--white);
+    }
+    .gift-icon {
+      font-size: 1.5rem;
+      display: block;
+    }
+    .gift-name {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .login-tip {
+      display: none;
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      color: #856404;
+      padding: 1rem;
+      text-align: center;
+      border-radius: 6px;
+      margin: 1rem auto;
+      max-width: 600px;
+    }
+    .btn-booked {
+      background: #e0e0e0 !important;
+      color: #888 !important;
+      border-color: #e0e0e0 !important;
+      cursor: not-allowed !important;
+    }
+    .course-section { background: var(--cream-dark); }
+    .course-price {
+      font-size: 1.2rem;
+      color: #e53935;
+      font-weight: 600;
+      margin: 0.5rem 0;
+    }
+    .course-price span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-left: 0.5rem;
+    }
+    .course-card .card-body { padding: 1.2rem; }
+    .course-card .card-title { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .course-card .card-text { font-size: 0.82rem; margin-bottom: 0.5rem; }
+    /* Camera Grid */
+    .camera-grid {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 1rem;
+      z-index: 10;
+    }
+    .camera-grid-item {
+      background: rgba(255,255,255,0.15);
+      border: 2px solid transparent;
+      border-radius: 6px;
+      padding: 0.5rem;
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .camera-grid-item.active {
+      border-color: var(--green-medium);
+      background: rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.9);
+    }
+
+    /* Danmaku */
+    .danmaku-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 5rem;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .danmaku-item {
+      position: absolute;
+      white-space: nowrap;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 4px;
+      color: rgba(255,255,255,0.92);
+      background: rgba(46,125,50,0.55);
+      animation-name: danmakuMove;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+      pointer-events: none;
+      will-change: transform;
+    }
+    @keyframes danmakuMove {
+      from { transform: translateX(100vw); }
+      to { transform: translateX(-100%); }
+    }
+
+    /* Video Player */
+    .video-player {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      transition: transform 8s ease-in-out;
+    }
+    .video-player.active {
+      display: block;
+      animation: liveBreath 12s ease-in-out infinite;
+    }
+    @keyframes liveBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .play-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg,#1a3a2a,#2d5a3f,#3d7a52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+    }
+    .play-overlay.hidden {
+      display: none;
+    }
+
+    /* Live stream ambient effects */
+    .live-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+    .live-overlay.active {
+      opacity: 1;
+    }
+    .steam-particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: rgba(255,255,255,0.35);
+      border-radius: 50%;
+      filter: blur(2px);
+      animation: steamRise 4s ease-out infinite;
+    }
+    @keyframes steamRise {
+      0% { transform: translateY(0) scale(1); opacity: 0.5; }
+      100% { transform: translateY(-60px) scale(2.5); opacity: 0; }
+    }
+    .live-pulse {
+      position: absolute;
+      top: 1.3rem; left: 1.3rem;
+      width: 10px; height: 10px;
+      background: #e53935;
+      border-radius: 50%;
+      z-index: 7;
+      animation: pulseDot 1.5s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.6); opacity: 0.5; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .stream-info-bar { flex-direction: column; }
+      .gift-grid { grid-template-columns: repeat(3, 1fr); }
+      .page-header h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Tip -->
+  <div class="login-tip" id="loginTip" style="margin-top:1rem;">
+    您尚未登录，请先 <a href="login_mccy.html" style="color: var(--green-deep); text-decoration: underline;">登录</a> 后再进行预约和购买。
+  </div>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index_mccy.html">首页</a>
+        <span>/</span>
+        <span>云上茶会</span>
+      </div>
+      <h1>云上茶会</h1>
+      <p>实时互动，共品佳茗</p>
+    </div>
+  <div id="navAvatar" style="margin-left:auto; display:flex; align-items:center; gap:6px; cursor:pointer; font-size:13px; color:inherit; text-decoration:none;" onclick="location.href='tea-space.html'" title="我的茶空间"></div>
+  </header>
+
+  <!-- Live Stream Area -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <!-- Full-width Live Stream -->
+      <div id="streamWrapper" style="position:relative;background:#1a3a2a;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:16/9;max-height:600px;">
+        <!-- Video element -->
+        <video id="liveVideo" class="video-player" poster="image/livestream_poster.jpg" preload="none" playsinline muted loop>
+          <source src="image/livestream_poster.jpg" type="image/jpeg">
+          您的浏览器不支持视频播放。
+        </video>
+
+        <!-- Play overlay -->
+        <div id="playOverlay" class="play-overlay" onclick="startStream()">
+          <div style="text-align:center;">
+            <div style="width:80px;height:80px;border-radius:50%;background:rgba(129,199,132,0.9);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;transition:var(--transition);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+              <div style="width:0;height:0;border-style:solid;border-width:15px 0 15px 26px;border-color:transparent transparent transparent #1a3a2a;margin-left:5px;"></div>
+            </div>
+            <div style="color:rgba(255,255,255,0.8);font-size:0.95rem;">点击播放直播</div>
+          </div>
+        </div>
+
+        <!-- Live ambient overlay (steam particles etc.) -->
+        <div class="live-overlay" id="liveOverlay"></div>
+
+        <!-- Live badge -->
+        <div style="position:absolute;top:1.5rem;left:1.5rem;display:flex;align-items:center;gap:0.5rem;z-index:6;">
+          <div class="live-pulse" id="livePulse" style="display:none;"></div>
+          <span style="background:#e53935;color:#fff;padding:0.2rem 0.75rem;border-radius:4px;font-size:0.75rem;font-weight:600;">LIVE</span>
+          <span id="viewerCount" style="background:rgba(0,0,0,0.4);color:rgba(255,255,255,0.8);padding:0.2rem 0.75rem;border-radius:4px;font-size:0.75rem;">&#128065; 2,847人观看</span>
+        </div>
+
+        <!-- Stream info -->
+        <div style="position:absolute;top:1.5rem;right:1.5rem;background:rgba(0,0,0,0.4);color:rgba(255,255,255,0.8);padding:0.3rem 0.75rem;border-radius:4px;font-size:0.75rem;z-index:6;">
+          &#128249; HD 1080p
+        </div>
+
+        <!-- Danmaku (bullet comments) area -->
+        <div class="danmaku-container" id="danmakuContainer"></div>
+
+        <!-- Camera Grid -->
+        <div class="camera-grid">
+          <div class="camera-grid-item active">机位1</div>
+          <div class="camera-grid-item">机位2</div>
+          <div class="camera-grid-item">机位3</div>
+          <div class="camera-grid-item">机位4</div>
+          <div class="camera-grid-item">机位5</div>
+          <div class="camera-grid-item">机位6</div>
+          <div class="camera-grid-item">机位7</div>
+          <div class="camera-grid-item">机位8</div>
+          <div class="camera-grid-item">机位9</div>
+        </div>
+
+        <!-- Bottom controls -->
+        <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(26,58,42,0.8));padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;z-index:6;">
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <input type="text" id="danmakuInput" placeholder="发送弹幕..." style="width:280px;padding:0.5rem 1rem;border:1px solid rgba(255,255,255,0.3);border-radius:20px;background:rgba(255,255,255,0.1);color:#fff;font-family:inherit;font-size:0.82rem;outline:none;">
+            <button class="btn btn-sm" style="background:var(--green-medium);color:#1a3a2a;font-weight:600;" onclick="sendDanmaku()">发送</button>
+          </div>
+          <div style="display:flex;gap:0.75rem;">
+            <button class="btn btn-ghost btn-sm btn-camera-switch" style="border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.8);">&#128208; 切换视角</button>
+            <button class="btn btn-primary btn-sm btn-gift" style="background:#e53935;color:#fff;">&#127873; 敬茶/送礼</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stream Info -->
+      <div class="stream-info-bar">
+        <div class="stream-main">
+          <h3>武夷岩茶品鉴 — 肉桂专场</h3>
+          <p>
+            主播：国家级茶艺师 李茗 &nbsp;|&nbsp; 今日主题：武夷肉桂的品种特征与冲泡技巧
+          </p>
+          <div class="stream-stats">
+            <span>&#128337; 直播中 &middot; 已进行 45分钟</span>
+            <span>&#128065; 累计观看 12,356</span>
+            <span>&#10084; 点赞 8,923</span>
+          </div>
+        </div>
+        <div class="stream-host">
+          <div class="host-avatar">
+            <span class="host-avatar-icon">李</span>
+            <div>
+              <div class="host-name">李茗</div>
+              <div class="host-title">国家级茶艺师</div>
+            </div>
+          </div>
+          <button id="followBtn" class="btn btn-ghost btn-sm" style="width:100%;justify-content:center;margin-top:0.75rem;" onclick="toggleFollow()">+ 关注</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Streams -->
+  <section class="section" style="background:var(--cream-dark);">
+    <div class="container">
+      <h2 class="section-title">近期直播预告</h2>
+      <div class="section-divider"></div>
+      <div class="grid-3">
+        <div class="card live-card" data-title="西湖龙井春茶品鉴" data-time="6月22日 14:00" data-host="茶艺师 王雅">
+          <div class="card-body">
+            <div class="card-tag">预告</div>
+            <div class="card-title">西湖龙井春茶品鉴</div>
+            <div class="card-text">6月22日 14:00 &middot; 茶艺师 王雅</div>
+            <button class="btn btn-ghost btn-sm btn-book-live" style="margin-top:1rem;" onclick="bookLive(this)">预约直播</button>
+          </div>
+        </div>
+        <div class="card live-card" data-title="紫砂壶鉴赏与收藏" data-time="6月25日 19:30" data-host="制壶大师 陈工">
+          <div class="card-body">
+            <div class="card-tag">预告</div>
+            <div class="card-title">紫砂壶鉴赏与收藏</div>
+            <div class="card-text">6月25日 19:30 &middot; 制壶大师 陈工</div>
+            <button class="btn btn-ghost btn-sm btn-book-live" style="margin-top:1rem;" onclick="bookLive(this)">预约直播</button>
+          </div>
+        </div>
+        <div class="card live-card" data-title="宋代点茶文化体验" data-time="6月28日 15:00" data-host="非遗传承人 张清">
+          <div class="card-body">
+            <div class="card-tag">预告</div>
+            <div class="card-title">宋代点茶文化体验</div>
+            <div class="card-text">6月28日 15:00 &middot; 非遗传承人 张清</div>
+            <button class="btn btn-ghost btn-sm btn-book-live" style="margin-top:1rem;" onclick="bookLive(this)">预约直播</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Purchase Courses -->
+  <section class="section course-section">
+    <div class="container">
+      <h2 class="section-title">购买课程</h2>
+      <div class="section-divider"></div>
+      <div class="grid-3">
+        <div class="card course-card" data-name="茶艺入门" data-price="199">
+          <div class="card-body">
+            <div class="card-tag">视频课</div>
+            <div class="card-title">茶艺入门</div>
+            <div class="card-text">从零开始学习茶艺基础，掌握泡茶基本礼仪与技法。</div>
+            <div class="course-price">199元 <span>原价 299元</span></div>
+            <button class="btn btn-primary btn-sm btn-buy-course" style="width:100%;" onclick="buyCourse(this)">立即购买</button>
+          </div>
+        </div>
+        <div class="card course-card" data-name="茶道进阶" data-price="399">
+          <div class="card-body">
+            <div class="card-tag">视频课</div>
+            <div class="card-title">茶道进阶</div>
+            <div class="card-text">深入探索茶道精神，学习各类名茶的冲泡与品鉴。</div>
+            <div class="course-price">399元 <span>原价 599元</span></div>
+            <button class="btn btn-primary btn-sm btn-buy-course" style="width:100%;" onclick="buyCourse(this)">立即购买</button>
+          </div>
+        </div>
+        <div class="card course-card" data-name="宋代点茶技艺" data-price="299">
+          <div class="card-body">
+            <div class="card-tag">直播课</div>
+            <div class="card-title">宋代点茶技艺</div>
+            <div class="card-text">非遗传承人亲授，体验宋代点茶的独特魅力。</div>
+            <div class="course-price">299元 <span>原价 499元</span></div>
+            <button class="btn btn-primary btn-sm btn-buy-course" style="width:100%;" onclick="buyCourse(this)">立即购买</button>
+          </div>
+        </div>
+        <div class="card course-card" data-name="紫砂壶鉴赏" data-price="499">
+          <div class="card-body">
+            <div class="card-tag">专栏课</div>
+            <div class="card-title">紫砂壶鉴赏</div>
+            <div class="card-text">系统学习紫砂壶的泥料、工艺与收藏知识。</div>
+            <div class="course-price">499元 <span>原价 799元</span></div>
+            <button class="btn btn-primary btn-sm btn-buy-course" style="width:100%;" onclick="buyCourse(this)">立即购买</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gift Panel -->
+  <div class="gift-panel">
+    <div class="gift-grid">
+      <div class="gift-item"><span class="gift-icon">&#127861;</span><span class="gift-name">敬茶</span></div>
+      <div class="gift-item"><span class="gift-icon">&#127800;</span><span class="gift-name">鲜花</span></div>
+      <div class="gift-item"><span class="gift-icon">&#127983;</span><span class="gift-name">灯笼</span></div>
+      <div class="gift-item"><span class="gift-icon">&#127885;</span><span class="gift-name">竹叶</span></div>
+      <div class="gift-item"><span class="gift-icon">&#127895;</span><span class="gift-name">红包</span></div>
+      <div class="gift-item"><span class="gift-icon">&#128142;</span><span class="gift-name">钻石</span></div>
+    </div>
+  </div>
+
+  <script>
+    // ========== 1. 登录检查 ==========
+    const loginUserStr = localStorage.getItem('loginUser');
+    let loginUser = null;
+    if (!loginUserStr) {
+      document.getElementById('loginTip').style.display = 'block';
+    } else {
+      try { loginUser = JSON.parse(loginUserStr); } catch(e) {}
+    }
+
+    // ========== 2. 关注功能 ==========
+    const HOST_ID = 'li_ming_tea';
+    function loadFollowStatus() {
+      const follows = JSON.parse(localStorage.getItem('teaSpace_follows') || '[]');
+      const btn = document.getElementById('followBtn');
+      if (follows.includes(HOST_ID)) {
+        btn.textContent = '已关注';
+        btn.classList.add('btn-followed');
+        btn.disabled = true;
+      }
+    }
+    function toggleFollow() {
+      if (!loginUser) {
+        alert('请先登录后再关注');
+        return;
+      }
+      const follows = JSON.parse(localStorage.getItem('teaSpace_follows') || '[]');
+      if (!follows.includes(HOST_ID)) {
+        follows.push(HOST_ID);
+        localStorage.setItem('teaSpace_follows', JSON.stringify(follows));
+        const btn = document.getElementById('followBtn');
+        btn.textContent = '已关注';
+        btn.classList.add('btn-followed');
+        btn.disabled = true;
+      }
+    }
+
+    // ========== 3. 弹幕系统 ==========
+    const danmakuTexts = [
+      '这泡茶汤色好漂亮！',
+      '老师手法太专业了',
+      '请问这是哪款茶？',
+      '武夷岩茶，肉桂品种 &#127861;',
+      '&#127881; 新人报到！',
+      '水温多少度比较好？',
+      '95度左右最佳',
+      '今天学到了好多',
+      '这个茶具哪里买的？',
+      '茶艺真是一门艺术',
+      '已经开始回甘了',
+      '坐等老师讲解冲泡时间',
+      '这款肉桂香气好浓郁',
+      '第一次看直播学茶',
+      '老师泡的茶看着就好喝'
+    ];
+    function createDanmaku(text, isSelf) {
+      const container = document.getElementById('danmakuContainer');
+      const el = document.createElement('div');
+      el.className = 'danmaku-item';
+      el.textContent = text;
+      if (isSelf) {
+        el.style.background = 'rgba(229,57,53,0.65)';
+        el.style.border = '1px solid rgba(229,57,53,0.8)';
+      }
+      const top = Math.random() * 75 + 5; // 5% ~ 80%
+      el.style.top = top + '%';
+      const duration = 8 + Math.random() * 6; // 8~14s
+      el.style.animationDuration = duration + 's';
+      container.appendChild(el);
+      setTimeout(() => {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, duration * 1000 + 100);
+    }
+    function startDanmakuLoop() {
+      // Initial burst
+      let delay = 0;
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+          const text = danmakuTexts[Math.floor(Math.random() * danmakuTexts.length)];
+          createDanmaku(text, false);
+        }, delay);
+        delay += 800 + Math.random() * 1200;
+      }
+      // Continuous loop
+      setInterval(() => {
+        const text = danmakuTexts[Math.floor(Math.random() * danmakuTexts.length)];
+        createDanmaku(text, false);
+      }, 2000 + Math.random() * 2500);
+    }
+    function sendDanmaku() {
+      const input = document.getElementById('danmakuInput');
+      const text = input.value.trim();
+      if (!text) return;
+      createDanmaku(text, true);
+      input.value = '';
+    }
+    document.getElementById('danmakuInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') sendDanmaku();
+    });
+
+    // ========== 4. 观看人数实时递增 ==========
+    let viewerCount = 2847;
+    function updateViewerCount() {
+      const increment = Math.floor(Math.random() * 4) + 1; // 1~4人
+      viewerCount += increment;
+      const el = document.getElementById('viewerCount');
+      el.innerHTML = '&#128065; ' + viewerCount.toLocaleString() + '人观看';
+    }
+    function startViewerCountLoop() {
+      setInterval(updateViewerCount, 3000 + Math.floor(Math.random() * 4000)); // 3~7秒更新一次
+    }
+
+    // ========== 5. 视频播放 ==========
+    function startStream() {
+      const video = document.getElementById('liveVideo');
+      const overlay = document.getElementById('playOverlay');
+      const liveOverlay = document.getElementById('liveOverlay');
+      const livePulse = document.getElementById('livePulse');
+      overlay.classList.add('hidden');
+      video.classList.add('active');
+      liveOverlay.classList.add('active');
+      livePulse.style.display = 'block';
+      video.play().catch(() => {});
+      // Start steam particles
+      startSteamEffect();
+    }
+    function startSteamEffect() {
+      const container = document.getElementById('liveOverlay');
+      const positions = [
+        { left: '42%', top: '55%' },
+        { left: '48%', top: '58%' },
+        { left: '54%', top: '52%' },
+        { left: '45%', top: '60%' },
+        { left: '50%', top: '54%' }
+      ];
+      positions.forEach((pos, idx) => {
+        setTimeout(() => {
+          const p = document.createElement('div');
+          p.className = 'steam-particle';
+          p.style.left = pos.left;
+          p.style.top = pos.top;
+          p.style.animationDelay = (idx * 0.6) + 's';
+          p.style.animationDuration = (3.5 + Math.random() * 2) + 's';
+          container.appendChild(p);
+        }, idx * 400);
+      });
+      // Continuously add new steam particles
+      setInterval(() => {
+        const p = document.createElement('div');
+        p.className = 'steam-particle';
+        const base = positions[Math.floor(Math.random() * positions.length)];
+        p.style.left = base.left;
+        p.style.top = base.top;
+        p.style.animationDuration = (3 + Math.random() * 2.5) + 's';
+        container.appendChild(p);
+        setTimeout(() => { if (p.parentNode) p.parentNode.removeChild(p); }, 6000);
+      }, 1800);
+    }
+
+    // ========== 6. 直播预约（与 tea-space 关联） ==========
+    function bookLive(btn) {
+      if (!loginUser) {
+        alert('请先登录后再进行预约');
+        return;
+      }
+      const card = btn.closest('.live-card');
+      const title = card.getAttribute('data-title');
+      const time = card.getAttribute('data-time');
+      const host = card.getAttribute('data-host');
+
+      // 使用 tea-space 相同的存储键
+      const bookings = JSON.parse(localStorage.getItem('teaSpace_livestreamBookings') || '[]');
+      const already = bookings.find(b => b.title === title);
+      if (already) {
+        alert('您已经预约过该直播了');
+        return;
+      }
+
+      bookings.unshift({
+        title: title,
+        time: time,
+        host: host,
+        bookedAt: new Date().toLocaleString('zh-CN')
+      });
+      localStorage.setItem('teaSpace_livestreamBookings', JSON.stringify(bookings));
+
+      btn.innerText = '已预约';
+      btn.classList.add('btn-booked');
+      btn.disabled = true;
+      alert('预约成功！开播前将提醒您。请前往 tea-space 查看我的预约。');
+    }
+
+    function updateLiveButtons() {
+      const bookings = JSON.parse(localStorage.getItem('teaSpace_livestreamBookings') || '[]');
+      document.querySelectorAll('.live-card').forEach(card => {
+        const title = card.getAttribute('data-title');
+        const btn = card.querySelector('.btn-book-live');
+        if (bookings.find(b => b.title === title)) {
+          btn.innerText = '已预约';
+          btn.classList.add('btn-booked');
+          btn.disabled = true;
+        }
+      });
+    }
+
+    // ========== 7. 课程购买（与 tea-space 关联） ==========
+    function buyCourse(btn) {
+      if (!loginUser) {
+        alert('请先登录后再进行购买');
+        return;
+      }
+      const card = btn.closest('.course-card');
+      const name = card.getAttribute('data-name');
+      const priceRaw = card.getAttribute('data-price');
+      const price = parseInt(priceRaw, 10);
+
+      // 使用 tea-space 相同的存储键
+      const records = JSON.parse(localStorage.getItem('teaSpace_purchaseRecords') || '[]');
+      const already = records.find(r => r.name === name && r.type === 'course');
+      if (already) {
+        alert('您已经购买过该课程了');
+        return;
+      }
+
+      records.unshift({
+        name: name,
+        price: price,
+        status: '学习中',
+        type: 'course',
+        time: new Date().toLocaleString('zh-CN'),
+        progress: 0
+      });
+      localStorage.setItem('teaSpace_purchaseRecords', JSON.stringify(records));
+
+      btn.innerText = '已购买';
+      btn.classList.add('btn-booked');
+      btn.disabled = true;
+      alert('购买成功！请前往 tea-space 查看我的课程。');
+    }
+
+    function updateCourseButtons() {
+      const records = JSON.parse(localStorage.getItem('teaSpace_purchaseRecords') || '[]');
+      const myCourses = records.filter(r => r.type === 'course');
+      document.querySelectorAll('.course-card').forEach(card => {
+        const name = card.getAttribute('data-name');
+        const btn = card.querySelector('.btn-buy-course');
+        if (myCourses.find(r => r.name === name)) {
+          btn.innerText = '已购买';
+          btn.classList.add('btn-booked');
+          btn.disabled = true;
+        }
+      });
+    }
+
+    // ========== 8. 页面初始化 ==========
+    window.addEventListener('DOMContentLoaded', function() {
+      loadFollowStatus();
+      updateLiveButtons();
+      updateCourseButtons();
+      startDanmakuLoop();
+      startViewerCountLoop();
+    });
+
+    // Camera switch toggle
+    document.querySelector('.btn-camera-switch').addEventListener('click', function() {
+      const grid = document.querySelector('.camera-grid');
+      grid.style.display = grid.style.display === 'grid' ? 'none' : 'grid';
+    });
+
+    // Gift panel toggle
+    document.querySelector('.btn-gift').addEventListener('click', function() {
+      const panel = document.querySelector('.gift-panel');
+      panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // Camera grid item selection
+    document.querySelectorAll('.camera-grid-item').forEach(item => {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('.camera-grid-item').forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+<script>
+(function(){
+  var el=document.getElementById('navAvatar');
+  if(!el)return;
+  var loginUser=localStorage.getItem('loginUser');
+  if(loginUser){
+    try{
+      var user=JSON.parse(loginUser);
+      var username=user.username||'用户';
+      var firstChar=username.charAt(0);
+      var avatarData=localStorage.getItem('teaSpace_avatar');
+      if(avatarData){
+        el.innerHTML='<img src="'+avatarData+'" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.3);" alt="头像"><span style="white-space:nowrap;">'+username+'</span>';
+      }else{
+        el.innerHTML='<div style="width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7a8a7a,#4a5f4a);display:flex;align-items:center;justify-content:center;font-size:14px;color:#f0e8d8;border:2px solid rgba(255,255,255,0.2);">'+firstChar+'</div><span style="white-space:nowrap;">'+username+'</span>';
+      }
+    }catch(e){el.innerHTML='';}
+  }else{
+    el.innerHTML='<a href="login_mccy.html" style="color:inherit;text-decoration:none;white-space:nowrap;font-size:13px;">登录</a>';
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>茶器美学 · 3D虚拟展厅 — 非遗茶韵</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        /* ========== 茶器美学馆 页面专属样式 ========== */
+        :root {
+            --color-ink: #2c2c2c;
+            --color-paper: #f2f0eb;
+            --color-accent: #4a7c59;
+            --color-jade: #3a6147;
+            --color-ceramic: #7a9a7a;
+            --color-shadow: rgba(44, 44, 44, 0.08);
+            --font-display: 'ZCOOL XiaoWei', 'Noto Serif SC', serif;
+            --font-body: 'Noto Sans SC', sans-serif;
+            --font-serif: 'Noto Serif SC', serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-paper);
+            color: var(--color-ink);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* ========== 页面头部 ========== */
+        .page-header {
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            background: linear-gradient(180deg, rgba(242, 240, 235, 0) 0%, rgba(242, 240, 235, 1) 100%);
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+        }
+
+        .page-header h1 {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 400;
+            color: var(--color-ink);
+            margin: 0 0 1rem;
+            letter-spacing: 0.15em;
+        }
+
+        .page-header .subtitle {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: #888;
+            letter-spacing: 0.1em;
+            margin: 0;
+        }
+
+        .page-header .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--color-accent);
+            margin: 2rem auto 0;
+        }
+
+        /* ========== 3D展厅横向滚动区域 ========== */
+        .gallery-3d {
+            padding: 4rem 2rem 6rem;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-ceramic) transparent;
+        }
+
+        .gallery-3d::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .gallery-3d::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .gallery-3d::-webkit-scrollbar-thumb {
+            background: var(--color-ceramic);
+            border-radius: 2px;
+        }
+
+        .gallery-3d .gallery-container {
+            display: inline-flex;
+            gap: 3rem;
+            padding: 0 calc(50vw - 180px);
+        }
+
+        .gallery-3d .gallery-item {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            width: 320px;
+            flex-shrink: 0;
+            scroll-snap-align: center;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-3d .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .gallery-3d .gallery-item .item-image {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(122, 154, 122, 0.3);
+            margin-bottom: 1.5rem;
+        }
+
+        .gallery-3d .gallery-item .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .gallery-3d .gallery-item:hover .item-image img {
+            transform: scale(1.05);
+        }
+
+        .gallery-3d .gallery-item .item-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1px solid rgba(122, 154, 122, 0.2);
+            pointer-events: none;
+        }
+
+        .gallery-3d .gallery-item .item-name {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--color-ink);
+            margin: 0 0 0.5rem;
+            letter-spacing: 0.1em;
+        }
+
+        .gallery-3d .gallery-item .item-origin {
+            font-size: 0.85rem;
+            color: #999;
+            letter-spacing: 0.08em;
+            margin: 0 0 0.3rem;
+        }
+
+        .gallery-3d .gallery-item .item-tag {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.75rem;
+            color: var(--color-accent);
+            border: 1px solid var(--color-accent);
+            border-radius: 20px;
+            letter-spacing: 0.05em;
+        }
+
+        /* ========== 茶器详情展示区 ========== */
+        .ware-detail {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .ware-3d-viewer {
+            background: linear-gradient(135deg, #e8ece4 0%, #dce4d8 100%);
+            border-radius: 16px;
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(74, 124, 89, 0.08);
+        }
+
+        .ware-3d-viewer::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 1px dashed var(--color-ceramic);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .ware-3d-viewer .viewer-image {
+            width: 70%;
+            height: 70%;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .ware-3d-viewer .viewer-hint {
+            position: absolute;
+            bottom: 1.5rem;
+            font-size: 0.8rem;
+            color: #999;
+            letter-spacing: 0.08em;
+        }
+
+        .ware-3d-viewer .viewer-hint::before {
+            content: '⟳ ';
+        }
+
+        .ware-info {
+            padding: 2rem 0;
+        }
+
+        .ware-info .ware-name {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--color-ink);
+            margin: 0 0 0.5rem;
+            letter-spacing: 0.1em;
+        }
+
+        .ware-info .ware-origin {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: var(--color-accent);
+            margin: 0 0 1.5rem;
+            letter-spacing: 0.08em;
+        }
+
+        .ware-info .ware-desc {
+            font-size: 0.95rem;
+            line-height: 1.9;
+            color: #666;
+            margin: 0 0 2rem;
+        }
+
+        .ware-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .ware-specs .spec-item {
+            padding: 1.2rem;
+            background: rgba(242, 240, 235, 0.8);
+            border-radius: 12px;
+            border: 1px solid rgba(122, 154, 122, 0.2);
+        }
+
+        .ware-specs .spec-item .spec-label {
+            font-size: 0.8rem;
+            color: #999;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.4rem;
+        }
+
+        .ware-specs .spec-item .spec-value {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--color-ink);
+        }
+
+        /* ========== AR预览提示区域 ========== */
+        .ar-preview-section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .ar-preview-section .ar-card {
+            background: linear-gradient(135deg, #2c3a2e 0%, #3a4a3c 100%);
+            border-radius: 20px;
+            padding: 4rem 3rem;
+            color: #f2f0eb;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ar-preview-section .ar-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(74, 124, 89, 0.12) 0%, transparent 60%);
+        }
+
+        .ar-preview-section .ar-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            margin: 0 0 1rem;
+            letter-spacing: 0.1em;
+            position: relative;
+        }
+
+        .ar-preview-section .ar-card p {
+            font-size: 0.95rem;
+            color: rgba(242, 240, 235, 0.7);
+            margin: 0 0 2rem;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .ar-preview-section .ar-card .ar-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 2rem;
+            background: transparent;
+            border: 1px solid var(--color-accent);
+            color: var(--color-accent);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            letter-spacing: 0.08em;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .ar-preview-section .ar-card .ar-btn:hover {
+            background: var(--color-accent);
+            color: #f2f0eb;
+        }
+
+        /* ========== 茶器文化介绍区域 ========== */
+        .ware-culture {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .ware-culture .culture-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .ware-culture .culture-header h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--color-ink);
+            margin: 0 0 1rem;
+            letter-spacing: 0.15em;
+        }
+
+        .ware-culture .culture-header .line {
+            width: 40px;
+            height: 1px;
+            background: var(--color-accent);
+            margin: 0 auto;
+        }
+
+        .ware-culture .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .ware-culture .culture-card {
+            padding: 2.5rem 2rem;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(122, 154, 122, 0.15);
+            transition: all 0.4s ease;
+        }
+
+        .ware-culture .culture-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(74, 124, 89, 0.08);
+        }
+
+        .ware-culture .culture-card .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .ware-culture .culture-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--color-ink);
+            margin: 0 0 0.8rem;
+            letter-spacing: 0.08em;
+        }
+
+        .ware-culture .culture-card p {
+            font-size: 0.88rem;
+            color: #888;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .ware-detail {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .ware-culture .culture-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+    </style>
+</head>
+<body>
+
+    
+
+    <!-- ========== 页面头部 ========== -->
+    <section class="page-header">
+        <h1>茶器美学 · 3D虚拟展厅</h1>
+        <p class="subtitle">器为茶之父，鉴赏千年茶器之美</p>
+        <div class="divider"></div>
+    </section>
+
+    <!-- ========== 3D展厅横向滚动区域 ========== -->
+    <section class="gallery-3d">
+        <div class="gallery-container">
+            <!-- 茶器1: 建盏·油滴天目 -->
+            <div class="gallery-item" data-ware="jianzhan">
+                <div class="item-image">
+                    <img src="image/jz.jpg" alt="建盏·油滴天目" loading="lazy">
+                </div>
+                <h3 class="item-name">建盏 · 油滴天目</h3>
+                <p class="item-origin">福建建阳 · 宋代非遗</p>
+                <span class="item-tag">口径12cm / 高7cm</span>
+            </div>
+
+            <!-- 茶器2: 紫砂壶·仿古 -->
+            <div class="gallery-item" data-ware="zisha">
+                <div class="item-image">
+                    <img src="image/zsh.jpg" alt="紫砂壶·仿古" loading="lazy">
+                </div>
+                <h3 class="item-name">紫砂壶 · 仿古</h3>
+                <p class="item-origin">江苏宜兴 · 国家级非遗</p>
+                <span class="item-tag">容量180ml</span>
+            </div>
+
+            <!-- 茶器3: 汝窑·天青釉茶盏 -->
+            <div class="gallery-item" data-ware="ruyao">
+                <div class="item-image">
+                    <img src="image/tqy.jpg" alt="汝窑·天青釉茶盏" loading="lazy">
+                </div>
+                <h3 class="item-name">汝窑 · 天青釉茶盏</h3>
+                <p class="item-origin">河南汝州 · 传世名窑</p>
+                <span class="item-tag">口径10cm / 高5.5cm</span>
+            </div>
+
+            <!-- 茶器4: 青花瓷·茶杯 -->
+            <div class="gallery-item" data-ware="qinghua">
+                <div class="item-image">
+                    <img src="image/qhc.jpg" alt="青花瓷·茶杯" loading="lazy">
+                </div>
+                <h3 class="item-name">青花瓷 · 茶杯</h3>
+                <p class="item-origin">江西景德镇 · 千年瓷都</p>
+                <span class="item-tag">口径8cm / 高6cm</span>
+            </div>
+
+            <!-- 茶器5: 银壶·手工锤纹 -->
+            <div class="gallery-item" data-ware="yinhu">
+                <div class="item-image">
+                    <img src="image/yh.jpg" alt="银壶·手工锤纹" loading="lazy">
+                </div>
+                <h3 class="item-name">银壶 · 手工锤纹</h3>
+                <p class="item-origin">云南鹤庆 · 白族银器</p>
+                <span class="item-tag">容量800ml</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 茶器详情展示区 ========== -->
+    <section class="ware-detail">
+        <!-- 左侧: 3D查看器 -->
+        <div class="ware-3d-viewer">
+            <img class="viewer-image" src="image/jz.jpg" alt="茶器3D查看" id="detailImage">
+            <span class="viewer-hint">拖拽旋转查看</span>
+        </div>
+
+        <!-- 右侧: 茶器信息 -->
+        <div class="ware-info">
+            <h2 class="ware-name" id="wareName">建盏 · 油滴天目</h2>
+            <p class="ware-origin" id="wareOrigin">福建建阳 · 宋代非遗</p>
+            <p class="ware-desc" id="wareDesc">
+                建盏，福建省建阳县特产，中国国家地理标志产品。建盏始于宋代，以黑釉瓷闻名于世。油滴天目是建盏中的珍品，釉面密布银灰色或褐色光泽的圆点，犹如水面漂浮的油滴，在光线下呈现出璀璨的星空之美。每一只建盏都是独一无二的，其釉色纹理源于窑内自然形成，非人力所能完全控制，故有"入窑一色，出窑万彩"之说。
+            </p>
+
+            <!-- 规格参数 2x2网格 -->
+            <div class="ware-specs" id="wareSpecs">
+                <div class="spec-item">
+                    <div class="spec-label">口径</div>
+                    <div class="spec-value">12 cm</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">高度</div>
+                    <div class="spec-value">7 cm</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">产地</div>
+                    <div class="spec-value">福建建阳</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">工艺</div>
+                    <div class="spec-value">宋代非遗</div>
+                </div>
+            </div>
+            <div style="margin-top:2rem;">
+                <button id="btnAddToWarehouse" onclick="addToWarehouse()" style="padding:0.8rem 2rem; background:var(--color-accent); color:#fff; border:none; border-radius:8px; font-family:var(--font-body); font-size:0.95rem; letter-spacing:0.1em; cursor:pointer; transition:all 0.3s ease;">
+                    + 加入我的茶仓
+                </button>
+                <span id="addWareMsg" style="margin-left:1rem; font-size:0.85rem; color:var(--color-accent); opacity:0; transition:opacity 0.3s;"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== AR预览提示区域 ========== -->
+    <section class="ar-preview-section">
+        <div class="ar-card">
+            <h3>AR 增强现实预览</h3>
+            <p>使用手机摄像头，将茶器以1:1比例投射到您的桌面或茶席上，<br>在真实空间中感受茶器的尺寸与质感。</p>
+            <button class="ar-btn">
+                <span>📱</span> 开启AR预览
+            </button>
+        </div>
+    </section>
+
+    <!-- ========== 茶器文化介绍区域 ========== -->
+    <section class="ware-culture">
+        <div class="culture-header">
+            <h2>茶器之道</h2>
+            <div class="line"></div>
+        </div>
+        <div class="culture-grid">
+            <div class="culture-card">
+                <div class="card-icon">🏺</div>
+                <h3>器以载道</h3>
+                <p>茶器不仅是饮茶的器具，更是承载着千年文化智慧的艺术品。从选泥、成型到烧制，每一道工序都凝聚着匠人的心血与对美的追求。</p>
+            </div>
+            <div class="culture-card">
+                <div class="card-icon">🔥</div>
+                <h3>窑火匠心</h3>
+                <p>建盏的窑变之美、紫砂的透气之性、汝窑的天青之色，皆源于千年窑火的淬炼。每一件茶器都是泥与火的对话，是自然与人工的完美融合。</p>
+            </div>
+            <div class="culture-card">
+                <div class="card-icon">🌿</div>
+                <h3>器茶相宜</h3>
+                <p>不同的茶类需要搭配不同的茶器：绿茶配玻璃杯观其形，乌龙茶配紫砂壶蕴其香，普洱茶配建盏品其韵。器与茶的和谐，方能成就一杯好茶。</p>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <button class="back-to-top" aria-label="回到顶部">&uarr;</button>
+    <script src="js/main.js"></script>
+    <script>
+        // ========== 茶器详情切换 ==========
+        const wareData = {
+            jianzhan: {
+                name: '建盏 · 油滴天目',
+                origin: '福建建阳 · 宋代非遗',
+                desc: '建盏，福建省建阳县特产，中国国家地理标志产品。建盏始于宋代，以黑釉瓷闻名于世。油滴天目是建盏中的珍品，釉面密布银灰色或褐色光泽的圆点，犹如水面漂浮的油滴，在光线下呈现出璀璨的星空之美。每一只建盏都是独一无二的，其釉色纹理源于窑内自然形成，非人力所能完全控制，故有"入窑一色，出窑万彩"之说。',
+                image: 'image/jz.jpg',
+                specs: [
+                    { label: '口径', value: '12 cm' },
+                    { label: '高度', value: '7 cm' },
+                    { label: '产地', value: '福建建阳' },
+                    { label: '工艺', value: '宋代非遗' }
+                ]
+            },
+            zisha: {
+                name: '紫砂壶 · 仿古',
+                origin: '江苏宜兴 · 国家级非遗',
+                desc: '紫砂壶是中国特有的手工制造陶土工艺品，以宜兴紫砂壶最为著名。仿古壶是紫砂壶经典器型之一，壶身扁圆，线条简洁流畅，浑厚大气。紫砂材质具有独特的双气孔结构，透气而不透水，能使茶汤保持原味，久用之后壶身温润如玉，被茶人视为珍宝。',
+                image: 'image/zsh.jpg',
+                specs: [
+                    { label: '容量', value: '180 ml' },
+                    { label: '材质', value: '紫砂泥' },
+                    { label: '产地', value: '江苏宜兴' },
+                    { label: '工艺', value: '国家级非遗' }
+                ]
+            },
+            ruyao: {
+                name: '汝窑 · 天青釉茶盏',
+                origin: '河南汝州 · 传世名窑',
+                desc: '汝窑为宋代五大名窑之首，以"雨过天青云破处"的天青色闻名于世。汝窑茶盏釉色温润如玉，釉面细腻开片，犹如冰裂之美。传世汝窑器不足百件，极为珍贵。现代匠人潜心研究，复原古法烧制工艺，使天青釉茶盏重现人间，让茶人得以在品茗时感受宋人雅韵。',
+                image: 'image/tqy.jpg',
+                specs: [
+                    { label: '口径', value: '10 cm' },
+                    { label: '高度', value: '5.5 cm' },
+                    { label: '产地', value: '河南汝州' },
+                    { label: '釉色', value: '天青釉' }
+                ]
+            },
+            qinghua: {
+                name: '青花瓷 · 茶杯',
+                origin: '江西景德镇 · 千年瓷都',
+                desc: '青花瓷是中国瓷器的经典品种，以钴蓝料在素胎上绘画，罩以透明釉高温烧成。景德镇青花瓷茶杯，胎质洁白细腻，青花发色浓淡相宜，纹饰清雅脱俗。一杯在手，既是品茗的器具，也是赏玩的艺术品，承载着千年瓷都的匠心传承。',
+                image: 'image/qhc.jpg',
+                specs: [
+                    { label: '口径', value: '8 cm' },
+                    { label: '高度', value: '6 cm' },
+                    { label: '产地', value: '江西景德镇' },
+                    { label: '工艺', value: '青花手绘' }
+                ]
+            },
+            yinhu: {
+                name: '银壶 · 手工锤纹',
+                origin: '云南鹤庆 · 白族银器',
+                desc: '云南鹤庆白族银器锻制技艺历史悠久，手工银壶是其中的精品。匠人以纯银为材，经千百次手工锤打，在壶身留下自然优美的锤纹肌理。银壶煮水，水质软甘，能激发茶叶的最佳风味。每一把手工银壶都独一无二，锤纹记录着匠人的每一次敲击，是时间与心血的凝结。',
+                image: 'image/yh.jpg',
+                specs: [
+                    { label: '容量', value: '800 ml' },
+                    { label: '材质', value: '纯银' },
+                    { label: '产地', value: '云南鹤庆' },
+                    { label: '工艺', value: '手工锤纹' }
+                ]
+            }
+        };
+
+        let currentWareKey = 'jianzhan';
+
+        // 点击茶器切换详情
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                currentWareKey = this.dataset.ware;
+                const data = wareData[currentWareKey];
+                if (!data) return;
+
+                document.getElementById('wareName').textContent = data.name;
+                document.getElementById('wareOrigin').textContent = data.origin;
+                document.getElementById('wareDesc').textContent = data.desc;
+                document.getElementById('detailImage').src = data.image;
+
+                const specsContainer = document.getElementById('wareSpecs');
+                specsContainer.innerHTML = data.specs.map(spec => `
+                    <div class="spec-item">
+                        <div class="spec-label">${spec.label}</div>
+                        <div class="spec-value">${spec.value}</div>
+                    </div>
+                `).join('');
+
+                // 平滑滚动到详情区域
+                document.querySelector('.ware-detail').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        function addToWarehouse() {
+            const data = wareData[currentWareKey];
+            if (!data) return;
+            let wares = [];
+            try { wares = JSON.parse(localStorage.getItem('teaSpace_teaWare') || '[]'); } catch(e) { wares = []; }
+            const exists = wares.some(w => w.name === data.name);
+            if (exists) {
+                showAddWareMsg('该茶具已在茶仓中');
+                return;
+            }
+            const typeMap = {
+                'jianzhan': '建盏',
+                'zisha': '紫砂壶',
+                'ruyao': '汝窑',
+                'qinghua': '青花瓷',
+                'yinhu': '银壶'
+            };
+            wares.push({
+                name: data.name,
+                type: typeMap[currentWareKey] || '茶具',
+                buyDate: new Date().toLocaleDateString('zh-CN'),
+                records: [data.origin + ' · ' + data.desc.substring(0, 30) + '...'],
+                source: 'teaware',
+                image: data.image
+            });
+            localStorage.setItem('teaSpace_teaWare', JSON.stringify(wares));
+            showAddWareMsg('已加入茶仓，可在茶空间查看');
+        }
+
+        function showAddWareMsg(text) {
+            const el = document.getElementById('addWareMsg');
+            el.textContent = text;
+            el.style.opacity = '1';
+            setTimeout(() => { el.style.opacity = '0'; }, 2200);
+        }
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+<!-- 浮动用户头像 -->
+<div id="floatAvatar" style="position:fixed;bottom:24px;right:24px;z-index:9999;cursor:pointer;transition:transform 0.3s ease,box-shadow 0.3s ease;display:flex;align-items:center;gap:8px;" onclick="location.href='tea-space.html'" title="我的茶空间"></div>
+<style>
+#floatAvatar:hover{transform:scale(1.08);box-shadow:0 4px 16px rgba(0,0,0,0.25);}
+</style>
+<script>
+(function(){
+  var el=document.getElementById('floatAvatar');
+  if(!el)return;
+  var loginUser=localStorage.getItem('loginUser');
+  if(loginUser){
+    try{
+      var user=JSON.parse(loginUser);
+      var username=user.username||'用户';
+      var firstChar=username.charAt(0);
+      var avatarData=localStorage.getItem('teaSpace_avatar');
+      if(avatarData){
+        el.innerHTML='<img src="'+avatarData+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.4);box-shadow:0 2px 8px rgba(0,0,0,0.2);" alt="头像"><span style="background:rgba(58,79,95,0.9);color:#f0e8d8;padding:4px 12px;border-radius:12px;font-size:12px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.15);">'+username+'</span>';
+      }else{
+        el.innerHTML='<div style="width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7a8a7a,#4a5f4a);display:flex;align-items:center;justify-content:center;font-size:18px;color:#f0e8d8;border:2px solid rgba(255,255,255,0.3);box-shadow:0 2px 8px rgba(0,0,0,0.2);">'+firstChar+'</div><span style="background:rgba(58,79,95,0.9);color:#f0e8d8;padding:4px 12px;border-radius:12px;font-size:12px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.15);">'+username+'</span>';
+      }
+    }catch(e){el.style.display='none';}
+  }else{
+    el.innerHTML='<a href="login_mccy.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;background:rgba(58,79,95,0.9);color:#f0e8d8;padding:8px 16px;border-radius:20px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,0.2);white-space:nowrap;">登录</a>';
+  }
+})();
+</script>
+</body>
+</html>
