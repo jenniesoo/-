@@ -1,0 +1,338 @@
+/* ============================================
+   非遗茶韵 - 动画与交互效果
+   ============================================ */
+
+/* ---------- 水墨扩散动画 ---------- */
+.ink-spread {
+  position: relative;
+  overflow: hidden;
+}
+
+.ink-spread::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(26,26,26,0.03) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.ink-spread:hover::before {
+  width: 300%;
+  height: 300%;
+}
+
+/* ---------- 茶烟袅袅 ---------- */
+@keyframes teaSteam {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scaleX(1);
+  }
+  15% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.4;
+    transform: translateY(-40px) scaleX(1.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) scaleX(2);
+  }
+}
+
+.steam-effect {
+  position: relative;
+}
+
+.steam-effect::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 20px;
+  height: 60px;
+  background: linear-gradient(to top, rgba(255,255,255,0.3), transparent);
+  border-radius: 50%;
+  filter: blur(8px);
+  animation: teaSteam 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ---------- 水墨晕染文字 ---------- */
+@keyframes inkReveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.ink-reveal {
+  animation: inkReveal 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* ---------- 竖排文字 ---------- */
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.15em;
+  line-height: 2;
+}
+
+/* ---------- 装饰性分隔线 ---------- */
+.divider-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  margin: var(--space-2xl) 0;
+}
+
+.divider-ornament::before,
+.divider-ornament::after {
+  content: '';
+  flex: 1;
+  max-width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+}
+
+.divider-ornament-icon {
+  color: var(--gold-accent);
+  font-size: 1.2rem;
+}
+
+/* ---------- 粒子效果容器 ---------- */
+.particles-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(95,158,138,0.3);
+  border-radius: 50%;
+  animation: particleFloat 8s ease-in-out infinite;
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-100px) translateX(30px);
+  }
+}
+
+/* ---------- 进度条动画 ---------- */
+.progress-bar {
+  height: 4px;
+  background: var(--cream-dark);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--tea-green), var(--gold-accent));
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+/* ---------- 骨架屏 ---------- */
+.skeleton {
+  background: linear-gradient(90deg, var(--cream) 25%, var(--cream-dark) 50%, var(--cream) 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes skeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-text {
+  height: 16px;
+  margin-bottom: var(--space-sm);
+}
+
+.skeleton-text.short {
+  width: 60%;
+}
+
+.skeleton-img {
+  height: 200px;
+}
+
+/* ---------- 数字滚动 ---------- */
+.count-up {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 视差滚动 ---------- */
+.parallax-layer {
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+/* ---------- 渐变文字 ---------- */
+.gradient-text {
+  background: linear-gradient(135deg, var(--gold-accent), var(--earth-brown));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---------- 毛玻璃效果 ---------- */
+.glass {
+  background: rgba(250, 248, 245, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-dark {
+  background: rgba(26, 26, 26, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- 波纹按钮效果 ---------- */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-ripple::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.3) 10%, transparent 10%);
+  background-repeat: no-repeat;
+  background-position: 50%;
+  transform: scale(10);
+  opacity: 0;
+  transition: transform 0.5s, opacity 1s;
+}
+
+.btn-ripple:active::after {
+  transform: scale(0);
+  opacity: 0.3;
+  transition: 0s;
+}
+
+/* ---------- 横向滚动指示器 ---------- */
+.scroll-indicator {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.scroll-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cream-dark);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.scroll-dot.active {
+  background: var(--gold-accent);
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* ---------- 标签云 ---------- */
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: center;
+}
+
+.tag-cloud-item {
+  padding: 6px 14px;
+  border: 1px solid var(--cream-dark);
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  color: var(--warm-gray-dark);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.tag-cloud-item:hover {
+  border-color: var(--tea-green);
+  color: var(--tea-green-dark);
+  background: rgba(122,158,126,0.05);
+}
+
+/* ---------- 时间线脉冲 ---------- */
+@keyframes timelinePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(95,158,138,0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(95,158,138,0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(95,158,138,0);
+  }
+}
+
+.timeline-item.highlight::before {
+  animation: timelinePulse 2s infinite;
+}
+
+/* ---------- 通知提示 ---------- */
+.toast {
+  position: fixed;
+  top: calc(var(--nav-height) + var(--space-lg));
+  right: var(--space-lg);
+  padding: var(--space-md) var(--space-xl);
+  background: var(--warm-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border-left: 4px solid var(--tea-green);
+  z-index: 3000;
+  transform: translateX(120%);
+  transition: transform var(--transition-elegant);
+  font-size: 0.9rem;
+}
+
+.toast.show {
+  transform: translateX(0);
+}
+
+.toast.warning {
+  border-left-color: var(--warning);
+}
+
+.toast.error {
+  border-left-color: var(--error);
+}

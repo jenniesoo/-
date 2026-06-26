@@ -1,0 +1,1136 @@
+/* ============================================
+   非遗茶韵 - 子页面样式
+   ============================================ */
+
+/* ---------- 茶史馆 ---------- */
+.history-hero {
+  position: relative;
+  height: 50vh;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-top: var(--nav-height);
+}
+
+.history-hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('../images/tea-craftsman.jpg') center/cover;
+}
+
+.history-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(26,26,26,0.4), rgba(26,26,26,0.7));
+}
+
+.history-hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--warm-white);
+}
+
+.history-hero-content h1 {
+  font-family: var(--font-title);
+  color: var(--warm-white);
+  margin-bottom: var(--space-md);
+}
+
+.era-tabs {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-2xl);
+  padding: var(--space-xl) 0;
+  position: sticky;
+  top: var(--nav-height);
+  background: var(--warm-white);
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.era-tab {
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  font-family: var(--font-display);
+  border: 1px solid var(--cream-dark);
+  color: var(--warm-gray-dark);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.era-tab:hover,
+.era-tab.active {
+  background: var(--earth-brown);
+  color: var(--warm-white);
+  border-color: var(--earth-brown);
+}
+
+.book-card {
+  background: var(--warm-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  gap: var(--space-lg);
+  border: 1px solid var(--cream-dark);
+  transition: all var(--transition-normal);
+}
+
+.book-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold-accent);
+}
+
+.book-cover {
+  width: 120px;
+  height: 160px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-info h4 {
+  font-family: var(--font-display);
+  margin-bottom: var(--space-xs);
+}
+
+.book-info .author {
+  font-size: 0.85rem;
+  color: var(--warm-gray-dark);
+  margin-bottom: var(--space-sm);
+}
+
+.book-info .desc {
+  font-size: 0.9rem;
+  color: var(--warm-gray-dark);
+  line-height: 1.6;
+}
+
+/* ---------- 技艺图谱 ---------- */
+.craft-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.craft-detail-visual {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  height: 500px;
+}
+
+.craft-detail-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.craft-detail-steps {
+  counter-reset: step;
+}
+
+.craft-step {
+  display: flex;
+  gap: var(--space-lg);
+  padding: var(--space-lg) 0;
+  border-bottom: 1px solid var(--cream-dark);
+  counter-increment: step;
+}
+
+.craft-step::before {
+  content: counter(step, cjk-ideographic);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--gold-accent);
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--gold-accent);
+  border-radius: 50%;
+}
+
+.craft-step-content h4 {
+  font-family: var(--font-display);
+  margin-bottom: var(--space-xs);
+}
+
+.craft-step-content p {
+  font-size: 0.9rem;
+}
+
+/* ---------- 传承人详情 ---------- */
+.master-detail {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--space-2xl);
+}
+
+.master-detail-sidebar {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-xl));
+}
+
+.master-detail-avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  margin: 0 auto var(--space-lg);
+  overflow: hidden;
+  border: 4px solid var(--gold-accent);
+  box-shadow: var(--shadow-gold);
+}
+
+.master-detail-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.master-detail-info {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.master-detail-info h2 {
+  font-family: var(--font-title);
+}
+
+.master-detail-info .title {
+  color: var(--gold-accent-dark);
+  font-size: 0.95rem;
+}
+
+.master-detail-bio {
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.master-detail-bio h3 {
+  margin-bottom: var(--space-md);
+}
+
+.master-detail-bio p {
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.master-achievements {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.achievement-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--warm-white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--cream-dark);
+}
+
+.achievement-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(95,158,138,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-accent);
+  flex-shrink: 0;
+}
+
+/* ---------- 云上茶山 ---------- */
+.mountain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: var(--space-xl);
+}
+
+.mountain-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  height: 350px;
+  cursor: pointer;
+}
+
+.mountain-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.mountain-card:hover img {
+  transform: scale(1.08);
+}
+
+.mountain-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26,26,26,0.85) 0%, transparent 60%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-xl);
+}
+
+.mountain-card-name {
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+  color: var(--warm-white);
+  margin-bottom: var(--space-xs);
+}
+
+.mountain-card-location {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.7);
+}
+
+.mountain-card-tag {
+  position: absolute;
+  top: var(--space-lg);
+  left: var(--space-lg);
+  padding: 4px 12px;
+  background: rgba(95,158,138,0.9);
+  color: var(--ink-black);
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* ---------- 茶器美学 ---------- */
+.ware-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.ware-3d-viewer {
+  aspect-ratio: 1;
+  background: var(--cream);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.ware-3d-viewer img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  transition: transform var(--transition-slow);
+}
+
+.ware-3d-viewer:hover img {
+  transform: rotate(5deg) scale(1.05);
+}
+
+.ware-3d-hint {
+  position: absolute;
+  bottom: var(--space-lg);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  color: var(--warm-gray-dark);
+  background: rgba(250,248,245,0.9);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
+
+.ware-info h2 {
+  font-family: var(--font-title);
+  margin-bottom: var(--space-md);
+}
+
+.ware-info .origin {
+  color: var(--tea-green-dark);
+  font-size: 0.95rem;
+  margin-bottom: var(--space-lg);
+}
+
+.ware-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.ware-spec {
+  padding: var(--space-md);
+  background: var(--cream);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.ware-spec-label {
+  font-size: 0.8rem;
+  color: var(--warm-gray-dark);
+  margin-bottom: var(--space-xs);
+}
+
+.ware-spec-value {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+/* ---------- 节气茶生活 ---------- */
+.tea-match-card {
+  background: var(--warm-white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: var(--space-2xl);
+  border: 1px solid var(--cream-dark);
+}
+
+.tea-match-visual {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  height: 250px;
+  background: var(--cream);
+}
+
+.tea-match-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tea-match-info h3 {
+  font-family: var(--font-display);
+  margin-bottom: var(--space-sm);
+}
+
+.tea-match-params {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.tea-param {
+  text-align: center;
+  padding: var(--space-md);
+  background: var(--cream);
+  border-radius: var(--radius-md);
+}
+
+.tea-param-label {
+  font-size: 0.8rem;
+  color: var(--warm-gray-dark);
+}
+
+.tea-param-value {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--earth-brown);
+  margin-top: var(--space-xs);
+}
+
+/* ---------- 商城 ---------- */
+.shop-filters {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
+  flex-wrap: wrap;
+}
+
+.shop-filter-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.shop-filter-group label {
+  font-size: 0.9rem;
+  color: var(--warm-gray-dark);
+  white-space: nowrap;
+}
+
+.shop-filter-group select {
+  padding: 8px 16px;
+  border: 1px solid var(--cream-dark);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-family: var(--font-body);
+  outline: none;
+  background: var(--warm-white);
+}
+
+.product-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+}
+
+.product-gallery {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-xl));
+}
+
+.product-gallery-main {
+  width: 100%;
+  height: 450px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: var(--space-md);
+  background: var(--cream);
+}
+
+.product-gallery-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-gallery-thumbs {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.product-gallery-thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color var(--transition-fast);
+}
+
+.product-gallery-thumb.active,
+.product-gallery-thumb:hover {
+  border-color: var(--gold-accent);
+}
+
+.product-gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-purchase h1 {
+  font-family: var(--font-display);
+  margin-bottom: var(--space-md);
+}
+
+.product-purchase .price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--earth-brown);
+  margin-bottom: var(--space-xl);
+}
+
+.product-purchase .price .original {
+  font-size: 1rem;
+  color: var(--warm-gray);
+  text-decoration: line-through;
+  margin-left: var(--space-sm);
+}
+
+.product-options {
+  margin-bottom: var(--space-xl);
+}
+
+.product-option {
+  margin-bottom: var(--space-lg);
+}
+
+.product-option-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: var(--space-sm);
+}
+
+.product-option-choices {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.product-option-choice {
+  padding: 8px 16px;
+  border: 1px solid var(--cream-dark);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.product-option-choice:hover,
+.product-option-choice.active {
+  border-color: var(--earth-brown);
+  color: var(--earth-brown);
+}
+
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.quantity-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--cream-dark);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: all var(--transition-fast);
+}
+
+.quantity-btn:hover {
+  border-color: var(--earth-brown);
+}
+
+.quantity-value {
+  font-size: 1.1rem;
+  font-weight: 500;
+  min-width: 40px;
+  text-align: center;
+}
+
+.purchase-actions {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.btn-cart {
+  flex: 1;
+  padding: 14px;
+  border: 2px solid var(--earth-brown);
+  border-radius: var(--radius-full);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--earth-brown);
+  transition: all var(--transition-fast);
+}
+
+.btn-cart:hover {
+  background: var(--earth-brown);
+  color: var(--warm-white);
+}
+
+.btn-buy {
+  flex: 1;
+  padding: 14px;
+  background: var(--gold-accent);
+  border-radius: var(--radius-full);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-black);
+  transition: all var(--transition-fast);
+}
+
+.btn-buy:hover {
+  background: var(--gold-accent-light);
+  box-shadow: var(--shadow-gold);
+}
+
+/* ---------- 企业定制 ---------- */
+.customize-hero {
+  background: linear-gradient(135deg, var(--earth-brown-dark), var(--ink-black));
+  color: var(--warm-white);
+  padding: var(--space-4xl) 0;
+  text-align: center;
+}
+
+.customize-hero h1 {
+  color: var(--warm-white);
+  font-family: var(--font-title);
+}
+
+.customize-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-xl);
+  margin-top: var(--space-2xl);
+}
+
+.customize-step {
+  text-align: center;
+  padding: var(--space-xl);
+}
+
+.customize-step-num {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--gold-accent);
+  margin: 0 auto var(--space-md);
+}
+
+.customize-step h3 {
+  color: var(--warm-white);
+  font-size: 1rem;
+  margin-bottom: var(--space-sm);
+}
+
+.customize-step p {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.85rem;
+}
+
+.case-card {
+  background: var(--warm-white);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--cream-dark);
+}
+
+.case-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.case-card-body {
+  padding: var(--space-lg);
+}
+
+.case-card-body h3 {
+  font-family: var(--font-display);
+  margin-bottom: var(--space-sm);
+}
+
+.case-card-body p {
+  font-size: 0.9rem;
+}
+
+/* ---------- 茶旅融合 ---------- */
+.tour-card {
+  background: var(--warm-white);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--cream-dark);
+  transition: all var(--transition-elegant);
+}
+
+.tour-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+.tour-card-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  position: relative;
+}
+
+.tour-card-date {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  padding: 4px 12px;
+  background: rgba(95,158,138,0.9);
+  color: var(--ink-black);
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.tour-card-body {
+  padding: var(--space-lg);
+}
+
+.tour-card-body h3 {
+  font-family: var(--font-display);
+  margin-bottom: var(--space-sm);
+}
+
+.tour-card-meta {
+  display: flex;
+  gap: var(--space-lg);
+  font-size: 0.85rem;
+  color: var(--warm-gray-dark);
+  margin-bottom: var(--space-md);
+}
+
+.tour-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tour-card-price {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--earth-brown);
+}
+
+/* ---------- 课程详情 ---------- */
+.course-detail {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-2xl);
+}
+
+.course-curriculum h3 {
+  margin-bottom: var(--space-lg);
+  font-family: var(--font-display);
+}
+
+.course-chapter {
+  border: 1px solid var(--cream-dark);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-md);
+  overflow: hidden;
+}
+
+.course-chapter-header {
+  padding: var(--space-md) var(--space-lg);
+  background: var(--cream);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.course-chapter-title {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.course-chapter-lessons {
+  font-size: 0.85rem;
+  color: var(--warm-gray-dark);
+}
+
+.course-lesson-list {
+  display: none;
+}
+
+.course-chapter.open .course-lesson-list {
+  display: block;
+}
+
+.course-lesson {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--cream-dark);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.course-lesson:hover {
+  background: var(--cream);
+}
+
+.course-lesson-icon {
+  color: var(--tea-green);
+}
+
+.course-lesson-duration {
+  margin-left: auto;
+  color: var(--warm-gray);
+  font-size: 0.85rem;
+}
+
+.course-sidebar {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-xl));
+}
+
+.course-sidebar-card {
+  background: var(--warm-white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  border: 1px solid var(--cream-dark);
+  margin-bottom: var(--space-lg);
+}
+
+.course-sidebar-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: var(--space-lg);
+}
+
+.course-instructor {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  margin-bottom: var(--space-lg);
+}
+
+.course-instructor-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.course-instructor-info h4 {
+  font-size: 0.95rem;
+}
+
+.course-instructor-info p {
+  font-size: 0.8rem;
+}
+
+/* ---------- 关于我们 ---------- */
+.about-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.about-story-img {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  height: 400px;
+}
+
+.about-story-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+}
+
+.about-value {
+  text-align: center;
+  padding: var(--space-xl);
+}
+
+.about-value-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-md);
+}
+
+.about-value h3 {
+  font-family: var(--font-display);
+  margin-bottom: var(--space-sm);
+}
+
+.about-value p {
+  font-size: 0.9rem;
+}
+
+.tree-adopt {
+  background: linear-gradient(135deg, rgba(122,158,126,0.1), rgba(90,126,94,0.05));
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  text-align: center;
+}
+
+.tree-adopt h2 {
+  font-family: var(--font-title);
+  margin-bottom: var(--space-md);
+}
+
+/* ---------- 虚拟泡茶模拟器 ---------- */
+.tea-simulator {
+  background: var(--cream);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.simulator-steps {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-2xl);
+  flex-wrap: wrap;
+}
+
+.simulator-step {
+  text-align: center;
+  opacity: 0.4;
+  transition: opacity var(--transition-normal);
+  cursor: pointer;
+}
+
+.simulator-step.active,
+.simulator-step.completed {
+  opacity: 1;
+}
+
+.simulator-step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--warm-gray-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  margin: 0 auto var(--space-sm);
+  transition: all var(--transition-normal);
+}
+
+.simulator-step.active .simulator-step-num {
+  border-color: var(--gold-accent);
+  background: var(--gold-accent);
+  color: var(--ink-black);
+}
+
+.simulator-step.completed .simulator-step-num {
+  border-color: var(--tea-green);
+  background: var(--tea-green);
+  color: var(--warm-white);
+}
+
+.simulator-step-label {
+  font-size: 0.85rem;
+  color: var(--warm-gray-dark);
+}
+
+.simulator-panel {
+  background: var(--warm-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  min-height: 200px;
+}
+
+.simulator-options {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-top: var(--space-lg);
+}
+
+.simulator-option {
+  padding: var(--space-md) var(--space-lg);
+  border: 2px solid var(--cream-dark);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+  min-width: 120px;
+}
+
+.simulator-option:hover,
+.simulator-option.selected {
+  border-color: var(--gold-accent);
+  background: rgba(95,158,138,0.05);
+}
+
+.simulator-option-name {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.simulator-option-desc {
+  font-size: 0.8rem;
+  color: var(--warm-gray-dark);
+  margin-top: var(--space-xs);
+}
+
+.simulator-result {
+  text-align: center;
+  padding: var(--space-xl);
+}
+
+.simulator-result h3 {
+  font-family: var(--font-title);
+  color: var(--gold-accent-dark);
+  margin-bottom: var(--space-lg);
+}
+
+.simulator-result-params {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+/* ---------- 响应式补充 ---------- */
+@media (max-width: 992px) {
+  .craft-detail,
+  .master-detail,
+  .ware-detail,
+  .product-detail,
+  .course-detail,
+  .about-story,
+  .tea-match-card {
+    grid-template-columns: 1fr;
+  }
+
+  .master-detail-sidebar {
+    position: static;
+  }
+
+  .product-gallery {
+    position: static;
+  }
+
+  .course-sidebar {
+    position: static;
+  }
+
+  .customize-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .customize-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .about-values {
+    grid-template-columns: 1fr;
+  }
+
+  .tea-match-params,
+  .simulator-result-params {
+    grid-template-columns: 1fr;
+  }
+
+  .ware-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .product-options {
+    margin-bottom: var(--space-lg);
+  }
+
+  .purchase-actions {
+    flex-direction: column;
+  }
+}
